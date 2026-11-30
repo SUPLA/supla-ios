@@ -45,8 +45,13 @@ extension GroupListFeature {
         func onItemClick(_ item: MainListItem) {
             readGroupByRemoteIdUseCase
                 .invoke(remoteId: item.remoteId)
+                .map { [weak self] in self?.mapToNavigationResult($0) }
                 .asDriverWithoutError()
-                .drive(onNext: { [weak self] in self?.handleClickedItem($0) })
+                .drive(onNext: { [weak self] result in
+                    if let self, let result {
+                        self.navigateToDetail(result.detailType, item: result.itemBundle)
+                    }
+                })
                 .disposed(by: disposeBag)
         }
 
@@ -144,16 +149,21 @@ extension GroupListFeature {
                 .disposed(by: disposeBag)
         }
 
-        private func handleClickedItem(_ group: SAChannelGroup) {
+        private func mapToNavigationResult(_ group: SAChannelGroup) -> DetailNavigationResult? {
             if (!isAvailableInOffline(group) && group.status().offline) {
-                return
+                return nil
             }
 
             guard let detailType = provideDetailTypeUseCase.invoke(group: group) else {
-                return
+                return nil
             }
 
-            navigateToDetail(detailType, item: group.item(), remoteId: group.remote_id)
+            return DetailNavigationResult(detailType: detailType, itemBundle: group.item())
+        }
+        
+        private struct DetailNavigationResult {
+            let detailType: DetailType
+            let itemBundle: ItemBundle
         }
     }
 }

@@ -21,10 +21,10 @@ import Foundation
 class MainListViewModel<S: ObservableObject>: SuplaCore.ViewModel<S> {
     @Singleton<AppRouter> private var router
 
-    func navigateToDetail(_ detailType: DetailType, item: ItemBundle, remoteId: Int32) {
+    func navigateToDetail(_ detailType: DetailType, item: ItemBundle) {
         switch (detailType) {
         case let .legacy(type: legacyDetailType):
-            router.navigate(to: .legacyDetail(type: legacyDetailType, channelRemoteId: remoteId))
+            router.navigate(to: .legacyDetail(type: legacyDetailType, channelRemoteId: item.remoteId))
         case let .standardDetail(pages):
             router.navigate(to: .standardDetail(item: item, pages: pages))
         case let .impulseCounterDetail(pages):
@@ -34,7 +34,7 @@ class MainListViewModel<S: ObservableObject>: SuplaCore.ViewModel<S> {
         }
     }
 
-    func isAvailableInOffline(_ channel: SAChannelBase, children: [ChannelChild]? = nil) -> Bool {
+    func isAvailableInOffline(_ channel: SAChannelBase) -> Bool {
         switch (channel.func) {
         case
             SUPLA_CHANNELFNC_THERMOMETER,
