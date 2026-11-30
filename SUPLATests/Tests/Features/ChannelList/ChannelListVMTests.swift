@@ -17,7 +17,6 @@
  */
 
 import RxSwift
-import RxTest
 import SharedCore
 import XCTest
 
@@ -34,34 +33,24 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
 
     private lazy var provideDetailTypeUseCase: ProvideChannelDetailTypeUseCaseMock! = ProvideChannelDetailTypeUseCaseMock()
 
-    private lazy var updateEventsManager: UpdateEventsManagerMock! = UpdateEventsManagerMock()
-
     private lazy var channelBaseActionUseCase: ChannelBaseActionUseCaseMock! = ChannelBaseActionUseCaseMock()
 
     private lazy var readChannelWithChildrenUseCase: ReadChannelWithChildrenUseCaseMock! = ReadChannelWithChildrenUseCaseMock()
 
     private lazy var executeSimpleActionUseCase: ExecuteSimpleAction.Mock! = ExecuteSimpleAction.Mock()
 
-    private lazy var channelToMainListItemUseCase: ChannelToMainListItem.Mock! = ChannelToMainListItem.Mock()
-
     private lazy var triggerLogHistoryDownloadUseCase: TriggerLogHistoryDownload.Mock! = TriggerLogHistoryDownload.Mock()
 
     private lazy var router: AppRouterMock! = AppRouterMock()
 
     override func setUp() {
-        updateEventsManager.observeAllChannelsMock.returns = .single(Observable.empty())
-        updateEventsManager.observeAllGroupsMock.returns = .single(Observable.empty())
-        updateEventsManager.observeAllScenesMock.returns = .single(Observable.empty())
-
         DiContainer.shared.register(type: CreateProfileChannelsList.UseCase.self, createProfileChannelsListUseCase!)
         DiContainer.shared.register(type: SwapChannelPositionsUseCase.self, swapChannelPositionsUseCase!)
         DiContainer.shared.register(type: ProvideChannelDetailTypeUseCase.self, provideDetailTypeUseCase!)
         DiContainer.shared.register(type: ToggleLocationUseCase.self, toggleLocationUseCase!)
-        DiContainer.shared.register(type: UpdateEventsManager.self, updateEventsManager!)
         DiContainer.shared.register(type: ChannelBaseActionUseCase.self, channelBaseActionUseCase!)
         DiContainer.shared.register(type: ReadChannelWithChildrenUseCase.self, readChannelWithChildrenUseCase!)
         DiContainer.shared.register(type: ExecuteSimpleAction.UseCase.self, executeSimpleActionUseCase!)
-        DiContainer.shared.register(type: ChannelToMainListItem.UseCase.self, channelToMainListItemUseCase!)
         DiContainer.shared.register(type: TriggerLogHistoryDownload.UseCase.self, triggerLogHistoryDownloadUseCase!)
         DiContainer.shared.register(type: AppRouter.self, router!)
     }
@@ -74,31 +63,13 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         swapChannelPositionsUseCase = nil
         provideDetailTypeUseCase = nil
         toggleLocationUseCase = nil
-        updateEventsManager = nil
         channelBaseActionUseCase = nil
         readChannelWithChildrenUseCase = nil
         executeSimpleActionUseCase = nil
-        channelToMainListItemUseCase = nil
         triggerLogHistoryDownloadUseCase = nil
         router = nil
 
         super.tearDown()
-    }
-
-    func test_shouldReloadItems_onChannelStructureUpdate() {
-        // given
-        let items = [channelItem(remoteId: 1)]
-        updateEventsManager.observeChannelUpdatesObservable = Observable.just(())
-        createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
-        
-        // then
-        _ = viewModel
-
-        // then
-        createProfileChannelsListUseCase.invokeMock.verifyCalls(1)
-        XCTAssertEqual(viewModel.state.items, items)
-        XCTAssertFalse(viewModel.state.loading)
-        XCTAssertTrue(viewModel.state.listLoaded)
     }
 
     func test_shouldUpdateListItems_onViewAppear() {
@@ -108,6 +79,7 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
 
         // when
         viewModel.onViewAppear()
+        waitForListReload()
 
         // then
         createProfileChannelsListUseCase.invokeMock.verifyCalls(1)
@@ -117,11 +89,17 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
     }
 
     func test_shouldNotReloadList_whenSearchTextIsShorterThanTwoCharacters() {
+        // given
+        createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just([]))
+        viewModel.onViewAppear()
+        waitForListReload()
+
         // when
         viewModel.onSearchTextChanged("a")
+        waitForListReload()
 
         // then
-        createProfileChannelsListUseCase.invokeMock.verifyCalls(0)
+        createProfileChannelsListUseCase.invokeMock.verifyCalls(1)
         XCTAssertEqual(viewModel.state.searchText, "a")
         XCTAssertFalse(viewModel.state.filterActive)
     }
@@ -132,10 +110,13 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
 
         // when
+        viewModel.onViewAppear()
+        waitForListReload()
         viewModel.onSearchTextChanged("ab")
+        waitForListReload()
 
         // then
-        XCTAssertEqual(createProfileChannelsListUseCase.invokeMock.parameters, ["ab"])
+        XCTAssertEqual(createProfileChannelsListUseCase.invokeMock.parameters, ["", "ab"])
         XCTAssertEqual(viewModel.state.items, items)
         XCTAssertEqual(viewModel.state.searchText, "ab")
         XCTAssertTrue(viewModel.state.filterActive)
@@ -147,67 +128,30 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
 
         // when
+        viewModel.onViewAppear()
+        waitForListReload()
         viewModel.onSearchTextChanged("  ")
+        waitForListReload()
 
         // then
-        XCTAssertEqual(createProfileChannelsListUseCase.invokeMock.parameters, ["  "])
+        XCTAssertEqual(createProfileChannelsListUseCase.invokeMock.parameters, ["", "  "])
         XCTAssertEqual(viewModel.state.items, items)
         XCTAssertEqual(viewModel.state.searchText, "  ")
         XCTAssertTrue(viewModel.state.filterActive)
     }
 
-    func test_shouldUpdateSingleItem_onChannelUpdate() {
-        // given
-        let channelUpdates = PublishSubject<Int32>()
-        let initialItem = channelItem(remoteId: 1, title: "Old")
-        let updatedItem = channelItem(remoteId: 1, title: "New")
-        let channel = channel(remoteId: 1)
-
-        updateEventsManager.observeAllChannelsMock.returns = .single(channelUpdates.asObservable())
-        createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just([initialItem]))
-        readChannelWithChildrenUseCase.returns = Observable.just(ChannelWithChildren(channel: channel, children: []))
-        channelToMainListItemUseCase.invokeMock.returns = .single(updatedItem)
-
-        viewModel.onViewAppear()
-
-        // when
-        channelUpdates.onNext(1)
-
-        // then
-        XCTAssertEqual(readChannelWithChildrenUseCase.parameters, [1])
-        XCTAssertEqual(channelToMainListItemUseCase.invokeMock.parameters.count, 1)
-        createProfileChannelsListUseCase.invokeMock.verifyCalls(1)
-        XCTAssertEqual(viewModel.state.items, [updatedItem])
-    }
-
-    func test_shouldNotReloadList_whenSingleChannelUpdateIsHandled() {
-        // given
-        let channelUpdates = PublishSubject<Int32>()
-        let channel = channel(remoteId: 1)
-
-        updateEventsManager.observeAllChannelsMock.returns = .single(channelUpdates.asObservable())
-        createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just([channelItem(remoteId: 1)]))
-        readChannelWithChildrenUseCase.returns = Observable.just(ChannelWithChildren(channel: channel, children: []))
-        channelToMainListItemUseCase.invokeMock.returns = .single(channelItem(remoteId: 1, title: "Updated"))
-
-        viewModel.onViewAppear()
-
-        // when
-        channelUpdates.onNext(1)
-
-        // then
-        createProfileChannelsListUseCase.invokeMock.verifyCalls(1)
-    }
-
-    func test_shouldSwipeItemsAndReloadList() {
+    func test_shouldSwapItemsWithoutReloadingList() {
         // given
         let firstItem = channelItem(remoteId: 2, locationCaption: "Caption")
         let secondItem = channelItem(remoteId: 4, locationCaption: "Caption")
+        let initialItems = [firstItem, secondItem]
         let movedItems = [secondItem, firstItem]
-        let reloadedItems = movedItems
 
         swapChannelPositionsUseCase.invokeMock.returns = .single(Observable.just(()))
-        createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(reloadedItems))
+        createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(initialItems))
+
+        viewModel.onViewAppear()
+        waitForListReload()
 
         // when
         viewModel.onMove(movedItems, firstItem.remoteId)
@@ -217,10 +161,10 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         XCTAssertEqual(swapChannelPositionsUseCase.invokeMock.parameters.first?.0, movedItems)
         XCTAssertEqual(swapChannelPositionsUseCase.invokeMock.parameters.first?.1, firstItem.remoteId)
         createProfileChannelsListUseCase.invokeMock.verifyCalls(1)
-        XCTAssertEqual(viewModel.state.items, reloadedItems)
+        XCTAssertEqual(viewModel.state.items, initialItems)
     }
 
-    func test_shouldReloadList_whenLocationToggled() {
+    func test_shouldToggleLocationWithoutReloadingList() {
         // given
         let location = locationItem(remoteId: 123)
         let items = [MainListItem.location(location)]
@@ -228,6 +172,9 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         toggleLocationUseCase.invokeMock = FunctionMock()
         toggleLocationUseCase.invokeMock.returns = .single(Observable.just(()))
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
+
+        viewModel.onViewAppear()
+        waitForListReload()
 
         // when
         viewModel.onLocationClick(location)
@@ -400,6 +347,14 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
                 value: nil
             )
         )
+    }
+
+    private func waitForListReload() {
+        let debounceElapsed = expectation(description: "List reload debounce elapsed")
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(300)) {
+            debounceElapsed.fulfill()
+        }
+        wait(for: [debounceElapsed], timeout: 1)
     }
 
     private func locationItem(remoteId: Int32, profileId: Int32 = 1) -> LocationListItem {
