@@ -53,8 +53,13 @@ extension ChannelListFeature {
         func onItemClick(_ item: MainListItem) {
             readChannelWithChildrenUseCase
                 .invoke(remoteId: item.remoteId)
+                .map { [weak self] in self?.mapToNavigationResult($0) }
                 .asDriverWithoutError()
-                .drive(onNext: { [weak self] in self?.handleClickedItem($0) })
+                .drive(onNext: { [weak self] result in
+                    if let self, let result {
+                        self.navigateToDetail(result.detailType, item: result.itemBundle)
+                    }
+                })
                 .disposed(by: disposeBag)
         }
 
@@ -203,18 +208,18 @@ extension ChannelListFeature {
                 })
                 .disposed(by: disposeBag)
         }
-
-        private func handleClickedItem(_ channelWithChildren: ChannelWithChildren) {
+        
+        private func mapToNavigationResult(_ channelWithChildren: ChannelWithChildren) -> DetailNavigationResult? {
             let channel = channelWithChildren.channel
-            if (!isAvailableInOffline(channel, children: channelWithChildren.children) && channel.status().offline) {
-                return
+            if (!isAvailableInOffline(channel) && channel.status().offline) {
+                return nil
             }
 
             guard let detailType = provideDetailTypeUseCase.invoke(channelWithChildren: channelWithChildren) else {
-                return
+                return nil
             }
 
-            navigateToDetail(detailType, item: channel.item(), remoteId: channel.remote_id)
+            return DetailNavigationResult(detailType: detailType, itemBundle: channel.item())
         }
 
         private func showAlertDialog(
@@ -232,5 +237,10 @@ extension ChannelListFeature {
                 negativeButtonText: negativeButtonText
             )
         }
+    }
+    
+    private struct DetailNavigationResult {
+        let detailType: DetailType
+        let itemBundle: ItemBundle
     }
 }
