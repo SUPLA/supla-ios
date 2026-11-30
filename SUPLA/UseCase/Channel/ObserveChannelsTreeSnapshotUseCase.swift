@@ -32,6 +32,7 @@ struct ObserveChannelsTreeSnapshot {
 
     final class Implementation: UseCase {
         @Singleton<ProfileRepository> private var profileRepository
+        @Singleton<LocationRepository> private var locationRepository
         @Singleton<ChannelRepository> private var channelRepository
         @Singleton<ChannelRelationRepository> private var channelRelationRepository
         @Singleton<ChannelValueRepository> private var channelValueRepository
@@ -44,13 +45,14 @@ struct ObserveChannelsTreeSnapshot {
             .flatMapLatest { [weak self] profile -> Observable<Snapshot> in
                 guard let self else { return .empty() }
                 return Observable.combineLatest(
+                    self.locationRepository.observeAllLocations(forProfile: profile),
                     self.channelRepository.observeAllVisibleChannels(forProfile: profile),
                     self.channelRelationRepository.observeParentsMap(for: profile),
                     self.channelValueRepository.observeAll(for: profile),
                     self.channelStateRepository.observeAll(for: profile),
                     self.channelExtendedValueRepository.observeAll(for: profile),
                     self.channelConfigRepository.observeAll(for: profile)
-                ) { channels, parentsMap, _, _, _, _ in
+                ) { _, channels, parentsMap, _, _, _, _ in
                     let channelsWithChildren = channels.reduce(into: [Int32: ChannelWithChildren]()) { result, channel in
                         result[channel.remote_id] = self.createChannelWithChildrenUseCase.invoke(
                             channel,

@@ -39,9 +39,12 @@ extension ChannelListFeature {
         init(state: ChannelListFeature.ViewState = ChannelListFeature.ViewState()) {
             super.init(state: state)
         }
+        
+        override func onViewCreated() {
+            observeItems()
+        }
 
         override func onViewAppear() {
-            observeItems()
             startTriggerLogHistoryDownload()
         }
 

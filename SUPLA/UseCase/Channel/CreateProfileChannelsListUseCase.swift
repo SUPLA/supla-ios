@@ -30,14 +30,15 @@ struct CreateProfileChannelsList {
 
         func invoke(filter: String?) -> Observable<[MainListItem]> {
             observeChannelsTreeSnapshotUseCase.invoke()
-                .throttle(.milliseconds(500), latest: true, scheduler: MainScheduler.instance)
-                .do(onNext: { _ in SALog.debug("Got new channels list") })
                 .map { snapshot in
                     let channels = self.settings.hideUnavailableChannels
                         ? snapshot.channels.filter { $0.value?.last_online_state?.int32Value != 2 }
                         : snapshot.channels
                     return self.toList(channels, snapshot, filter: filter)
                 }
+                .throttle(.milliseconds(500), latest: true, scheduler: MainScheduler.instance)
+                .observe(on: MainScheduler.instance)
+                .do(onNext: { _ in SALog.debug("Got new channels list") })
         }
 
         private func toList(
