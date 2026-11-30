@@ -22,6 +22,7 @@ import RxSwift
 protocol LocationRepository: RepositoryProtocol, CaptionChangeUseCaseImpl.Updater where T == _SALocation {
     func getLocation(for profile: AuthProfileItem, with remoteId: Int32) -> Observable<_SALocation>
     func getAllLocations(forProfile profile: AuthProfileItem) -> Observable<[_SALocation]>
+    func observeAllLocations(forProfile profile: AuthProfileItem) -> Observable<[_SALocation]>
     func deleteAll(for profile: AuthProfileItem) -> Observable<Void>
 }
 
@@ -37,6 +38,14 @@ class LocationRepositoryImpl: Repository<_SALocation>, LocationRepository {
             .ordered(by: "sortOrder")
             .ordered(by: "caption", selector: #selector(NSString.localizedStandardCompare))
         return query(request)
+    }
+
+    func observeAllLocations(forProfile profile: AuthProfileItem) -> Observable<[_SALocation]> {
+        let request = _SALocation.fetchRequest()
+            .filtered(by: NSPredicate(format: "profile = %@", profile))
+            .ordered(by: "sortOrder")
+            .ordered(by: "caption", selector: #selector(NSString.localizedStandardCompare))
+        return continuousQuery(request)
     }
 
     func deleteAll(for profile: AuthProfileItem) -> Observable<Void> {

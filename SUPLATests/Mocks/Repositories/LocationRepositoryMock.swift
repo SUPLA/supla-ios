@@ -40,6 +40,12 @@ final class LocationRepositoryMock: BaseRepositoryMock<_SALocation>, LocationRep
         getAllLocationProfiles.append(profile)
         return getAllLocationsObservable
     }
+
+    var observeAllLocationsObservable: Observable<[_SALocation]> = Observable.empty()
+    func observeAllLocations(forProfile profile: AuthProfileItem) -> Observable<[_SALocation]> {
+        getAllLocationProfiles.append(profile)
+        return observeAllLocationsObservable
+    }
     
     func update(caption: String, remoteId: Int32) -> Observable<Void> {
         .empty()

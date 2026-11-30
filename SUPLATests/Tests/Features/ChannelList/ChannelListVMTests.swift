@@ -72,13 +72,13 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         super.tearDown()
     }
 
-    func test_shouldUpdateListItems_onViewAppear() {
+    func onViewCreated_onViewCreated() {
         // given
         let items = [MainListItem.location(locationItem(remoteId: 10)), channelItem(remoteId: 1)]
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
 
         // when
-        viewModel.onViewAppear()
+        viewModel.onViewCreated()
         waitForListReload()
 
         // then
@@ -91,7 +91,7 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
     func test_shouldNotReloadList_whenSearchTextIsShorterThanTwoCharacters() {
         // given
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just([]))
-        viewModel.onViewAppear()
+        viewModel.onViewCreated()
         waitForListReload()
 
         // when
@@ -110,7 +110,7 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
 
         // when
-        viewModel.onViewAppear()
+        viewModel.onViewCreated()
         waitForListReload()
         viewModel.onSearchTextChanged("ab")
         waitForListReload()
@@ -128,7 +128,7 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
 
         // when
-        viewModel.onViewAppear()
+        viewModel.onViewCreated()
         waitForListReload()
         viewModel.onSearchTextChanged("  ")
         waitForListReload()
@@ -150,7 +150,7 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         swapChannelPositionsUseCase.invokeMock.returns = .single(Observable.just(()))
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(initialItems))
 
-        viewModel.onViewAppear()
+        viewModel.onViewCreated()
         waitForListReload()
 
         // when
@@ -173,7 +173,7 @@ final class ChannelListVMTests: SuplaCore.ViewModelTest<ChannelListFeature.ViewS
         toggleLocationUseCase.invokeMock.returns = .single(Observable.just(()))
         createProfileChannelsListUseCase.invokeMock.returns = .single(Observable.just(items))
 
-        viewModel.onViewAppear()
+        viewModel.onViewCreated()
         waitForListReload()
 
         // when
