@@ -21,29 +21,27 @@ import SharedCore
 
 extension ChannelListFeature {
     class ViewModel: MainListViewModel<ChannelListFeature.ViewState>, ChannelListFeature.ViewDelegate {
-        @Singleton<CreateProfileChannelsList.UseCase> private var createProfileChannelsListUseCase
         @Singleton<ReadChannelWithChildrenUseCase> private var readChannelWithChildrenUseCase
+        @Singleton<ChannelToMainListItem.UseCase> private var channelToMainListItemUseCase
         @Singleton<ProvideChannelDetailTypeUseCase> private var provideDetailTypeUseCase
-        @Singleton<ChannelBaseActionUseCase> private var channelBaseActionUseCase
-        @Singleton<ExecuteSimpleAction.UseCase> private var executeSimpleActionUseCase
         @Singleton<SwapChannelPositionsUseCase> private var swapChannelPositionsUseCase
+        @Singleton<ExecuteSimpleAction.UseCase> private var executeSimpleActionUseCase
+        @Singleton<ChannelBaseActionUseCase> private var channelBaseActionUseCase
         @Singleton<ToggleLocationUseCase> private var toggleLocationUseCase
         @Singleton<UpdateEventsManager> private var updateEventsManager
-        @Singleton<ChannelToMainListItem.UseCase> private var channelToMainListItemUseCase
         @Singleton<TriggerLogHistoryDownload.UseCase> private var triggerLogHistoryDownloadUseCase
         @Singleton<AppRouter> private var router
 
         private var triggerLogHistoryDownloadTask: Task<Void, Never>? = nil
         private var filterString: String? = nil
+        private let listReloadSubject = BehaviorSubject(value: "")
 
         init(state: ChannelListFeature.ViewState = ChannelListFeature.ViewState()) {
             super.init(state: state)
-            observeStructureUpdates()
-            observeChannelUpdates()
         }
 
         override func onViewAppear() {
-            loadItems()
+            observeItems()
             startTriggerLogHistoryDownload()
         }
 
@@ -81,15 +79,19 @@ extension ChannelListFeature {
         }
 
         func onMove(_ items: [MainListItem], _ movedItemId: Int32) {
-            loadItems(after:
-                swapChannelPositionsUseCase
-                    .invoke(items: items, movedItemId: movedItemId)
-            )
+            swapChannelPositionsUseCase.invoke(items: items, movedItemId: movedItemId)
+                .asDriver()
+                .drive()
+                .disposed(by: disposeBag)
         }
 
         func onLocationClick(_ item: LocationListItem) {
             guard !state.filterActive else { return }
-            loadItems(after: toggleLocationUseCase.invoke(remoteId: item.remoteId, collapsedFlag: .channel))
+            
+            toggleLocationUseCase.invoke(remoteId: item.remoteId, collapsedFlag: .channel)
+                .asDriver()
+                .drive()
+                .disposed(by: disposeBag)
         }
 
         func onSearchTextChanged(_ text: String) {
@@ -99,7 +101,7 @@ extension ChannelListFeature {
 
             guard filterString != searchableFilter else { return }
             filterString = searchableFilter
-            loadItems()
+            listReloadSubject.on(.next(searchableFilter ?? ""))
         }
 
         func onAlertConfirmed(_ remoteId: Int32?, _ action: ActionId?) {
@@ -125,11 +127,16 @@ extension ChannelListFeature {
             router.navigate(to: .deviceCatalog)
         }
 
-        private func loadItems(after observable: Observable<Void> = Observable.just(())) {
+        private func observeItems() {
             state.loading = !state.listLoaded
-            observable
-                .flatMapFirstWeak(with: self) { owner, _ in
-                    owner.createProfileChannelsListUseCase.invoke(filter: owner.filterString)
+            
+            listReloadSubject
+                .debounce(.milliseconds(250), scheduler: MainScheduler.instance)
+                .distinctUntilChanged()
+                .flatMapLatest { filterString in
+                    @Singleton<CreateProfileChannelsList.UseCase> var createProfileChannelsListUseCase
+                    
+                    return createProfileChannelsListUseCase.invoke(filter: filterString)
                 }
                 .asDriver()
                 .drive(onNext: { [weak self] result in
@@ -144,24 +151,6 @@ extension ChannelListFeature {
                         SALog.error("Creating channels list failed with error: \(String(describing: error))")
                     }
                 })
-                .disposed(by: disposeBag)
-        }
-
-        private func observeStructureUpdates() {
-            loadItems(after: updateEventsManager.observeChannelsUpdate())
-        }
-
-        private func observeChannelUpdates() {
-            updateEventsManager
-                .observeAllChannels()
-                .flatMapFirstWeak(with: self) { owner, remoteId in
-                    owner.readChannelWithChildrenUseCase.invoke(remoteId: remoteId)
-                }
-                .compactMap { [weak self] channelWithChildren in
-                    self?.channelToMainListItemUseCase.invoke(channelWithChildren)
-                }
-                .asDriverWithoutError()
-                .drive(onNext: { [weak self] item in self?.updateItem(item) })
                 .disposed(by: disposeBag)
         }
 
