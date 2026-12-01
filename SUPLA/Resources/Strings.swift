@@ -176,6 +176,14 @@ struct Strings {
         static let lastExecution = "schedule_last_execution".toLocalized()
         static let nextExecution = "schedule_next_execution".toLocalized()
         static let loginRequired = "schedules_login_required".toLocalized()
+        static let changeErrorGeneric = "schedule_change_error_generic".toLocalized()
+        static let changeErrorDeviceDisabled = "schedule_change_error_device_disabled".toLocalized()
+        static let changeErrorNoUpcomingExecution = "schedule_change_error_no_upcoming_execution".toLocalized()
+        static let changeErrorInvalidTiming = "schedule_change_error_invalid_timing".toLocalized()
+        static let changeErrorInvalidConfiguration = "schedule_change_error_invalid_configuration".toLocalized()
+        static let changeErrorForbidden = "schedule_change_error_forbidden".toLocalized()
+        static let changeErrorNotFound = "schedule_change_error_not_found".toLocalized()
+        static let changeErrorValveManuallyClosed = "schedule_change_error_valve_manually_closed".toLocalized()
     }
     
     struct Main {

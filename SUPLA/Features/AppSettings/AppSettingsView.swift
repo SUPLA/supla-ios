@@ -19,7 +19,6 @@
 import SwiftUI
 
 extension AppSettingsFeature {
-
     protocol ViewDelegate {
         func onChannelHeightChanged(_ value: ChannelHeight)
         func onTemperatureUnitChanged(_ value: TemperatureUnit)
@@ -103,11 +102,11 @@ extension AppSettingsFeature {
             VStack(alignment: .leading, spacing: 0) {
                 SettingsView.Header(Strings.AppSettings.channelList)
                 SettingsView.Block {
-                    checkbox(Strings.Cfg.buttonAutoHide, value: \ViewState.autohideButtons, action: { delegate?.onAutohideButtonsChanged($0) })
-                    checkbox(Strings.Cfg.showChannelInfo, value: \ViewState.showChannelInfo, action: { delegate?.onChannelInfoChanged($0) })
-                    checkbox(Strings.AppSettings.showBottomMenu, value: \ViewState.showBottomMenu, action: { delegate?.onBottomMenuChanged($0) })
-                    checkbox(Strings.AppSettings.showLabels, value: \ViewState.showBottomLabels, action: { delegate?.onBottomLabelsChanged($0) })
-                    checkbox(Strings.AppSettings.hideUnavailableChannels, value: \ViewState.hideUnavailableChannels, action: { delegate?.onUnavailableChannelsChanged($0) })
+                    checkbox(Strings.Cfg.buttonAutoHide, value: \AppSettingsFeature.ViewState.autohideButtons, action: { delegate?.onAutohideButtonsChanged($0) })
+                    checkbox(Strings.Cfg.showChannelInfo, value: \AppSettingsFeature.ViewState.showChannelInfo, action: { delegate?.onChannelInfoChanged($0) })
+                    checkbox(Strings.AppSettings.showBottomMenu, value: \AppSettingsFeature.ViewState.showBottomMenu, action: { delegate?.onBottomMenuChanged($0) })
+                    checkbox(Strings.AppSettings.showLabels, value: \AppSettingsFeature.ViewState.showBottomLabels, action: { delegate?.onBottomLabelsChanged($0) })
+                    checkbox(Strings.AppSettings.hideUnavailableChannels, value: \AppSettingsFeature.ViewState.hideUnavailableChannels, action: { delegate?.onUnavailableChannelsChanged($0) })
                 }
             }
         }
@@ -180,7 +179,7 @@ extension AppSettingsFeature {
 
         private func checkbox(
             _ label: String,
-            value keyPath: ReferenceWritableKeyPath<ViewState, Bool>,
+            value keyPath: ReferenceWritableKeyPath<AppSettingsFeature.ViewState, Bool>,
             action: @escaping (Bool) -> Void
         ) -> some SwiftUI.View {
             SettingsView.ItemWithCheckbox(
@@ -193,7 +192,6 @@ extension AppSettingsFeature {
             )
         }
     }
-
 }
 
 extension SettingsView {
@@ -203,53 +201,48 @@ extension SettingsView {
         let onChange: (ChannelHeight) -> Void
 
         var body: some View {
-            SettingsView.VerticalRow(spacing: Distance.tiny) {
+            let selectedBinding = Binding<ChannelHeight>(
+                get: { selected },
+                set: { onChange($0) }
+            )
+
+            SettingsView.Row {
                 SettingsView.Label(label)
-                HStack(spacing: Distance.small) {
+                Spacer(minLength: Distance.default)
+                SwiftUI.Picker(selection: selectedBinding) {
                     ForEach(ChannelHeight.allCases, id: \.rawValue) { height in
-                        heightButton(height)
+                        let isSelected = height == selected
+                        let iconName = heightIconName(height)
+
+                        Image(iconName)
+                            .resizable()
+                            .renderingMode(.template)
+                            .scaledToFit()
+                            .frame(height: 28)
+                            .foregroundColor(isSelected ? .Supla.primary : .Supla.onBackground)
+                            .tag(height)
+                            .accessibilityLabel(heightAccessibilityLabel(height))
                     }
-                }
+                } label: {}
+                    .pickerStyle(.segmented)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .accessibilityLabel(Strings.Cfg.channelHeight)
             }
         }
 
-        private func heightButton(_ height: ChannelHeight) -> some View {
-            let isSelected = height == selected
-            let details = heightDetails(height)
-
-            return Button { onChange(height) } label: {
-                VStack(spacing: 0) {
-                    Image(details.image)
-                        .resizable()
-                        .renderingMode(.template)
-                        .scaledToFit()
-                        .frame(height: 28)
-                        .foregroundColor(isSelected ? .Supla.primary : .Supla.onBackground)
-                    Text(details.title)
-                        .fontBodySmall()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .textColor(.Supla.onBackground)
-                }
-                .frame(maxWidth: .infinity, minHeight: 36)
-                .padding(.horizontal, Distance.small)
-                .padding(.top, 2)
-                .padding(.bottom, Distance.tiny)
-                .background(isSelected ? Color.Supla.primary.opacity(0.05) : Color.Supla.background)
-                .clipShape(RoundedRectangle(cornerRadius: Dimens.radiusDefault))
-                .overlay {
-                    RoundedRectangle(cornerRadius: Dimens.radiusDefault)
-                        .stroke(isSelected ? Color.Supla.primary : Color.Supla.outline)
-                }
-            }
-            .buttonStyle(.plain)
-        }
-
-        private func heightDetails(_ height: ChannelHeight) -> (title: String, image: String) {
+        private func heightIconName(_ height: ChannelHeight) -> String {
             switch height {
-            case .height60: (Strings.AppSettings.channelHeightCompact, "channel_height_small")
-            case .height100: (Strings.AppSettings.channelHeightStandard, "channel_height_normal")
-            case .height150: (Strings.AppSettings.channelHeightLarge, "channel_height_big")
+            case .height60: "channel_height_small"
+            case .height100: "channel_height_normal"
+            case .height150: "channel_height_big"
+            }
+        }
+
+        private func heightAccessibilityLabel(_ height: ChannelHeight) -> String {
+            switch height {
+            case .height60: Strings.AppSettings.channelHeightCompact
+            case .height100: Strings.AppSettings.channelHeightStandard
+            case .height150: Strings.AppSettings.channelHeightLarge
             }
         }
     }
@@ -272,7 +265,7 @@ extension SettingsView {
     state.notificationsAllowed = true
     state.locationAllowed = false
 
-    return ZStack() {
+    return ZStack {
         Color.Supla.background.ignoresSafeArea()
         AppSettingsFeature.View(viewState: state, delegate: nil)
     }

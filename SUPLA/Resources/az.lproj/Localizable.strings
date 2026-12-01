@@ -918,3 +918,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Standart";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Fərdi";
 "action_trigger_temporary_unlocked" = "müvəqqəti olaraq kiliddən açılıb";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Cədvəlin vəziyyətini dəyişmək mümkün olmadı. Yenidən cəhd edin.";
+"schedule_change_error_device_disabled" = "Cihaz söndürüldüyü üçün cədvəlin vəziyyətini dəyişmək mümkün deyil.";
+"schedule_change_error_no_upcoming_execution" = "Cədvəlin qarşıdan gələn icrası yoxdur. Başlanğıc və bitmə tarixlərini yoxlayın.";
+"schedule_change_error_invalid_timing" = "Təkrarlanma qaydası və ya icra tarixi yanlışdır. Cədvəl parametrlərini yoxlayın.";
+"schedule_change_error_invalid_configuration" = "Cədvəlin konfiqurasiyası və ya əməli yanlışdır. Parametrləri yoxlayın.";
+"schedule_change_error_forbidden" = "Bu cədvəli dəyişmək üçün icazəniz yoxdur.";
+"schedule_change_error_not_found" = "Bu cədvəl və ya onun cihazı artıq əlçatan deyil. Siyahını yeniləyib yenidən cəhd edin.";
+"schedule_change_error_valve_manually_closed" = "Bu klapan əl ilə bağlanıb. Yenidən cəhd etməzdən əvvəl klapanı əl ilə açın.";

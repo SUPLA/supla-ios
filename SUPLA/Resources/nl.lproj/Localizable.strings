@@ -849,3 +849,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Standaard";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Aangepast";
 "action_trigger_temporary_unlocked" = "tijdelijk ontgrendeld";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Het schema kon niet worden gewijzigd. Probeer het opnieuw.";
+"schedule_change_error_device_disabled" = "De status van het schema kan niet worden gewijzigd omdat het apparaat is uitgeschakeld.";
+"schedule_change_error_no_upcoming_execution" = "Het schema heeft geen geplande uitvoeringen in de toekomst. Controleer de begin- en einddatum.";
+"schedule_change_error_invalid_timing" = "De herhaalregel of uitvoerdatum van het schema is ongeldig. Controleer de schema-instellingen.";
+"schedule_change_error_invalid_configuration" = "De configuratie of actie van het schema is ongeldig. Controleer de instellingen.";
+"schedule_change_error_forbidden" = "Je hebt geen toestemming om dit schema te wijzigen.";
+"schedule_change_error_not_found" = "Dit schema of het bijbehorende apparaat is niet meer beschikbaar. Vernieuw de lijst en probeer het opnieuw.";
+"schedule_change_error_valve_manually_closed" = "Deze klep is handmatig gesloten. Open de klep handmatig voordat je het opnieuw probeert.";

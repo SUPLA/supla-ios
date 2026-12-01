@@ -24,6 +24,7 @@ extension ScheduleListFeature {
         func onTryAgain()
         func onTitleLongPress(_ item: ScheduleListItem)
         func onEnabledChanged(_ item: ScheduleListItem, enabled: Bool)
+        func onErrorDialogDismiss()
     }
 
     struct View: SwiftUI.View {
@@ -44,6 +45,13 @@ extension ScheduleListFeature {
                     CredentialsFeature.View(
                         state: credentialsViewState,
                         delegate: delegate
+                    )
+                }
+                if let errorDialogState = state.errorDialogState {
+                    SuplaCore.AlertDialog(
+                        state: errorDialogState,
+                        onDismiss: { delegate?.onErrorDialogDismiss() },
+                        onPrimaryButtonClick: { delegate?.onErrorDialogDismiss() }
                     )
                 }
             }
@@ -72,7 +80,7 @@ extension ScheduleListFeature {
                                 scheduleToggle(item)
                             }
                         }
-                    } else {
+                    } else if state.items?.isEmpty == true {
                         EmptyListView()
                             .padding(Distance.default)
                     }
@@ -100,29 +108,23 @@ extension ScheduleListFeature {
                     .lineLimit(2)
                     .onLongPressGesture { delegate?.onTitleLongPress(item) }
 
-                if let execution = item.lastExecution {
-                    executionText(execution, label: Strings.ScheduleList.lastExecution, showsResult: true)
-                }
-                if let execution = item.nextExecution {
-                    executionText(execution, label: Strings.ScheduleList.nextExecution, showsResult: false)
-                }
+                executionText(item.lastExecution, label: Strings.ScheduleList.lastExecution, showsResult: true)
+                executionText(item.nextExecution, label: Strings.ScheduleList.nextExecution, showsResult: false)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
 
         @ViewBuilder
-        private func executionText(_ execution: ScheduleListExecutionItem, label: String, showsResult: Bool) -> some SwiftUI.View {
-            if let date = execution.date {
-                HStack(spacing: Distance.tiny) {
-                    Text(label.arguments(Self.timestampFormatter.string(from: date)))
-                        .fontBodySmall()
-                        .textColor(Color.Supla.onSurfaceVariant)
+        private func executionText(_ execution: ScheduleListExecutionItem?, label: String, showsResult: Bool) -> some SwiftUI.View {
+            HStack(spacing: Distance.tiny) {
+                Text(label.arguments(execution?.date.map { Self.timestampFormatter.string(from: $0) } ?? "-"))
+                    .fontBodySmall()
+                    .textColor(Color.Supla.onSurfaceVariant)
 
-                    if showsResult, let failed = execution.failed {
-                        Text(failed ? "𐄂" : "✓")
-                            .fontBodySmall()
-                            .foregroundColor(failed ? Color.Supla.error : Color.Supla.primary)
-                    }
+                if showsResult, let failed = execution?.failed {
+                    Text(failed ? "𐄂" : "✓")
+                        .fontBodySmall()
+                        .foregroundColor(failed ? Color.Supla.error : Color.Supla.primary)
                 }
             }
         }

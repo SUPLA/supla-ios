@@ -881,3 +881,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Predefinito";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Personalizzato";
 "action_trigger_temporary_unlocked" = "sbloccato temporaneamente";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Impossibile modificare lo stato della programmazione. Riprova.";
+"schedule_change_error_device_disabled" = "Impossibile modificare lo stato della programmazione perché il dispositivo è disabilitato.";
+"schedule_change_error_no_upcoming_execution" = "La programmazione non ha esecuzioni future. Controlla le date di inizio e fine.";
+"schedule_change_error_invalid_timing" = "La regola di ripetizione o la data di esecuzione della programmazione non è valida. Controlla le impostazioni.";
+"schedule_change_error_invalid_configuration" = "La configurazione o l’azione della programmazione non è valida. Controlla le impostazioni.";
+"schedule_change_error_forbidden" = "Non hai l’autorizzazione per modificare questa programmazione.";
+"schedule_change_error_not_found" = "Questa programmazione o il relativo dispositivo non è più disponibile. Aggiorna l’elenco e riprova.";
+"schedule_change_error_valve_manually_closed" = "Questa valvola è stata chiusa manualmente. Aprila manualmente prima di riprovare.";

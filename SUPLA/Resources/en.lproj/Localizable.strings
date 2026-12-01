@@ -29,3 +29,13 @@
 "schedule_next_execution" = "Next execution: %@";
 "schedule_name" = "Schedule name";
 "schedules_login_required" = "Sign in to SUPLA Cloud to view schedules.";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Could not change the schedule. Please try again.";
+"schedule_change_error_device_disabled" = "The schedule cannot be changed because its device is disabled.";
+"schedule_change_error_no_upcoming_execution" = "The schedule has no upcoming executions. Check its start and end dates.";
+"schedule_change_error_invalid_timing" = "The schedule has an invalid recurrence rule or execution date. Check its schedule settings.";
+"schedule_change_error_invalid_configuration" = "The schedule's configuration or action is invalid. Check its settings.";
+"schedule_change_error_forbidden" = "You do not have permission to change this schedule.";
+"schedule_change_error_not_found" = "This schedule or its device is no longer available. Refresh the schedule list and try again.";
+"schedule_change_error_valve_manually_closed" = "This valve was closed manually. Open it manually before trying again.";

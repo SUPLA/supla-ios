@@ -850,3 +850,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Privzeto";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Po meri";
 "action_trigger_temporary_unlocked" = "začasno odklenjeno";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Stanja urnika ni bilo mogoče spremeniti. Poskusite znova.";
+"schedule_change_error_device_disabled" = "Stanja urnika ni mogoče spremeniti, ker je naprava izklopljena.";
+"schedule_change_error_no_upcoming_execution" = "Urnik nima načrtovanih prihodnjih izvedb. Preverite začetni in končni datum.";
+"schedule_change_error_invalid_timing" = "Pravilo ponavljanja ali datum izvedbe urnika ni veljaven. Preverite nastavitve urnika.";
+"schedule_change_error_invalid_configuration" = "Konfiguracija ali dejanje urnika ni veljavno. Preverite nastavitve.";
+"schedule_change_error_forbidden" = "Nimate dovoljenja za spreminjanje tega urnika.";
+"schedule_change_error_not_found" = "Ta urnik ali njegova naprava ni več na voljo. Osvežite seznam in poskusite znova.";
+"schedule_change_error_valve_manually_closed" = "Ta ventil je bil zaprt ročno. Preden poskusite znova, ga odprite ročno.";

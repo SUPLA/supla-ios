@@ -851,3 +851,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Numatytoji";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Pasirinktinis";
 "action_trigger_temporary_unlocked" = "laikinai atrakinta";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Nepavyko pakeisti tvarkaraščio būsenos. Bandykite dar kartą.";
+"schedule_change_error_device_disabled" = "Tvarkaraščio būsenos pakeisti negalima, nes įrenginys išjungtas.";
+"schedule_change_error_no_upcoming_execution" = "Tvarkaraštyje nėra numatytų būsimų vykdymų. Patikrinkite pradžios ir pabaigos datas.";
+"schedule_change_error_invalid_timing" = "Tvarkaraščio kartojimo taisyklė arba vykdymo data neteisinga. Patikrinkite nustatymus.";
+"schedule_change_error_invalid_configuration" = "Tvarkaraščio konfigūracija arba veiksmas neteisingi. Patikrinkite nustatymus.";
+"schedule_change_error_forbidden" = "Neturite teisės keisti šio tvarkaraščio.";
+"schedule_change_error_not_found" = "Šis tvarkaraštis arba jo įrenginys nebepasiekiamas. Atnaujinkite sąrašą ir bandykite dar kartą.";
+"schedule_change_error_valve_manually_closed" = "Šis vožtuvas uždarytas rankiniu būdu. Prieš bandydami dar kartą, atidarykite jį rankiniu būdu.";

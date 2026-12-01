@@ -850,3 +850,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Predeterminado";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Personalizado";
 "action_trigger_temporary_unlocked" = "desbloqueado temporalmente";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "No se pudo cambiar el estado de la programación. Inténtalo de nuevo.";
+"schedule_change_error_device_disabled" = "No se puede cambiar el estado de la programación porque el dispositivo está desactivado.";
+"schedule_change_error_no_upcoming_execution" = "La programación no tiene próximas ejecuciones. Comprueba las fechas de inicio y fin.";
+"schedule_change_error_invalid_timing" = "La regla de repetición o la fecha de ejecución no es válida. Comprueba los ajustes de la programación.";
+"schedule_change_error_invalid_configuration" = "La configuración o la acción de la programación no es válida. Comprueba sus ajustes.";
+"schedule_change_error_forbidden" = "No tienes permiso para cambiar esta programación.";
+"schedule_change_error_not_found" = "Esta programación o su dispositivo ya no están disponibles. Actualiza la lista e inténtalo de nuevo.";
+"schedule_change_error_valve_manually_closed" = "Esta válvula se cerró manualmente. Ábrela manualmente antes de volver a intentarlo.";

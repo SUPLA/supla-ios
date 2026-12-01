@@ -889,3 +889,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Alapértelmezett";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Egyéni";
 "action_trigger_temporary_unlocked" = "ideiglenesen feloldva";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Nem sikerült módosítani az ütemezés állapotát. Próbálja újra.";
+"schedule_change_error_device_disabled" = "Az ütemezés állapota nem módosítható, mert az eszköz le van tiltva.";
+"schedule_change_error_no_upcoming_execution" = "Az ütemezéshez nincs közelgő végrehajtás. Ellenőrizze a kezdő- és záródátumot.";
+"schedule_change_error_invalid_timing" = "Az ütemezés ismétlődési szabálya vagy végrehajtási dátuma érvénytelen. Ellenőrizze a beállításokat.";
+"schedule_change_error_invalid_configuration" = "Az ütemezés konfigurációja vagy művelete érvénytelen. Ellenőrizze a beállításokat.";
+"schedule_change_error_forbidden" = "Nincs jogosultsága ennek az ütemezésnek a módosításához.";
+"schedule_change_error_not_found" = "Ez az ütemezés vagy a hozzá tartozó eszköz már nem érhető el. Frissítse a listát, majd próbálja újra.";
+"schedule_change_error_valve_manually_closed" = "A szelepet kézzel zárták el. Nyissa ki kézzel, mielőtt újra próbálkozik.";

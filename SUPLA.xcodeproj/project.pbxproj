@@ -1659,6 +1659,10 @@
 		B8A000012F00000000000012 /* ScheduleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F00000000000006 /* ScheduleListView.swift */; };
 		B8A000012F00000000000013 /* ScheduleListScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F00000000000007 /* ScheduleListScreen.swift */; };
 		B8A000012F00000000000016 /* CloudApiTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F00000000000017 /* CloudApiTokenStore.swift */; };
+		B8A000012F00000000000018 /* ScheduleChangeErrorParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F00000000000019 /* ScheduleChangeErrorParser.swift */; };
+		B8A000012F0000000000001A /* ScheduleListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F0000000000001B /* ScheduleListViewModelTests.swift */; };
+		B8A000012F0000000000001D /* ScheduleChangeErrorParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F0000000000001E /* ScheduleChangeErrorParserTests.swift */; };
+		B8A000012F0000000000001F /* CloudApiClientImplTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A000012F00000000000020 /* CloudApiClientImplTests.swift */; };
 		B90000012F90000100000001 /* ExecuteActionTriggerActionUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90000012F90000100000002 /* ExecuteActionTriggerActionUseCase.swift */; };
 		BE16124B24AE10DA69CD99A5 /* RelayScheduleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C521012C3F8CA293B8803B7 /* RelayScheduleVM.swift */; };
 		C0DE15700000000000000001 /* ListItemScaffold.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE15700000000000000011 /* ListItemScaffold.swift */; };
@@ -3568,6 +3572,10 @@
 		B8A000012F00000000000006 /* ScheduleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleListView.swift; sourceTree = "<group>"; };
 		B8A000012F00000000000007 /* ScheduleListScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleListScreen.swift; sourceTree = "<group>"; };
 		B8A000012F00000000000017 /* CloudApiTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudApiTokenStore.swift; sourceTree = "<group>"; };
+		B8A000012F00000000000019 /* ScheduleChangeErrorParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleChangeErrorParser.swift; sourceTree = "<group>"; };
+		B8A000012F0000000000001B /* ScheduleListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleListViewModelTests.swift; sourceTree = "<group>"; };
+		B8A000012F0000000000001E /* ScheduleChangeErrorParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleChangeErrorParserTests.swift; sourceTree = "<group>"; };
+		B8A000012F00000000000020 /* CloudApiClientImplTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudApiClientImplTests.swift; sourceTree = "<group>"; };
 		B90000012F90000100000002 /* ExecuteActionTriggerActionUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecuteActionTriggerActionUseCase.swift; sourceTree = "<group>"; };
 		C0DE15700000000000000011 /* ListItemScaffold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListItemScaffold.swift; sourceTree = "<group>"; };
 		C0DE15700000000000000012 /* ListItemStatusIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListItemStatusIndicator.swift; sourceTree = "<group>"; };
@@ -5213,6 +5221,7 @@
 			children = (
 				A5CE732D2B469C25003F882C /* Esp */,
 				A54A06602AF50E2200C03DBC /* SuplaCloudServiceTests.swift */,
+				B8A000012F00000000000020 /* CloudApiClientImplTests.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -7826,6 +7835,7 @@
 				A59AB89B2A3052B000D91F1F /* ChannelList */,
 				A59AB8AC2A30718D00D91F1F /* GroupList */,
 				A59AB8B12A3078E900D91F1F /* SceneList */,
+				B8A000012F0000000000001C /* ScheduleList */,
 				A50CD3D42A4D99CF0012DD9B /* UpdateToken */,
 			);
 			path = Features;
@@ -8403,10 +8413,20 @@
 			isa = PBXGroup;
 			children = (
 				B8A000012F00000000000003 /* ScheduleListFeature.swift */,
+				B8A000012F00000000000019 /* ScheduleChangeErrorParser.swift */,
 				B8A000012F00000000000004 /* ScheduleListViewState.swift */,
 				B8A000012F00000000000005 /* ScheduleListViewModel.swift */,
 				B8A000012F00000000000006 /* ScheduleListView.swift */,
 				B8A000012F00000000000007 /* ScheduleListScreen.swift */,
+			);
+			path = ScheduleList;
+			sourceTree = "<group>";
+		};
+		B8A000012F0000000000001C /* ScheduleList */ = {
+			isa = PBXGroup;
+			children = (
+				B8A000012F0000000000001E /* ScheduleChangeErrorParserTests.swift */,
+				B8A000012F0000000000001B /* ScheduleListViewModelTests.swift */,
 			);
 			path = ScheduleList;
 			sourceTree = "<group>";
@@ -9454,6 +9474,7 @@
 				000000B8A000012F00000153 /* JSONValue.swift in Sources */,
 				B8A000012F00000000000016 /* CloudApiTokenStore.swift in Sources */,
 				B8A000012F00000000000009 /* ScheduleListFeature.swift in Sources */,
+				B8A000012F00000000000018 /* ScheduleChangeErrorParser.swift in Sources */,
 				B8A000012F00000000000010 /* ScheduleListViewState.swift in Sources */,
 				B8A000012F00000000000011 /* ScheduleListViewModel.swift in Sources */,
 				B8A000012F00000000000012 /* ScheduleListView.swift in Sources */,
@@ -10230,6 +10251,7 @@
 				A5E05BD42CB809A700202583 /* HistoryDataSet+Test.swift in Sources */,
 				A5F5C3E62C35501D0058E255 /* SuplaAppProviderMock.swift in Sources */,
 				A54A06612AF50E2200C03DBC /* SuplaCloudServiceTests.swift in Sources */,
+				B8A000012F0000000000001F /* CloudApiClientImplTests.swift in Sources */,
 				A5ABE5CF2ABD696900FFA50B /* DataMocks.swift in Sources */,
 				A59AB8F02A30ACB500D91F1F /* ToggleLocationUseCaseTests.swift in Sources */,
 				A59AB8CF2A30919500D91F1F /* LocationRepositoryMock.swift in Sources */,
@@ -10359,6 +10381,8 @@
 				A573B0B52A6037EA001E19D0 /* StartTimerUseCaseTests.swift in Sources */,
 				A5E40B682B86325300DB6ABE /* SuplaChannelGeneralPurposeMeasurementConfig+Mock.swift in Sources */,
 				A5E490532A3C7E8F006801FE /* AppSettingsVMTests.swift in Sources */,
+				B8A000012F0000000000001D /* ScheduleChangeErrorParserTests.swift in Sources */,
+				B8A000012F0000000000001A /* ScheduleListViewModelTests.swift in Sources */,
 				A59AB8DC2A30935B00D91F1F /* DeleteAllProfileDataUseCaseTests.swift in Sources */,
 				A5E40B712B8699CC00DB6ABE /* LoadChannelConfigUseCaseTests.swift in Sources */,
 				A55A8DCD2BB43CB600C540D4 /* ChannelGroupRelationRepositoryMock.swift in Sources */,
