@@ -849,3 +849,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Výchozí";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Vlastní";
 "action_trigger_temporary_unlocked" = "dočasně odemčeno";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Stav plánu se nepodařilo změnit. Zkuste to znovu.";
+"schedule_change_error_device_disabled" = "Stav plánu nelze změnit, protože je zařízení vypnuté.";
+"schedule_change_error_no_upcoming_execution" = "Plán nemá žádné nadcházející spuštění. Zkontrolujte datum začátku a konce.";
+"schedule_change_error_invalid_timing" = "Pravidlo opakování nebo datum spuštění plánu je neplatné. Zkontrolujte nastavení plánu.";
+"schedule_change_error_invalid_configuration" = "Konfigurace nebo akce plánu je neplatná. Zkontrolujte jeho nastavení.";
+"schedule_change_error_forbidden" = "Nemáte oprávnění tento plán změnit.";
+"schedule_change_error_not_found" = "Tento plán nebo jeho zařízení již nejsou dostupné. Aktualizujte seznam plánů a zkuste to znovu.";
+"schedule_change_error_valve_manually_closed" = "Tento ventil byl zavřen ručně. Před dalším pokusem jej ručně otevřete.";

@@ -28,6 +28,7 @@ extension ScheduleListFeature {
         @Published var editingScheduleId: Int?
         @Published var captionChangeDialogViewState: CaptionChangeDialogFeature.ViewState?
         @Published var updatingScheduleId: Int?
+        @Published var errorDialogState: SuplaCore.AlertDialogState?
 
         init(items: [ScheduleListItem]? = nil) {
             self.items = items

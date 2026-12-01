@@ -32,22 +32,21 @@ extension ScheduleListFeature {
         }
 
         private var activeProfile: AuthorizationProfile?
+        @MainActor private var scheduleOperationInProgress = false
 
         init(state: ViewState = ViewState()) {
             super.init(state: state)
         }
 
         override func onViewAppear() {
-            Task { await load() }
+            Task { await onRefresh() }
         }
 
         func onRefresh() async {
             // Keep the request alive if SwiftUI cancels the task running the refreshable action.
             let refreshTask = Task { @MainActor in
-                if activeProfile == nil {
+                await runScheduleOperation {
                     await load()
-                } else {
-                    await loadSchedules()
                 }
             }
             
@@ -56,6 +55,10 @@ extension ScheduleListFeature {
 
         func onTryAgain() {
             Task { await onRefresh() }
+        }
+
+        func onErrorDialogDismiss() {
+            state.errorDialogState = nil
         }
 
         func onAuthorizationDismiss() {
@@ -88,20 +91,22 @@ extension ScheduleListFeature {
                   let profile = activeProfile
             else { return }
             let password = credentialsViewState.password
-            credentialsViewState.loading = true
-            credentialsViewState.error = nil
 
             Task { @MainActor in
-                do {
-                    try await cloudApiClient.authenticate(email: profile.email, password: password, serverAddress: profile.serverAddress)
-                    state.credentialsViewState = nil
-                    await loadSchedules()
-                } catch CloudApiError.invalidCredentials {
-                    credentialsViewState.loading = false
-                    credentialsViewState.error = Strings.Status.errorInvalidData
-                } catch {
-                    credentialsViewState.loading = false
-                    credentialsViewState.error = Strings.Status.errorUnknown
+                await runScheduleOperation {
+                    credentialsViewState.loading = true
+                    credentialsViewState.error = nil
+                    defer { credentialsViewState.loading = false }
+
+                    do {
+                        try await cloudApiClient.authenticate(email: profile.email, password: password, serverAddress: profile.serverAddress)
+                        state.credentialsViewState = nil
+                        await loadSchedules()
+                    } catch CloudApiError.invalidCredentials {
+                        credentialsViewState.error = Strings.Status.errorInvalidData
+                    } catch {
+                        credentialsViewState.error = Strings.Status.errorUnknown
+                    }
                 }
             }
         }
@@ -115,27 +120,25 @@ extension ScheduleListFeature {
         }
 
         func onEnabledChanged(_ item: ScheduleListItem, enabled: Bool) {
-            guard !state.loading else { return }
-            state.updatingScheduleId = item.id
-            state.loading = true
-            state.loadingError = false
-
             Task { @MainActor in
-                do {
-                    var schedule = try await cloudApiClient.getSchedule(id: item.id)
-                    if schedule.enabled != enabled {
-                        schedule.enabled = enabled
-                        try await cloudApiClient.updateSchedule(id: item.id, schedule: schedule)
+                await runScheduleOperation(updating: item.id) {
+                    state.loadingError = false
+                    do {
+                        var schedule = try await cloudApiClient.getSchedule(id: item.id)
+                        if schedule.enabled != enabled {
+                            schedule.enabled = enabled
+                            try await cloudApiClient.updateSchedule(id: item.id, schedule: schedule)
+                        }
+                        await loadSchedules()
+                    } catch {
+                        await handleScheduleChangeError(error)
                     }
-                    await loadSchedules()
-                } catch {
-                    handle(error)
                 }
-                state.updatingScheduleId = nil
             }
         }
 
         func onTitleLongPress(_ item: ScheduleListItem) {
+            guard !state.loading else { return }
             state.editingScheduleId = item.id
             state.captionChangeDialogViewState = CaptionChangeDialogFeature.ViewState(
                 caption: item.userCaption,
@@ -153,25 +156,42 @@ extension ScheduleListFeature {
                   let captionChangeDialogViewState = state.captionChangeDialogViewState
             else { return }
             let caption = captionChangeDialogViewState.caption
-            captionChangeDialogViewState.processing = true
-            captionChangeDialogViewState.error = nil
 
             Task { @MainActor in
-                do {
-                    var schedule = try await cloudApiClient.getSchedule(id: scheduleId)
-                    schedule.caption = caption
-                    try await cloudApiClient.updateSchedule(id: scheduleId, schedule: schedule)
+                await runScheduleOperation {
+                    captionChangeDialogViewState.processing = true
+                    captionChangeDialogViewState.error = nil
+                    defer { captionChangeDialogViewState.processing = false }
 
-                    onCaptionChangeDismiss()
-                    await loadSchedules()
-                } catch CloudApiError.unauthorized {
-                    captionChangeDialogViewState.processing = false
-                    handle(CloudApiError.unauthorized)
-                } catch {
-                    captionChangeDialogViewState.processing = false
-                    captionChangeDialogViewState.error = Strings.Status.errorUnknown
+                    do {
+                        var schedule = try await cloudApiClient.getSchedule(id: scheduleId)
+                        schedule.caption = caption
+                        try await cloudApiClient.updateSchedule(id: scheduleId, schedule: schedule)
+
+                        onCaptionChangeDismiss()
+                        await loadSchedules()
+                    } catch CloudApiError.unauthorized {
+                        handle(CloudApiError.unauthorized)
+                    } catch {
+                        captionChangeDialogViewState.error = Strings.Status.errorUnknown
+                    }
                 }
             }
+        }
+
+        @MainActor
+        private func runScheduleOperation(updating scheduleId: Int? = nil, _ operation: @MainActor () async -> Void) async {
+            guard !scheduleOperationInProgress else { return }
+            scheduleOperationInProgress = true
+            state.updatingScheduleId = scheduleId
+            state.loading = true
+            defer {
+                state.updatingScheduleId = nil
+                state.loading = false
+                scheduleOperationInProgress = false
+            }
+
+            await operation()
         }
 
         @MainActor
@@ -192,11 +212,6 @@ extension ScheduleListFeature {
                 }
             }
 
-            guard tokenStore.token != nil else {
-                presentAuthorization()
-                return
-            }
-            
             await loadSchedules()
         }
 
@@ -208,30 +223,68 @@ extension ScheduleListFeature {
                 return
             }
 
-            state.loading = true
             state.loadingError = false
             do {
                 let schedules = try await cloudApiClient.getSchedules()
                 state.items = schedules.map(makeItem)
-                state.loading = false
-                state.loadingError = false
             } catch {
                 handle(error)
             }
         }
 
         @MainActor
-        private func handle(_ error: Error) {
+        private func handleScheduleChangeError(_ error: Error) async {
             SALog.error(String(describing: error))
-            
-            if Task.isCancelled || error is CancellationError || error.asAFError?.isExplicitlyCancelledError == true {
-                state.loading = false
-                state.updatingScheduleId = nil
+
+            if isCancellation(error) {
+                return
+            }
+            if case CloudApiError.unauthorized = error {
+                tokenStore.clean()
+                state.items = nil
+                state.loadingError = false
+                presentAuthorization()
                 return
             }
 
-            state.loading = false
-            state.updatingScheduleId = nil
+            state.loadingError = false
+            state.errorDialogState = SuplaCore.AlertDialogState(
+                header: Strings.General.error,
+                message: ScheduleChangeErrorParser.message(for: error),
+                positiveButtonText: Strings.General.ok,
+                negativeButtonText: nil
+            )
+            await refreshSchedulesKeepingVisibleList()
+        }
+
+        @MainActor
+        private func refreshSchedulesKeepingVisibleList() async {
+            guard activeProfile != nil, tokenStore.token != nil else { return }
+            do {
+                let schedules = try await cloudApiClient.getSchedules()
+                state.items = schedules.map(makeItem)
+                state.loadingError = false
+            } catch {
+                guard !isCancellation(error) else { return }
+                if case CloudApiError.unauthorized = error {
+                    tokenStore.clean()
+                    state.items = nil
+                    state.errorDialogState = nil
+                    presentAuthorization()
+                }
+            }
+        }
+
+        private func isCancellation(_ error: Error) -> Bool {
+            Task.isCancelled || error is CancellationError || error.asAFError?.isExplicitlyCancelledError == true
+        }
+
+        @MainActor
+        private func handle(_ error: Error) {
+            SALog.error(String(describing: error))
+            
+            guard !isCancellation(error) else { return }
+
             if case CloudApiError.unauthorized = error {
                 tokenStore.clean()
                 state.items = nil
@@ -244,7 +297,6 @@ extension ScheduleListFeature {
 
         @MainActor
         private func presentAuthorization() {
-            state.loading = false
             guard let profile = activeProfile else { return }
             state.credentialsViewState = CredentialsFeature.ViewState(
                 visible: true,

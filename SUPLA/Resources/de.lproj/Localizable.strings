@@ -887,3 +887,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Standard";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Benutzerdefiniert";
 "action_trigger_temporary_unlocked" = "vorübergehend entsperrt";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Der Zeitplanstatus konnte nicht geändert werden. Bitte versuchen Sie es erneut.";
+"schedule_change_error_device_disabled" = "Der Status des Zeitplans kann nicht geändert werden, weil das Gerät deaktiviert ist.";
+"schedule_change_error_no_upcoming_execution" = "Für den Zeitplan ist keine zukünftige Ausführung geplant. Prüfen Sie Start- und Enddatum.";
+"schedule_change_error_invalid_timing" = "Die Wiederholungsregel oder das Ausführungsdatum des Zeitplans ist ungültig. Prüfen Sie die Einstellungen.";
+"schedule_change_error_invalid_configuration" = "Die Konfiguration oder Aktion des Zeitplans ist ungültig. Prüfen Sie die Einstellungen.";
+"schedule_change_error_forbidden" = "Sie sind nicht berechtigt, diesen Zeitplan zu ändern.";
+"schedule_change_error_not_found" = "Dieser Zeitplan oder sein Gerät ist nicht mehr verfügbar. Aktualisieren Sie die Zeitplanliste und versuchen Sie es erneut.";
+"schedule_change_error_valve_manually_closed" = "Dieses Ventil wurde manuell geschlossen. Öffnen Sie es manuell und versuchen Sie es erneut.";

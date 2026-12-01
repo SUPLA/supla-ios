@@ -848,3 +848,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Predvolené";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Vlastné";
 "action_trigger_temporary_unlocked" = "dočasne odomknuté";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Stav harmonogramu sa nepodarilo zmeniť. Skúste to znova.";
+"schedule_change_error_device_disabled" = "Stav harmonogramu nemožno zmeniť, pretože zariadenie je vypnuté.";
+"schedule_change_error_no_upcoming_execution" = "Harmonogram nemá naplánované žiadne budúce spustenie. Skontrolujte dátum začiatku a konca.";
+"schedule_change_error_invalid_timing" = "Pravidlo opakovania alebo dátum spustenia harmonogramu nie je platný. Skontrolujte jeho nastavenia.";
+"schedule_change_error_invalid_configuration" = "Konfigurácia alebo akcia harmonogramu nie je platná. Skontrolujte jeho nastavenia.";
+"schedule_change_error_forbidden" = "Nemáte oprávnenie zmeniť tento harmonogram.";
+"schedule_change_error_not_found" = "Tento harmonogram alebo jeho zariadenie už nie sú dostupné. Obnovte zoznam harmonogramov a skúste to znova.";
+"schedule_change_error_valve_manually_closed" = "Tento ventil bol zatvorený manuálne. Pred ďalším pokusom ho otvorte manuálne.";

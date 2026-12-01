@@ -18,7 +18,13 @@
 
 import Foundation
 
-final class CloudApiTokenStore {
+protocol CloudApiTokenStore {
+    var token: CloudApiToken? { get }
+    func save(_ token: CloudApiToken)
+    func clean()
+}
+
+final class CloudApiTokenStoreImpl: CloudApiTokenStore {
     private let key = "cloudApiAccessToken"
 
     var token: CloudApiToken? {

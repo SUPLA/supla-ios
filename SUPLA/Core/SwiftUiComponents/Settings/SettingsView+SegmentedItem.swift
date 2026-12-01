@@ -35,7 +35,7 @@ extension SettingsView {
             SettingsView.Row {
                 Text(label)
                     .fontBodyMedium()
-                Spacer(minLength: Distance.small)
+                Spacer(minLength: Distance.default)
                 SuplaCore.SegmentedPicker(selected: selected, items: items)
                     .fixedSize(horizontal: true, vertical: false)
                     .padding(.vertical, 4)

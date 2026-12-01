@@ -849,3 +849,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "За замовчуванням";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Власний";
 "action_trigger_temporary_unlocked" = "тимчасово розблоковано";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Не вдалося змінити стан розкладу. Спробуйте ще раз.";
+"schedule_change_error_device_disabled" = "Не можна змінити стан розкладу, оскільки пристрій вимкнено.";
+"schedule_change_error_no_upcoming_execution" = "Для розкладу не заплановано майбутніх запусків. Перевірте дати початку й завершення.";
+"schedule_change_error_invalid_timing" = "Правило повторення або дата виконання розкладу неправильні. Перевірте налаштування розкладу.";
+"schedule_change_error_invalid_configuration" = "Конфігурація або дія розкладу неправильні. Перевірте налаштування.";
+"schedule_change_error_forbidden" = "У вас немає дозволу змінювати цей розклад.";
+"schedule_change_error_not_found" = "Цей розклад або його пристрій більше недоступні. Оновіть список і спробуйте ще раз.";
+"schedule_change_error_valve_manually_closed" = "Цей клапан закрили вручну. Відкрийте його вручну, перш ніж спробувати ще раз.";

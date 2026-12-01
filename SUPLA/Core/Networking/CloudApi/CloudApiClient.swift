@@ -19,7 +19,14 @@
 import Alamofire
 import Foundation
 
-final class CloudApiClient {
+protocol CloudApiClient {
+    func authenticate(email: String, password: String, serverAddress: String?) async throws
+    func getSchedules() async throws -> [CloudApi.ScheduleDto]
+    func getSchedule(id: Int) async throws -> CloudApi.ScheduleDto
+    func updateSchedule(id: Int, schedule: CloudApi.ScheduleDto) async throws
+}
+
+final class CloudApiClientImpl: CloudApiClient {
     @Singleton<CloudApiTokenStore> private var tokenStore
     
     private let session: Session
@@ -46,7 +53,7 @@ final class CloudApiClient {
         let (data, response) = try await perform(request)
         guard (200..<300).contains(response.statusCode) else {
             if response.statusCode == 401 || response.statusCode == 403 { throw CloudApiError.invalidCredentials }
-            throw CloudApiError.http(response.statusCode)
+            throw CloudApiError.http(response.statusCode, message: Self.apiErrorMessage(in: data))
         }
 
         let auth = try jsonDecoder.decode(CloudApi.ApiAuthResponse.self, from: data)
@@ -102,7 +109,9 @@ final class CloudApiClient {
 
         let (data, response) = try await perform(request)
         if response.statusCode == 401 { throw CloudApiError.unauthorized }
-        guard (200..<300).contains(response.statusCode) else { throw CloudApiError.http(response.statusCode) }
+        guard (200..<300).contains(response.statusCode) else {
+            throw CloudApiError.http(response.statusCode, message: Self.apiErrorMessage(in: data))
+        }
         return data
     }
 
@@ -113,11 +122,25 @@ final class CloudApiClient {
             throw CloudApiError.invalidResponse
         }
 
+        let statusCode = httpResponse.statusCode
         guard let data = response.value else {
+            // A non-success response can still have a useful API message even when
+            // Alamofire cannot serialize an empty or malformed response body.
+            if !(200..<300).contains(statusCode) {
+                return (response.data ?? Data(), httpResponse)
+            }
             if let error = response.error { throw error }
             throw CloudApiError.invalidResponse
         }
         return (data, httpResponse)
+    }
+
+    static func apiErrorMessage(in data: Data) -> String? {
+        guard let payload = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let message = payload["message"] as? String
+        else { return nil }
+        let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmedMessage.isEmpty ? nil : trimmedMessage
     }
 
     private static func baseURL(from address: String?) -> URL? {
@@ -165,5 +188,5 @@ enum CloudApiError: Error {
     case unauthorized
     case invalidURL
     case invalidResponse
-    case http(Int)
+    case http(Int, message: String?)
 }

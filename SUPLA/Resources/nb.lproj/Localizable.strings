@@ -848,3 +848,13 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Standard";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Tilpasset";
 "action_trigger_temporary_unlocked" = "midlertidig låst opp";
+
+/* Schedule change errors */
+"schedule_change_error_generic" = "Kunne ikke endre tidsplanen. Prøv igjen.";
+"schedule_change_error_device_disabled" = "Statusen til tidsplanen kan ikke endres fordi enheten er deaktivert.";
+"schedule_change_error_no_upcoming_execution" = "Tidsplanen har ingen kommende kjøringer. Kontroller start- og sluttdatoen.";
+"schedule_change_error_invalid_timing" = "Gjentakelsesregelen eller kjøringsdatoen for tidsplanen er ugyldig. Kontroller tidsplaninnstillingene.";
+"schedule_change_error_invalid_configuration" = "Konfigurasjonen eller handlingen for tidsplanen er ugyldig. Kontroller innstillingene.";
+"schedule_change_error_forbidden" = "Du har ikke tillatelse til å endre denne tidsplanen.";
+"schedule_change_error_not_found" = "Denne tidsplanen eller enheten er ikke lenger tilgjengelig. Oppdater tidsplanlisten og prøv igjen.";
+"schedule_change_error_valve_manually_closed" = "Denne ventilen ble stengt manuelt. Åpne den manuelt før du prøver igjen.";
