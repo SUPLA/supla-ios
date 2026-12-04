@@ -916,6 +916,10 @@ struct Strings {
         }
     }
 
+    struct ChannelCurrentState {
+        static let timeLeft = "channel_current_state_left".toLocalized()
+    }
+
     struct ActionTrigger {
         static let relatedButtons = "action_trigger_list_related_title".toLocalized()
         static let scheduleButtonMode = "action_trigger_schedule_button_mode".toLocalized()

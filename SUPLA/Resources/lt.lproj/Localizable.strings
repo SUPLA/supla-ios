@@ -852,6 +852,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Pasirinktinis";
 "action_trigger_temporary_unlocked" = "laikinai atrakinta";
 
+"channel_current_state_left" = "Liko: %1$@ (%2$ld sek.)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Nepavyko pakeisti tvarkaraščio būsenos. Bandykite dar kartą.";
 "schedule_change_error_device_disabled" = "Tvarkaraščio būsenos pakeisti negalima, nes įrenginys išjungtas.";

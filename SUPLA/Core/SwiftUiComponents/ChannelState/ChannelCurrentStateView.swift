@@ -25,12 +25,14 @@ struct ChannelCurrentState {
         let icon: IconResult?
         let value: String
         let iconColor: Color?
+        let timerEndDate: Date?
         
-        init(label: String, icon: IconResult?, value: String, iconColor: Color? = nil) {
+        init(label: String, icon: IconResult?, value: String, iconColor: Color? = nil, timerEndDate: Date? = nil) {
             self.label = label
             self.icon = icon
             self.value = value
             self.iconColor = iconColor
+            self.timerEndDate = timerEndDate
         }
     }
     
@@ -40,6 +42,10 @@ struct ChannelCurrentState {
         let iconColor: Color?
         let stateValue: String
         let padding: EdgeInsets?
+        let timerEndDate: Date?
+
+        @State private var lastTick = Date.distantPast
+        @State private var fitsHorizontally = false
         
         init(stateLabel: String, icon: IconResult?, stateValue: String) {
             self.stateLabel = stateLabel
@@ -47,6 +53,7 @@ struct ChannelCurrentState {
             self.iconColor = nil
             self.stateValue = stateValue
             self.padding = nil
+            self.timerEndDate = nil
         }
         
         init(data: Data, padding: EdgeInsets? = nil) {
@@ -55,28 +62,135 @@ struct ChannelCurrentState {
             self.stateValue = data.value
             self.iconColor = data.iconColor
             self.padding = padding
+            self.timerEndDate = data.timerEndDate
         }
         
         var body: some SwiftUI.View {
-            HStack(spacing: Distance.tiny) {
-                Spacer()
-                Text(stateLabel.uppercased())
-                    .fontBodyMedium()
-                    .textColor(Color.Supla.onSurfaceVariant)
-                
-                if let icon {
-                    icon.image
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 25, height: 25)
-                        .if(iconColor != nil) { $0.foregroundColor(iconColor!) }
-                }
-                
-                Text(stateValue.ucFirst())
-                    .font(.Supla.bodyMedium.bold())
-                Spacer()
+            if let timerEndDate {
+                stateRow(remainingTime(until: timerEndDate))
+                    .task(id: timerEndDate) {
+                        await refreshCountdown(until: timerEndDate)
+                    }
+            } else {
+                stateRow(nil)
             }
+        }
+
+        private func stateRow(_ remainingSeconds: Int?) -> some SwiftUI.View {
+            HStack(alignment: remainingSeconds != nil && !fitsHorizontally ? .top : .center, spacing: Distance.tiny) {
+                Spacer(minLength: remainingSeconds == nil ? nil : 0)
+                stateHeading
+
+                if let remainingSeconds {
+                    if fitsHorizontally {
+                        HStack(spacing: Distance.tiny) {
+                            valueText
+                            countdown(remainingSeconds)
+                        }
+                    } else {
+                        VStack(alignment: .leading, spacing: 4) {
+                            valueText
+                            countdown(remainingSeconds)
+                        }
+                    }
+                } else {
+                    valueText
+                }
+                Spacer(minLength: remainingSeconds == nil ? nil : 0)
+            }
+            .background {
+                if let remainingSeconds {
+                    GeometryReader { available in
+                        HStack(spacing: Distance.tiny) {
+                            // Include the label and icon when measuring the space for a single row.
+                            Color.clear.frame(width: 0, height: 0)
+                            stateHeading
+                            valueText
+                            countdown(remainingSeconds)
+                            Color.clear.frame(width: 0, height: 0)
+                        }
+                        .fixedSize()
+                        .hidden()
+                        .background {
+                            GeometryReader { ideal in
+                                Color.clear.preference(
+                                    key: CountdownFitsPreference.self,
+                                    value: ideal.size.width <= available.size.width
+                                )
+                            }
+                        }
+                    }
+                    .accessibilityHidden(true)
+                }
+            }
+            .onPreferenceChange(CountdownFitsPreference.self) { fitsHorizontally = $0 }
             .padding(padding ?? .init(top: Distance.default, leading: Distance.default, bottom: 0, trailing: Distance.default))
+        }
+
+        @ViewBuilder
+        private var stateHeading: some SwiftUI.View {
+            Text(stateLabel.uppercased())
+                .fontBodyMedium()
+                .textColor(Color.Supla.onSurfaceVariant)
+
+            if let icon {
+                icon.image
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 25, height: 25)
+                    .if(iconColor != nil) { $0.foregroundColor(iconColor!) }
+            }
+        }
+
+        private var valueText: some SwiftUI.View {
+            Text(stateValue.ucFirst())
+                .font(.Supla.bodyMedium.bold())
+        }
+
+        private func countdown(_ seconds: Int) -> some SwiftUI.View {
+            @Singleton<ValuesFormatter> var valuesFormatter
+            let duration = valuesFormatter.shortDuration(seconds: seconds)
+            return HStack(spacing: 4) {
+                Image(.Icons.timer)
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 16, height: 16)
+                    .foregroundColor(Color.Supla.onSurfaceVariant)
+                    .accessibilityHidden(true)
+                Text(Strings.ChannelCurrentState.timeLeft.arguments(duration, seconds))
+                    .fontBodySmall()
+                    .monospacedDigit()
+            }
+        }
+
+        private func remainingTime(until endDate: Date) -> Int? {
+            let remaining = endDate.timeIntervalSince(max(lastTick, Date()))
+            return remaining > 0 ? Int(remaining) : nil
+        }
+
+        @MainActor
+        private func refreshCountdown(until endDate: Date) async {
+            while !Task.isCancelled {
+                let now = Date()
+                lastTick = now
+                let remaining = endDate.timeIntervalSince(now)
+                guard remaining > 0 else { return }
+
+                do {
+                    try await Task.sleep(nanoseconds: UInt64(min(remaining, 1) * 1_000_000_000))
+                } catch {
+                    return
+                }
+            }
+        }
+    }
+
+    private struct CountdownFitsPreference: PreferenceKey {
+        static let defaultValue = false
+
+        static func reduce(value: inout Bool, nextValue: () -> Bool) {
+            value = nextValue()
         }
     }
 }

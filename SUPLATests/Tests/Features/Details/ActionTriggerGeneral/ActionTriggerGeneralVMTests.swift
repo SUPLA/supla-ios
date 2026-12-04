@@ -33,6 +33,7 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
     private lazy var getDeviceConfigUseCase = ActionTriggerGetDeviceConfigUseCaseMock()
     private lazy var executeSimpleActionUseCase = ExecuteSimpleAction.Mock()
     private lazy var executeActionTriggerActionUseCase = ExecuteActionTriggerActionUseCaseMock()
+    private lazy var suplaClientProvider = SuplaClientProviderMock()
     private lazy var dateProvider = DateProviderMock()
     private lazy var schedulers = ActionTriggerImmediateSchedulers()
 
@@ -45,6 +46,7 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
         DiContainer.shared.register(type: GetDeviceConfigUseCase.self, getDeviceConfigUseCase)
         DiContainer.shared.register(type: ExecuteSimpleAction.UseCase.self, executeSimpleActionUseCase)
         DiContainer.shared.register(type: ExecuteActionTriggerActionUseCase.UseCase.self, executeActionTriggerActionUseCase)
+        DiContainer.shared.register(type: SuplaClientProvider.self, suplaClientProvider)
         DiContainer.shared.register(type: DateProvider.self, dateProvider)
         DiContainer.shared.register(type: ValuesFormatter.self, ValuesFormatterMock())
         DiContainer.shared.register(type: SuplaSchedulers.self, schedulers)
@@ -52,6 +54,8 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
         dateProvider.currentDayOfWeekReturns = .sunday
         dateProvider.currentHourReturns = 0
         dateProvider.currentMinuteReturns = 0
+        dateProvider.currentTimestampReturns = .single(100)
+        suplaClientProvider.suplaClientMock.getServerTimeDiffInSecMock.returns = .single(0)
     }
 
     override func tearDown() {
@@ -139,11 +143,36 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
     }
 
     func test_temporaryUnlockActiveIsShownAsCurrentManualMode() {
-        let channel = makeChannel(mode: .lockedTemporaryUnlockAllowed, valueFlags: temporaryUnlockActiveFlag)
+        let channel = makeChannel(mode: .lockedTemporaryUnlockAllowed, valueFlags: temporaryUnlockActiveFlag, timerEndsAt: 400)
         load(channel)
 
         XCTAssertEqual(viewModel.state.channelCurrentStateData?.label, "\(Strings.ActionTrigger.scheduleButtonMode):")
         XCTAssertEqual(viewModel.state.channelCurrentStateData?.value, Strings.ActionTrigger.temporaryUnlocked)
+        XCTAssertEqual(viewModel.state.channelCurrentStateData?.timerEndDate, Date(timeIntervalSince1970: 400))
+    }
+
+    func test_expiredTimerIsNotPassedToCurrentState() {
+        load(makeChannel(mode: .lockedTemporaryUnlockAllowed, valueFlags: temporaryUnlockActiveFlag, timerEndsAt: 99))
+
+        XCTAssertNotNil(viewModel.state.channelCurrentStateData)
+        XCTAssertNil(viewModel.state.channelCurrentStateData?.timerEndDate)
+    }
+
+    func test_offlineModeDoesNotPassTimerToCurrentState() {
+        load(makeChannel(mode: .lockedTemporaryUnlockAllowed, valueFlags: temporaryUnlockActiveFlag, online: false, timerEndsAt: 400))
+
+        XCTAssertEqual(viewModel.state.channelCurrentStateData?.value, Strings.SwitchDetail.stateOffline)
+        XCTAssertNil(viewModel.state.channelCurrentStateData?.timerEndDate)
+    }
+
+    func test_weeklyModeDoesNotDisplayCurrentStateWithTimer() {
+        load(makeChannel(
+            mode: .lockedTemporaryUnlockAllowed,
+            valueFlags: weeklyScheduleFlag | temporaryUnlockActiveFlag,
+            timerEndsAt: 400
+        ))
+
+        XCTAssertNil(viewModel.state.channelCurrentStateData)
     }
 
     func test_temporaryUnlockDialogClampsDurationAndExecutesTemporaryUnlock() {
@@ -235,7 +264,8 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
         mode: SuplaButtonMode,
         valueFlags: UInt8 = 0,
         online: Bool = true,
-        channelFlags: Int64 = Int64(SUPLA_CHANNEL_FLAG_BUTTON_MODE_SUPPORTED)
+        channelFlags: Int64 = Int64(SUPLA_CHANNEL_FLAG_BUTTON_MODE_SUPPORTED),
+        timerEndsAt: UInt32? = nil
     ) -> SAChannel {
         let bytes: [UInt8] = [0, 0, 0, 0, 0, UInt8(mode.value), valueFlags, 0]
         let channelValue = SAChannelValue(testContext: nil)
@@ -247,6 +277,20 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
         channel.func = SUPLA_CHANNELFNC_ACTIONTRIGGER
         channel.flags = channelFlags
         channel.value = channelValue
+        if let timerEndsAt {
+            var timer = TTimerState_ExtendedValue()
+            timer.CountdownEndsAt = timerEndsAt
+            var extendedValue = TSuplaChannelExtendedValue()
+            extendedValue.type = CChar(EV_TYPE_TIMER_STATE_V1)
+            extendedValue.size = UInt32(MemoryLayout<TTimerState_ExtendedValue>.size)
+            withUnsafeMutableBytes(of: &extendedValue.value) { destination in
+                withUnsafeBytes(of: &timer) { destination.copyBytes(from: $0) }
+            }
+
+            let channelExtendedValue = SAChannelExtendedValue(testContext: nil)
+            channelExtendedValue.setValueWith(&extendedValue)
+            channel.ev = channelExtendedValue
+        }
         return channel
     }
 

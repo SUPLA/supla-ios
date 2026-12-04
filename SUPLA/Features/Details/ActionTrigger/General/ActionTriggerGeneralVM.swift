@@ -189,7 +189,8 @@ extension ActionTriggerGeneralFeature {
                 state.channelCurrentStateData = .init(
                     label: "\(Strings.ActionTrigger.scheduleButtonMode):",
                     icon: nil,
-                    value: currentModeLabel(atValue?.buttonMode ?? .notSet, temporaryUnlockActive: temporaryUnlockActive)
+                    value: currentModeLabel(atValue?.buttonMode ?? .notSet, temporaryUnlockActive: temporaryUnlockActive),
+                    timerEndDate: channel.timerEndDate
                 )
             }
             state.channelProgramState = programState(

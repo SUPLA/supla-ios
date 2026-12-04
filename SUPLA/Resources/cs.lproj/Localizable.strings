@@ -850,6 +850,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Vlastní";
 "action_trigger_temporary_unlocked" = "dočasně odemčeno";
 
+"channel_current_state_left" = "Zbývá: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Stav plánu se nepodařilo změnit. Zkuste to znovu.";
 "schedule_change_error_device_disabled" = "Stav plánu nelze změnit, protože je zařízení vypnuté.";

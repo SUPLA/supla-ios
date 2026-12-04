@@ -246,6 +246,23 @@ final class ThermostatControlView: UIView {
         super.init(coder: aDecoder)
         setupView()
     }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+
+        if window != nil {
+            updateDialColors()
+        }
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+
+        if window != nil,
+           traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
+            updateDialColors()
+        }
+    }
     
     override func layoutSubviews() {
         temperatureCircleShape.frame = bounds
@@ -337,6 +354,16 @@ final class ThermostatControlView: UIView {
         activeSetpointToDrag = nil
     }
     
+    private func updateDialColors() {
+        let traits = traitCollection
+        let surface = UIColor.surface.resolvedColor(with: traits).cgColor
+        let background = UIColor.background.resolvedColor(with: traits).cgColor
+
+        temperatureCircleShape.fillColor = surface
+        controlCircleShape.fillColor = surface
+        controlCircleInnerBottomShadow.fillColor = background
+    }
+
     private func setupView() {
         layer.addSublayer(controlCircleShape)
         layer.addSublayer(controlCircleInnerBottomShadow)
@@ -482,8 +509,6 @@ private class TemperatureCircleLayer: CAShapeLayer {
     }
     
     private func setupView() {
-        fillColor = UIColor.surface.cgColor
-        
         // shadow
         shadowRadius = 12
         shadowOpacity = 0.25
@@ -551,8 +576,6 @@ private class ControlCircleLayer: CAShapeLayer {
     
     override init() {
         super.init()
-        fillColor = UIColor.surface.cgColor
-        
         addSublayer(setpointRangeSublayer)
     }
     
@@ -681,7 +704,6 @@ private class ControlCircleInnerBottomShadow: CAShapeLayer {
     }
     
     private func setupView() {
-        fillColor = UIColor.background.cgColor
         strokeColor = UIColor.clear.cgColor
         lineWidth = 1
         

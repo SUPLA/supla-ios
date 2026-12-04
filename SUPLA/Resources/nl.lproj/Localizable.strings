@@ -850,6 +850,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Aangepast";
 "action_trigger_temporary_unlocked" = "tijdelijk ontgrendeld";
 
+"channel_current_state_left" = "Resterend: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Het schema kon niet worden gewijzigd. Probeer het opnieuw.";
 "schedule_change_error_device_disabled" = "De status van het schema kan niet worden gewijzigd omdat het apparaat is uitgeschakeld.";

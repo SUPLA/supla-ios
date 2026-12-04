@@ -888,6 +888,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Benutzerdefiniert";
 "action_trigger_temporary_unlocked" = "vorübergehend entsperrt";
 
+"channel_current_state_left" = "Verbleibend: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Der Zeitplanstatus konnte nicht geändert werden. Bitte versuchen Sie es erneut.";
 "schedule_change_error_device_disabled" = "Der Status des Zeitplans kann nicht geändert werden, weil das Gerät deaktiviert ist.";

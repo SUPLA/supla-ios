@@ -30,6 +30,7 @@ final class SlatTiltSlider: UISlider {
     static let defaultMinDegrees: Float = 0
     static let defaultMaxDegrees: Float = 180
     static let slatMaxAngle: Float = 60
+    private static let shadowPadding: CGFloat = 10
     
     override var intrinsicContentSize: CGSize {
         CGSizeMake(super.intrinsicContentSize.width, 40)
@@ -85,7 +86,7 @@ final class SlatTiltSlider: UISlider {
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        drawingView.frame = bounds
+        drawingView.frame = bounds.insetBy(dx: -Self.shadowPadding, dy: -Self.shadowPadding)
         bringSubviewToFront(drawingView)
         drawingView.setNeedsDisplay()
     }
@@ -105,6 +106,7 @@ final class SlatTiltSlider: UISlider {
     
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
+        clipsToBounds = false
         minimumValue = 0
         maximumValue = 100
         minimumTrackTintColor = .grayLight
@@ -140,6 +142,7 @@ final class SlatTiltSlider: UISlider {
     }
 
     private func drawDecorations(in context: CGContext) {
+        context.translateBy(x: Self.shadowPadding, y: Self.shadowPadding)
         let track = trackRect(forBounds: bounds)
         for marker in markers {
             let center = CGPoint(x: xPosition(for: marker.value, track: track), y: track.midY)

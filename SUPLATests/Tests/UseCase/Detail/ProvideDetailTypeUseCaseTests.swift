@@ -394,17 +394,9 @@ final class ProvideDetailTypeUseCaseTests: XCTestCase {
         )
 
         doTest(
-            expectedResult: .standardDetail(pages: [.switchGeneral]),
+            expectedResult: .standardDetail(pages: [.switchGeneral, .actionTriggerList]),
             channel: root,
             children: [nestedChild]
-        )
-
-        XCTAssertEqual(
-            useCase.invoke(channelWithChildren: ChannelWithChildren(
-                channel: nestedParent,
-                children: nestedChild.children
-            )),
-            .standardDetail(pages: [.switchGeneral, .actionTriggerList])
         )
     }
 
@@ -413,7 +405,7 @@ final class ProvideDetailTypeUseCaseTests: XCTestCase {
         channel.func = SUPLA_CHANNELFNC_RGBLIGHTING
 
         doTest(
-            expectedResult: .rgbwDetail(pages: [.rgb]),
+            expectedResult: .rgbwDetail(pages: [.rgb, .actionTriggerList]),
             channel: channel,
             children: [makeActionTrigger(relationType: .default)]
         )

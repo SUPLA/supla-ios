@@ -851,6 +851,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Po meri";
 "action_trigger_temporary_unlocked" = "začasno odklenjeno";
 
+"channel_current_state_left" = "Preostali čas: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Stanja urnika ni bilo mogoče spremeniti. Poskusite znova.";
 "schedule_change_error_device_disabled" = "Stanja urnika ni mogoče spremeniti, ker je naprava izklopljena.";

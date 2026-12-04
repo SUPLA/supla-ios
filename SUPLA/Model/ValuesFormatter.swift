@@ -63,6 +63,22 @@ func getPercentageString(_ value: Double) -> String {
     }
 }
 
+extension ValuesFormatter {
+    func shortDuration(seconds: Int) -> String {
+        let hours = seconds / HOUR_IN_SEC
+        let minutes = seconds.minutesInHour
+        let secondsInMinute = seconds.secondsInMinute
+
+        if hours > 0 {
+            return "\(hours):\(getTimeString(hour: nil, minute: minutes, second: secondsInMinute))"
+        }
+        if minutes > 0 {
+            return "\(minutes):\(getTimeString(hour: nil, minute: nil, second: secondsInMinute))"
+        }
+        return String(secondsInMinute)
+    }
+}
+
 final class ValuesFormatterImpl: ValuesFormatter {
     
     private let settings = GroupShared.Implementation()

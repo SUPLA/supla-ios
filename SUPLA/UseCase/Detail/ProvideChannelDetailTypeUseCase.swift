@@ -130,6 +130,9 @@ final class ProvideChannelDetailTypeUseCaseImpl: BaseDetailTypeProviderUseCase, 
         if (channelWithChildren.channel.flags & Int64(SUPLA_CHANNEL_FLAG_WEEKLY_SCHEDULE) > 0) {
             list.append(.gateSchedule)
         }
+        if (channelWithChildren.hasActionTriggers) {
+            list.append(.actionTriggerList)
+        }
         return list
     }
 
@@ -166,7 +169,7 @@ final class ProvideChannelDetailTypeUseCaseImpl: BaseDetailTypeProviderUseCase, 
 
 private extension ChannelWithChildren {
     var hasActionTriggers: Bool {
-        children.contains {
+        allDescendantFlat.contains {
             $0.relationType == .default && $0.channel.func == SUPLA_CHANNELFNC_ACTIONTRIGGER
         }
     }
@@ -181,6 +184,7 @@ private extension Int32 {
         self == SUPLA_CHANNELFNC_DIMMER ||
             self == SUPLA_CHANNELFNC_DIMMER_CCT ||
             self == SUPLA_CHANNELFNC_DIMMERANDRGBLIGHTING ||
-            self == SUPLA_CHANNELFNC_DIMMER_CCT_AND_RGB
+            self == SUPLA_CHANNELFNC_DIMMER_CCT_AND_RGB ||
+            self == SUPLA_CHANNELFNC_RGBLIGHTING
     }
 }

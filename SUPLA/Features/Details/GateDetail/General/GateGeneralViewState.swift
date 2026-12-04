@@ -36,7 +36,6 @@ extension GateGeneralFeature {
         @Published var autoActive: Bool = false
         @Published var showOpenAndCloseWarning: Bool = false
         @Published var offline: Bool = false
-        @Published var currentlyOpen: Bool = false
         @Published var forceSupported: Bool = false
         @Published var forceActive: Bool = false
         @Published var forceButtonDisabled: Bool = false

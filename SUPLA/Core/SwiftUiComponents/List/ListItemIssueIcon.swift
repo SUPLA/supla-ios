@@ -27,7 +27,7 @@ struct ListItemIssueIcon: View {
             Image(uiImage: icon)
                 .resizable()
                 .scaledToFit()
-                .frame(width: Dimens.iconSizeList, height: Dimens.iconSizeList)
+                .frame(width: Dimens.iconSize, height: Dimens.iconSize)
                 .foregroundColor(.Supla.onBackground)
         }
     }

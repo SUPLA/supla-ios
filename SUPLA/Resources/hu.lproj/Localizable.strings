@@ -890,6 +890,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Egyéni";
 "action_trigger_temporary_unlocked" = "ideiglenesen feloldva";
 
+"channel_current_state_left" = "Hátralévő idő: %1$@ (%2$ld mp)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Nem sikerült módosítani az ütemezés állapotát. Próbálja újra.";
 "schedule_change_error_device_disabled" = "Az ütemezés állapota nem módosítható, mert az eszköz le van tiltva.";

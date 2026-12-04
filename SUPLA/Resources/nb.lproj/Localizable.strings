@@ -849,6 +849,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Tilpasset";
 "action_trigger_temporary_unlocked" = "midlertidig låst opp";
 
+"channel_current_state_left" = "Gjenstår: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Kunne ikke endre tidsplanen. Prøv igjen.";
 "schedule_change_error_device_disabled" = "Statusen til tidsplanen kan ikke endres fordi enheten er deaktivert.";

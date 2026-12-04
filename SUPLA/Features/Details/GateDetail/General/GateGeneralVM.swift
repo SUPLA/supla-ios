@@ -63,7 +63,7 @@ extension GateGeneralFeature {
                 executeRelayActionUseCase.invoke(
                     type: itemBundle.subjectType,
                     remoteId: itemBundle.remoteId,
-                    mode: state.currentlyOpen ? .forcedOn : .forcedOff
+                    mode: .forcedOff
                 )
                 .asDriverWithoutError()
                 .drive()
@@ -124,7 +124,6 @@ extension GateGeneralFeature {
             let weeklyActive = relayValue?.flags.contains(.weeklyScheduleEnabled) == true
             
             state.offline = channel.status().offline
-            state.currentlyOpen = channelState.value == .opened || channelState.value == .partialyOpened
             state.forceSupported = forceSupported
             state.forceActive = forceSupported && forced
             state.forceButtonDisabled = weeklyActive

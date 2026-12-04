@@ -851,6 +851,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Προσαρμοσμένο";
 "action_trigger_temporary_unlocked" = "προσωρινά ξεκλείδωτο";
 
+"channel_current_state_left" = "Απομένει: %1$@ (%2$ld δευτ.)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Δεν ήταν δυνατή η αλλαγή της κατάστασης του προγράμματος. Δοκιμάστε ξανά.";
 "schedule_change_error_device_disabled" = "Δεν είναι δυνατή η αλλαγή της κατάστασης του προγράμματος επειδή η συσκευή είναι απενεργοποιημένη.";

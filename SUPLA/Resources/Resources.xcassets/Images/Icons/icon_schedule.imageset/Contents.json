@@ -1,7 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "Component 1 (2).svg",
+      "filename" : "calendar (1).svg",
+      "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "calendar (1) 1.svg",
       "idiom" : "universal"
     }
   ],

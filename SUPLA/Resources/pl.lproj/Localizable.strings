@@ -923,6 +923,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Własny";
 "action_trigger_temporary_unlocked" = "tymczasowo odblokowany";
 
+"channel_current_state_left" = "Pozostało: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Nie można zmienić stanu harmonogramu. Spróbuj ponownie.";
 "schedule_change_error_device_disabled" = "Nie można zmienić stanu harmonogramu, ponieważ przypisane do niego urządzenie jest wyłączone.";

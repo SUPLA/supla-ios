@@ -50,8 +50,7 @@ extension ActionTriggerListFeature {
         private func handle(channel channelWithChildren: ChannelWithChildren) {
             var destinations: [Int32: (channel: ChannelChild, pages: [DetailPage])] = [:]
             let relatedChannels: [RelatedChannelData] = channelWithChildren.children.compactMap { child in
-                guard child.relationType == .default,
-                      child.channel.func == SUPLA_CHANNELFNC_ACTIONTRIGGER,
+                guard child.channel.func == SUPLA_CHANNELFNC_ACTIONTRIGGER,
                       case let .standardDetail(pages)? = provideDetailTypeUseCase.invoke(channelWithChildren: child.withChildren)
                 else {
                     return nil

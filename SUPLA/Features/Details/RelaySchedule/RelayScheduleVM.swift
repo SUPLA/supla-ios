@@ -321,8 +321,8 @@ private extension SuplaChannelWeeklyScheduleConfig {
 private extension SuplaRelayMode {
     var isProgramMode: Bool {
         switch self {
-        case .startOn, .startOff, .forcedOn, .forcedOff, .automatic: true
-        case .notSet, .cmdWeeklySchedule, .cmdSwitchToManual: false
+        case .notSet, .startOn, .startOff, .forcedOn, .forcedOff, .automatic: true
+        case .cmdWeeklySchedule, .cmdSwitchToManual: false
         }
     }
 }

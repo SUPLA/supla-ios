@@ -762,3 +762,5 @@
 "action_trigger_schedule_default_temporary_unlock_duration" = "Default";
 "action_trigger_schedule_other_temporary_unlock_duration" = "Custom";
 "action_trigger_temporary_unlocked" = "temporarily unlocked";
+
+"channel_current_state_left" = "Left: %1$@ (%2$ld s)";

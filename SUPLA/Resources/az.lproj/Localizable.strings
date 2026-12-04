@@ -919,6 +919,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Fərdi";
 "action_trigger_temporary_unlocked" = "müvəqqəti olaraq kiliddən açılıb";
 
+"channel_current_state_left" = "Qalıb: %1$@ (%2$ld san.)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Cədvəlin vəziyyətini dəyişmək mümkün olmadı. Yenidən cəhd edin.";
 "schedule_change_error_device_disabled" = "Cihaz söndürüldüyü üçün cədvəlin vəziyyətini dəyişmək mümkün deyil.";

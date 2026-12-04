@@ -850,6 +850,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Власний";
 "action_trigger_temporary_unlocked" = "тимчасово розблоковано";
 
+"channel_current_state_left" = "Залишилося: %1$@ (%2$ld с)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Не вдалося змінити стан розкладу. Спробуйте ще раз.";
 "schedule_change_error_device_disabled" = "Не можна змінити стан розкладу, оскільки пристрій вимкнено.";

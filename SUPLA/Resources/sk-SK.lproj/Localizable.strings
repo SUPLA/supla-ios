@@ -849,6 +849,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Vlastné";
 "action_trigger_temporary_unlocked" = "dočasne odomknuté";
 
+"channel_current_state_left" = "Zostávajúci čas: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Stav harmonogramu sa nepodarilo zmeniť. Skúste to znova.";
 "schedule_change_error_device_disabled" = "Stav harmonogramu nemožno zmeniť, pretože zariadenie je vypnuté.";

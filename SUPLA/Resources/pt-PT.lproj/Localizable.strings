@@ -852,6 +852,8 @@
 "action_trigger_schedule_other_temporary_unlock_duration" = "Personalizado";
 "action_trigger_temporary_unlocked" = "desbloqueado temporariamente";
 
+"channel_current_state_left" = "Tempo restante: %1$@ (%2$ld s)";
+
 /* Schedule change errors */
 "schedule_change_error_generic" = "Não foi possível alterar o estado da programação. Tente novamente.";
 "schedule_change_error_device_disabled" = "Não é possível alterar o estado da programação porque o dispositivo está desativado.";
