@@ -34,6 +34,7 @@ enum ChannelBaseActionResult {
 
 final class ChannelBaseActionUseCaseImpl: ChannelBaseActionUseCase {
     @Singleton<ExecuteSimpleAction.UseCase> private var executeSimpleActionUseCase
+    @Singleton<ExecuteActionTriggerAction.UseCase> private var executeActionTriggerActionUseCase
     @Singleton<ChannelRepository> private var channelRepository
     
     func invoke(_ remoteId: Int32, _ buttonType: CellButtonType) -> Observable<ChannelBaseActionResult> {
@@ -67,6 +68,12 @@ final class ChannelBaseActionUseCaseImpl: ChannelBaseActionUseCase {
            value.flags.contains(.overcurrentRelayOff)
         {
             return Observable.just(.overcurrentRelayOff)
+        }
+        
+        if (channelBase.func == SUPLA_CHANNELFNC_ACTIONTRIGGER) {
+            let mode: SuplaButtonMode = buttonType == .rightButton ? .locked : .notSet
+            return executeActionTriggerActionUseCase.invoke(type: getSubjectType(channelBase), remoteId: channelBase.remote_id, mode: mode, durationSec: nil)
+                .map { _ in .success }
         }
         
         if let action = getAction(channelBase, buttonType) {

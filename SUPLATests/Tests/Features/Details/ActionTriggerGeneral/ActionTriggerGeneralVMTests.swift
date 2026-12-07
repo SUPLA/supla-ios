@@ -45,7 +45,7 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
         DiContainer.shared.register(type: GetChannelConfigUseCase.self, getChannelConfigUseCase)
         DiContainer.shared.register(type: GetDeviceConfigUseCase.self, getDeviceConfigUseCase)
         DiContainer.shared.register(type: ExecuteSimpleAction.UseCase.self, executeSimpleActionUseCase)
-        DiContainer.shared.register(type: ExecuteActionTriggerActionUseCase.UseCase.self, executeActionTriggerActionUseCase)
+        DiContainer.shared.register(type: ExecuteActionTriggerAction.UseCase.self, executeActionTriggerActionUseCase)
         DiContainer.shared.register(type: SuplaClientProvider.self, suplaClientProvider)
         DiContainer.shared.register(type: DateProvider.self, dateProvider)
         DiContainer.shared.register(type: ValuesFormatter.self, ValuesFormatterMock())
@@ -334,7 +334,7 @@ final class ActionTriggerGeneralVMTests: XCTestCase {
     private var weeklyScheduleSupportedFlag: Int64 { Int64(SUPLA_CHANNEL_FLAG_WEEKLY_SCHEDULE) }
 }
 
-private final class ExecuteActionTriggerActionUseCaseMock: ExecuteActionTriggerActionUseCase.UseCase {
+private final class ExecuteActionTriggerActionUseCaseMock: ExecuteActionTriggerAction.UseCase {
     struct Parameters {
         let type: SUPLA.SubjectType
         let remoteId: Int32

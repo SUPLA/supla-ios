@@ -27,7 +27,7 @@ extension ActionTriggerGeneralFeature {
         @Singleton<DeviceConfigEventsManager> private var deviceConfigEventsManager
         @Singleton<GetDeviceConfigUseCase> private var getDeviceConfigUseCase
         @Singleton<ExecuteSimpleAction.UseCase> private var executeSimpleActionUseCase
-        @Singleton<ExecuteActionTriggerActionUseCase.UseCase> private var executeActionTriggerActionUseCase
+        @Singleton<ExecuteActionTriggerAction.UseCase> private var executeActionTriggerActionUseCase
         @Singleton<DateProvider> private var dateProvider
         @Singleton<ValuesFormatter> private var valuesFormatter
         @Singleton<SuplaSchedulers> private var schedulers

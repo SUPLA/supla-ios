@@ -19,7 +19,7 @@
 import RxSwift
 import SharedCore
 
-struct ExecuteActionTriggerActionUseCase {
+struct ExecuteActionTriggerAction {
     protocol UseCase {
         func invoke(type: SubjectType, remoteId: Int32, mode: SuplaButtonMode, durationSec: Int32?) -> Observable<RequestResult>
     }

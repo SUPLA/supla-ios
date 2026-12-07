@@ -107,14 +107,19 @@ extension ThermostatGeneralFeature {
                     ($0, self?.createTemperaturesListUseCase.invoke(channelWithChildren: $0))
                 },
                 channelConfigEventManager.observeConfig(id: remoteId)
-                    .filter { $0.config is SuplaChannelHvacConfig && $0.result == .resultTrue },
+                    .filter { $0.config is SuplaChannelHvacConfig && $0.result == .resultTrue }
+                    .map { $0.config as? SuplaChannelHvacConfig }
+                    .startWith(nil),
                 channelConfigEventManager.observeConfig(id: remoteId)
-                    .filter { $0.config is SuplaChannelWeeklyScheduleConfig },
-                deviceConfigEventManager.observeConfig(id: deviceId),
+                    .filter { $0.config is SuplaChannelWeeklyScheduleConfig }
+                    .map { $0.config as? SuplaChannelWeeklyScheduleConfig }
+                    .startWith(nil),
+                deviceConfigEventManager.observeConfig(id: deviceId)
+                    .map { Optional.some($0) }
+                    .startWith(nil),
                 checkIsSlaveThermostatUseCase.invoke(remoteId: remoteId),
                 resultSelector: {
-                    ($0, $1.config as? SuplaChannelHvacConfig,
-                     $2.config as? SuplaChannelWeeklyScheduleConfig, $3.config, $4)
+                    ($0, $1, $2, $3?.config, $4)
                 }
             )
             .asDriverWithoutError()
@@ -256,7 +261,7 @@ extension ThermostatGeneralFeature {
             updateChannelStatePresentation()
         }
 
-        private func handleData(data: ((ChannelWithChildren, [MeasurementValue]?), SuplaChannelHvacConfig?, SuplaChannelWeeklyScheduleConfig?, SuplaDeviceConfig, Bool)) {
+        private func handleData(data: ((ChannelWithChildren, [MeasurementValue]?), SuplaChannelHvacConfig?, SuplaChannelWeeklyScheduleConfig?, SuplaDeviceConfig?, Bool)) {
             let channel = data.0.0
             guard let temperatures = data.0.1,
                   let config = data.1,
@@ -382,7 +387,7 @@ extension ThermostatGeneralFeature {
             return mode
         }
 
-        private func createProgramInfo(_ config: SuplaChannelWeeklyScheduleConfig?, _ value: ThermostatValue, _ online: Bool, _ device: SuplaDeviceConfig) -> [ThermostatProgramInfo] {
+        private func createProgramInfo(_ config: SuplaChannelWeeklyScheduleConfig?, _ value: ThermostatValue, _ online: Bool, _ device: SuplaDeviceConfig?) -> [ThermostatProgramInfo] {
             guard let config else { return [] }
             let builder = ThermostatProgramInfo.Builder()
             builder.channelConfig = config

@@ -45,10 +45,18 @@ final class ThermostatProgramInfoTests: XCTestCase {
         self.builder = nil
     }
     
-    func test_shouldNotBuildWhenConfigNotSet() {
-        expectFatalError(expectedMessage: "Config cannot be null") {
-            _ = self.builder.build()
-        }
+    func test_shouldBuildEmptyListWhenChannelConfigMissing() {
+        self.builder.channelConfig = nil
+        self.builder.thermostatFlags = []
+        self.builder.currentMode = .heat
+        self.builder.currentTemperature = 10
+        self.builder.channelOnline = false
+        
+        // when
+        let result = self.builder.build()
+        
+        // then
+        XCTAssertEqual(result, [])
     }
     
     func test_shouldNotBuildWhenFlagsNotSet() {

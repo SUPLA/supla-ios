@@ -58,11 +58,11 @@ struct ThermostatProgramInfo: Equatable {
 
 extension ThermostatProgramInfo.Builder {
     func build() -> [ThermostatProgramInfo] {
-        guard let config = channelConfig else { fatalError("Config cannot be null") }
         guard let flags = thermostatFlags else { fatalError("Thermostat flags cannot be null") }
         guard let _ = currentMode else { fatalError("Current mode cannot be null") }
         guard let _ = currentTemperature else { fatalError("Current temperature cannot be null") }
         guard let isOnline = channelOnline else { fatalError("Channel online cannot be null") }
+        guard let config = channelConfig else { return [] }
         
         @Singleton<DateProvider> var dateProvider
         
