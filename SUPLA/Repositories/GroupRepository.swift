@@ -37,6 +37,7 @@ class GroupRepositoryImpl: Repository<SAChannelGroup>, GroupRepository {
     func observeGroup(for profile: AuthProfileItem, with remoteId: Int32) -> Observable<SAChannelGroup> {
         let request = SAChannelGroup.fetchRequest()
             .filtered(by: NSPredicate(format: "remote_id = %d AND profile = %@", remoteId, profile))
+            .ordered(by: "remote_id")
         return continuousQuery(request).compactMap(\.first)
     }
 
