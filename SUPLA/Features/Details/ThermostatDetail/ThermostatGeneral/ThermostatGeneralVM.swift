@@ -263,10 +263,10 @@ extension ThermostatGeneralFeature {
 
         private func handleData(data: ((ChannelWithChildren, [MeasurementValue]?), SuplaChannelHvacConfig?, SuplaChannelWeeklyScheduleConfig?, SuplaDeviceConfig?, Bool)) {
             let channel = data.0.0
-            guard let temperatures = data.0.1,
-                  let config = data.1,
-                  let thermostatValue = channel.channel.value?.asThermostatValue() else { return }
-            state.thermometerValues.measurements = temperatures
+            if let temperatures = data.0.1 {
+                state.thermometerValues.measurements = temperatures
+            }
+            
             if state.changing { return }
             if let interaction = state.lastInteractionTime,
                interaction + REFRESH_DELAY_S > dateProvider.currentTimestamp()
@@ -278,27 +278,34 @@ extension ThermostatGeneralFeature {
             let slave = data.4
             state.remoteId = channel.channel.remote_id
             state.channelFunc = channel.channel.func
-            state.mode = thermostatValue.mode
             state.childrenIds = channel.allDescendantFlat.map { $0.channel.remote_id }
             state.offline = !online
             state.controlButtonsEnabled = online && !slave
-            state.configMin = config.minTemperature
-            state.configMax = config.maxTemperature
-            state.loadingState = state.loadingState.copy(loading: false)
+            if let config = data.1 {
+                state.configMin = config.minTemperature
+                state.configMax = config.maxTemperature
+            }
             state.issues = thermostatIssuesProvider.provide(channelWithChildren: channel.shareable)
-            state.sensorIssue = SensorIssue.build(value: thermostatValue, children: channel.children)
-            state.temporaryChangeActive = online && thermostatValue.flags.contains(.weeklyScheduleTemporalOverride)
-            state.programInfo = createProgramInfo(data.2, thermostatValue, online, data.3)
+            if let thermostatValue = channel.channel.value?.asThermostatValue() {
+                state.mode = thermostatValue.mode
+                state.sensorIssue = SensorIssue.build(value: thermostatValue, children: channel.children)
+                state.temporaryChangeActive = online && thermostatValue.flags.contains(.weeklyScheduleTemporalOverride)
+                state.programInfo = createProgramInfo(data.2, thermostatValue, online, data.3)
+                state.currentPower = thermostatValue.state.power?.intValue
+                state.thermostatAutoMode = thermostatAutoMode(function: channel.function, value: thermostatValue)
+            }
             state.timerEndDate = channel.channel.timerEndDate
-            state.currentPower = thermostatValue.state.power?.intValue
             handleSetpoints(channel: channel.channel)
             handleFlags(channelWithChildren: channel)
             handleButtons(channel: channel.channel, isSlave: slave)
             state.currentTemperaturePercentage = getCurrentTemperature(channel, online: online)
             state.pumpSwitchIcon = pumpSwitchIcon(channel)
             state.heatOrColdSourceSwitchIcon = heatOrColdSourceSwitchIcon(channel)
-            state.thermostatAutoMode = thermostatAutoMode(function: channel.function, value: thermostatValue)
             updateChannelStatePresentation()
+            
+            if (data.1 != nil && data.2 != nil && data.3 != nil) {
+                state.loadingState = state.loadingState.copy(loading: false)
+            }
         }
 
         private func updateChannelStatePresentation() {

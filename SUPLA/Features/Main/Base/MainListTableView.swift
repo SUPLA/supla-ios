@@ -473,7 +473,7 @@ final class MainListCell: MGSwipeTableCell, MoveableCell {
         searchText: String?,
         callbacks: Callbacks
     ) {
-        let rootView = MainListItemView(
+        let content = MainListItemView(
             item: item,
             onInfoClick: callbacks.onInfoClick,
             onIssueClick: callbacks.onIssueClick,
@@ -497,6 +497,11 @@ final class MainListCell: MGSwipeTableCell, MoveableCell {
         .onPreferenceChange(ListItemTitleFramePreferenceKey.self) { [weak self] titleFrame in
             self?.updateTitleInteractionViewFrame(titleFrame)
         }
+
+        let rootView = GeometryReader { geometry in
+            content.frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
+        }
+        .ignoresSafeArea(.container, edges: .vertical)
 
         if let hostingController {
             hostingController.rootView = AnyView(rootView)

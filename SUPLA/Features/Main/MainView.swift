@@ -39,6 +39,7 @@ extension MainFeature {
         @StateObject private var channelListViewModel = ChannelListFeature.ViewModel()
         @StateObject private var groupListViewModel = GroupListFeature.ViewModel()
         @StateObject private var sceneListViewModel = SceneListFeature.ViewModel()
+        @StateObject private var orientationObserver = OrientationObserver()
 
         @StateObject private var channelsTopBarBehavior = CollapsibleTopBarBehavior(height: SuplaCore.TopBar.height)
         @StateObject private var groupsTopBarBehavior = CollapsibleTopBarBehavior(height: SuplaCore.TopBar.height)
@@ -84,34 +85,29 @@ extension MainFeature {
         }
 
         private var content: some SwiftUI.View {
-            VStack(spacing: 0) {
+            let isLandscape = orientationObserver.orientation.isLandscape
+
+            return VStack(spacing: 0) {
                 topBar
                     .frame(height: activeTopBarBehavior.visibleHeight)
                     .clipped()
 
-                GeometryReader { geometry in
-                    if (geometry.size.width > geometry.size.height) {
-                        HStack(spacing: 0) {
-                            if (showBottomMenu) {
-                                MainTabBar(selectedTab: $selectedTab, axis: .vertical, showLabels: showBottomLabels)
-                            }
-                            selectedContent
-                        }
-                    } else {
-                        VStack(spacing: 0) {
-                            selectedContentWithBottomSafeArea
-                            if (showBottomMenu && !activeSearchActive) {
-                                MainTabBar(selectedTab: $selectedTab, axis: .horizontal, showLabels: showBottomLabels)
-                            }
+                HStack(spacing: 0) {
+                    if (isLandscape && showBottomMenu) {
+                        MainTabBar(selectedTab: $selectedTab, axis: .vertical, showLabels: showBottomLabels)
+                    }
+
+                    VStack(spacing: 0) {
+                        selectedContent
+                            .ignoresSafeArea(edges: !isLandscape && !showBottomMenu ? .bottom : [])
+
+                        if (!isLandscape && showBottomMenu && !activeSearchActive) {
+                            MainTabBar(selectedTab: $selectedTab, axis: .horizontal, showLabels: showBottomLabels)
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-        }
-
-        private var selectedContentWithBottomSafeArea: some SwiftUI.View {
-            selectedContent
-                .ignoresSafeArea(edges: showBottomMenu ? [] : .bottom)
         }
 
         private var topBar: some SwiftUI.View {

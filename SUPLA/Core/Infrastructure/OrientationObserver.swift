@@ -22,8 +22,6 @@ import SwiftUI
 class OrientationObserver: ObservableObject {
     @Published var orientation: UIDeviceOrientation
 
-    private var cancellable: AnyCancellable?
-
     init() {
         @Singleton<GlobalSettings> var settings
         if (settings.screenRotationEnabled) {
@@ -33,7 +31,7 @@ class OrientationObserver: ObservableObject {
         }
         
         UIDevice.current.beginGeneratingDeviceOrientationNotifications()
-        cancellable = NotificationCenter.default.publisher(
+        NotificationCenter.default.publisher(
             for: UIDevice.orientationDidChangeNotification
         )
         .compactMap { _ in
@@ -43,6 +41,10 @@ class OrientationObserver: ObservableObject {
                 .portrait
             }
         }
-        .assign(to: \.orientation, on: self)
+        .assign(to: &$orientation)
+    }
+
+    deinit {
+        UIDevice.current.endGeneratingDeviceOrientationNotifications()
     }
 }

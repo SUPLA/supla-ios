@@ -26,7 +26,7 @@ class BaseHistoryDetailVC: BaseViewControllerVM<BaseHistoryDetailViewState, Base
     @Singleton<TopBarActionCoordinator> private var topBarCoordinator
 
     let remoteId: Int32
-    private var topBarActionRegistration: UUID?
+    private var topBarActionRegistration: AnyCancellable?
     private var topBarEventSubscription: AnyCancellable?
     
     private var dataSetsRowState = DataSetsViewState()
@@ -105,6 +105,8 @@ class BaseHistoryDetailVC: BaseViewControllerVM<BaseHistoryDetailViewState, Base
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 
+        guard topBarActionRegistration == nil else { return }
+
         topBarActionRegistration = topBarCoordinator.setActions([.historyDeleteData])
         topBarEventSubscription = topBarCoordinator.events
             .filter { $0 == .deleteHistoryData }
@@ -118,12 +120,25 @@ class BaseHistoryDetailVC: BaseViewControllerVM<BaseHistoryDetailViewState, Base
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
 
-        if let topBarActionRegistration {
-            topBarCoordinator.clearAction(registration: topBarActionRegistration)
-            self.topBarActionRegistration = nil
-        }
+        topBarActionRegistration?.cancel()
+        topBarActionRegistration = nil
         topBarEventSubscription?.cancel()
         topBarEventSubscription = nil
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        // The embedded hosting controller can restore the system navigation bar on iOS 15.
+        guard #unavailable(iOS 16.0),
+              let navigationController,
+              !navigationController.isNavigationBarHidden,
+              let destinationView = navigationController.topViewController?.viewIfLoaded,
+              let view = viewIfLoaded,
+              view.isDescendant(of: destinationView)
+        else { return }
+
+        navigationController.setNavigationBarHidden(true, animated: false)
     }
     
     override func handle(event: BaseHistoryDetailViewEvent) {

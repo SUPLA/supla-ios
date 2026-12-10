@@ -29,6 +29,7 @@ extension DetailBaseFeature {
         private let topBarActionsProvider: (S, DetailPage) -> [TopBarAction]
 
         @State private var selectedPage: DetailPage
+        @StateObject private var orientationObserver = OrientationObserver()
 
         init(
             viewModel: VM,
@@ -44,6 +45,8 @@ extension DetailBaseFeature {
         }
 
         var body: some SwiftUI.View {
+            let isLandscape = orientationObserver.orientation.isLandscape
+
             SuplaCore.ViewModelHost(viewModel) { state in
                 ZStack(alignment: .top) {
                     Color.Supla.background
@@ -61,15 +64,15 @@ extension DetailBaseFeature {
                             actionsProvider: topBarActionsProvider
                         )
 
-                        GeometryReader { geometry in
-                            if (geometry.size.width > geometry.size.height) {
-                                HStack(spacing: 0) {
-                                    detailTabBar(axis: .vertical)
-                                    selectedContent
-                                }
-                            } else {
-                                VStack(spacing: 0) {
-                                    selectedContent
+                        HStack(spacing: 0) {
+                            if (isLandscape) {
+                                detailTabBar(axis: .vertical)
+                            }
+
+                            VStack(spacing: 0) {
+                                selectedContent
+
+                                if (!isLandscape) {
                                     detailTabBar(axis: .horizontal)
                                 }
                             }

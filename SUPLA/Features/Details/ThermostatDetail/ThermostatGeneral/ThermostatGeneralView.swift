@@ -34,7 +34,7 @@ extension ThermostatGeneralFeature {
 
     struct View: SwiftUI.View {
         @ObservedObject var viewState: ThermostatGeneralFeature.ViewState
-        @ObservedObject private var orientationObserver = OrientationObserver()
+        @StateObject private var orientationObserver = OrientationObserver()
 
         let delegate: ViewDelegate?
 
@@ -43,25 +43,88 @@ extension ThermostatGeneralFeature {
         }
 
         var body: some SwiftUI.View {
+            let isLandscape = orientationObserver.orientation.isLandscape
+
             ZStack {
-                if (orientationObserver.orientation.isLandscape) {
-                    landscapeView
-                } else {
-                    portraitView
+                HStack(alignment: .center, spacing: 0) {
+                    if (isLandscape) {
+                        thermometerColumn
+                    }
+
+                    VStack(spacing: 0) {
+                        if (!isLandscape) {
+                            portraitHeader
+                            Spacer(minLength: 0)
+                        }
+
+                        thermostatControl
+                            .frame(maxWidth: isLandscape ? .infinity : nil)
+
+                        if (!isLandscape) {
+                            Spacer(minLength: 0)
+                            ChannelIssuesView(issues: viewState.issues, alignment: .center)
+                                .padding(.bottom, Distance.tiny)
+                            controlButtons()
+                                .padding(.horizontal, Distance.default)
+                                .padding(.bottom, Distance.default)
+                        }
+                    }
+
+                    if (isLandscape) {
+                        landscapeControls
+                    }
+                }
+
+                if viewState.loadingState.loading {
+                    SuplaCore.LoadingScrim()
                 }
             }
         }
 
         @ViewBuilder
-        private var portraitView: some SwiftUI.View {
+        private var portraitHeader: some SwiftUI.View {
+            ThermometerValuesRow(state: viewState.thermometerValues)
+                .shadow(
+                    color: Color(uiColor: ShadowValues.color).opacity(Double(ShadowValues.opacity)),
+                    radius: ShadowValues.radius,
+                    x: ShadowValues.offset.width,
+                    y: ShadowValues.offset.height
+                )
+            if (viewState.thermostatAutoMode != nil) {
+                HStack(spacing: Distance.small) {
+                    Spacer()
+                    heatButton
+                    coolButton
+                    heatCoolButton
+                }
+                .padding(.top, Distance.small)
+                .padding(.horizontal, Distance.default)
+            } else {
+                ChannelStateView(
+                    currentState: viewState.channelCurrentStateData,
+                    programState: viewState.channelProgramState
+                )
+            }
+            if let sensorIssue = viewState.sensorIssue {
+                SensorIssueView(issue: sensorIssue)
+                    .padding(.horizontal, Distance.default)
+                    .padding(.top, Distance.default)
+            }
+        }
+
+        private var thermometerColumn: some SwiftUI.View {
+            ThermometerValuesColumn(state: viewState.thermometerValues)
+                .shadow(
+                    color: Color(uiColor: ShadowValues.color).opacity(Double(ShadowValues.opacity)),
+                    radius: ShadowValues.radius,
+                    x: ShadowValues.offset.height,
+                    y: ShadowValues.offset.width
+                )
+                .padding(.trailing, Distance.small)
+        }
+
+        private var landscapeControls: some SwiftUI.View {
             VStack(spacing: 0) {
-                ThermometerValuesRow(state: viewState.thermometerValues)
-                    .shadow(
-                        color: Color(uiColor: ShadowValues.color).opacity(Double(ShadowValues.opacity)),
-                        radius: ShadowValues.radius,
-                        x: ShadowValues.offset.width,
-                        y: ShadowValues.offset.height
-                    )
                 if (viewState.thermostatAutoMode != nil) {
                     HStack(spacing: Distance.small) {
                         Spacer()
@@ -74,7 +137,8 @@ extension ThermostatGeneralFeature {
                 } else {
                     ChannelStateView(
                         currentState: viewState.channelCurrentStateData,
-                        programState: viewState.channelProgramState
+                        programState: viewState.channelProgramState,
+                        padding: .init(top: Distance.small, leading: 0, bottom: 0, trailing: 0)
                     )
                 }
                 if let sensorIssue = viewState.sensorIssue {
@@ -82,74 +146,13 @@ extension ThermostatGeneralFeature {
                         .padding(.horizontal, Distance.default)
                         .padding(.top, Distance.default)
                 }
-
-                Spacer(minLength: 0)
-
-                thermostatControl
-
                 Spacer(minLength: 0)
 
                 ChannelIssuesView(issues: viewState.issues, alignment: .center)
                     .padding(.bottom, Distance.tiny)
-                controlButtons()
-                    .padding(.horizontal, Distance.default)
-                    .padding(.bottom, Distance.default)
+                controlButtons(spacing: Distance.tiny)
             }
-
-            if viewState.loadingState.loading {
-                SuplaCore.LoadingScrim()
-            }
-        }
-
-        @ViewBuilder
-        private var landscapeView: some SwiftUI.View {
-            HStack(alignment: .center, spacing: 0) {
-                ThermometerValuesColumn(state: viewState.thermometerValues)
-                    .shadow(
-                        color: Color(uiColor: ShadowValues.color).opacity(Double(ShadowValues.opacity)),
-                        radius: ShadowValues.radius,
-                        x: ShadowValues.offset.height,
-                        y: ShadowValues.offset.width
-                    )
-                    .padding(.trailing, Distance.small)
-
-                thermostatControl
-                    .frame(maxWidth: .infinity)
-
-                VStack(spacing: 0) {
-                    if (viewState.thermostatAutoMode != nil) {
-                        HStack(spacing: Distance.small) {
-                            Spacer()
-                            heatButton
-                            coolButton
-                            heatCoolButton
-                        }
-                        .padding(.top, Distance.small)
-                        .padding(.horizontal, Distance.default)
-                    } else {
-                        ChannelStateView(
-                            currentState: viewState.channelCurrentStateData,
-                            programState: viewState.channelProgramState,
-                            padding: .init(top: Distance.small, leading: 0, bottom: 0, trailing: 0)
-                        )
-                    }
-                    if let sensorIssue = viewState.sensorIssue {
-                        SensorIssueView(issue: sensorIssue)
-                            .padding(.horizontal, Distance.default)
-                            .padding(.top, Distance.default)
-                    }
-                    Spacer(minLength: 0)
-
-                    ChannelIssuesView(issues: viewState.issues, alignment: .center)
-                        .padding(.bottom, Distance.tiny)
-                    controlButtons(spacing: Distance.tiny)
-                }
-                .frame(maxWidth: .infinity)
-            }
-
-            if viewState.loadingState.loading {
-                SuplaCore.LoadingScrim()
-            }
+            .frame(maxWidth: .infinity)
         }
 
         @ViewBuilder

@@ -29,12 +29,22 @@ extension SuplaCore {
         }
         
         var body: some View {
+            GeometryReader { geometry in
+                picker
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .compositingGroup()
+                    .clipped()
+                    .contentShape(Rectangle())
+            }
+        }
+
+        private var picker: some View {
             SwiftUI.Picker(selection: selected) {
-                ForEach(self.items, id: \.self) { item in
+                ForEach(items, id: \.self) { item in
                     Text(item.label).fontBodyMedium().tag(item)
                 }
             } label: {}
-                .pickerStyle(.wheel)
+            .pickerStyle(.wheel)
         }
     }
 }

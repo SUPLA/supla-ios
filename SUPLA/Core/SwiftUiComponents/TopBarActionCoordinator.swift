@@ -36,18 +36,19 @@ final class TopBarActionCoordinator: ObservableObject {
         eventSubject.send(event)
     }
 
-    @discardableResult
-    func setActions(_ actions: [TopBarAction]) -> UUID {
+    func setActions(_ actions: [TopBarAction]) -> AnyCancellable {
         let token = UUID()
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             self.registrations.append(Registration(token: token, actions: actions))
             self.publishActions()
         }
-        return token
+        return AnyCancellable { [weak self] in
+            self?.clearAction(registration: token)
+        }
     }
 
-    func clearAction(registration token: UUID) {
+    private func clearAction(registration token: UUID) {
         DispatchQueue.main.async { [weak self] in
             guard let self,
                   let index = self.registrations.firstIndex(where: { $0.token == token }) else { return }
