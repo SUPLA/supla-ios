@@ -4236,6 +4236,758 @@ Classes:
     MethodKind: "Instance"
     SwiftName: "description()"
     ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonLockSettingsUnavailable"
+  SwiftName: "SuplaClientStateReasonLockSettingsUnavailable"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonProfileSwitchFailed"
+  SwiftName: "SuplaClientStateReasonProfileSwitchFailed"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonClientStartFailed"
+  SwiftName: "SuplaClientStateReasonClientStartFailed"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonConnectionError"
+  SwiftName: "SuplaClientStateReasonConnectionError"
+  Properties:
+  - Name: "code"
+    PropertyKind: "Instance"
+    SwiftName: "code"
+    Type: "int32_t"
+  Methods:
+  - Selector: "initWithCode:"
+    MethodKind: "Instance"
+    SwiftName: "init(code:)"
+    Parameters:
+    - Position: 0
+      Type: "int32_t"
+  - Selector: "doCopyCode:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(code:)"
+    ResultType: "SharedCoreSuplaClientStateReasonConnectionError * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "int32_t"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonRegisterError"
+  SwiftName: "SuplaClientStateReasonRegisterError"
+  Properties:
+  - Name: "code"
+    PropertyKind: "Instance"
+    SwiftName: "code"
+    Type: "int32_t"
+  Methods:
+  - Selector: "initWithCode:"
+    MethodKind: "Instance"
+    SwiftName: "init(code:)"
+    Parameters:
+    - Position: 0
+      Type: "int32_t"
+  - Selector: "doCopyCode:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(code:)"
+    ResultType: "SharedCoreSuplaClientStateReasonRegisterError * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "int32_t"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "shouldAuthorize"
+    MethodKind: "Instance"
+    SwiftName: "shouldAuthorize()"
+    ResultType: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonVersionError"
+  SwiftName: "SuplaClientStateReasonVersionError"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonNoNetwork"
+  SwiftName: "SuplaClientStateReasonNoNetwork"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonLocalNetworkPermissionNeeded"
+  SwiftName: "SuplaClientStateReasonLocalNetworkPermissionNeeded"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonAppInBackground"
+  SwiftName: "SuplaClientStateReasonAppInBackground"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateReasonAddWizardStarted"
+  SwiftName: "SuplaClientStateReasonAddWizardStarted"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateInitialization"
+  SwiftName: "SuplaClientStateInitialization"
+  Properties:
+  - Name: "initialized"
+    PropertyKind: "Instance"
+    SwiftName: "initialized"
+    Type: "BOOL"
+  Methods:
+  - Selector: "initWithInitialized:"
+    MethodKind: "Instance"
+    SwiftName: "init(initialized:)"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+  - Selector: "doCopyInitialized:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(initialized:)"
+    ResultType: "SharedCoreSuplaClientStateInitialization * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateInitializationFailed"
+  SwiftName: "SuplaClientStateInitializationFailed"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateSwitchingProfile"
+  SwiftName: "SuplaClientStateSwitchingProfile"
+  Properties:
+  - Name: "lockRequested"
+    PropertyKind: "Instance"
+    SwiftName: "lockRequested"
+    Type: "BOOL"
+  Methods:
+  - Selector: "initWithLockRequested:waitingForClient:"
+    MethodKind: "Instance"
+    SwiftName: "init(lockRequested:waitingForClient:)"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "doCopyLockRequested:waitingForClient:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(lockRequested:waitingForClient:)"
+    ResultType: "SharedCoreSuplaClientStateSwitchingProfile * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateLocked"
+  SwiftName: "SuplaClientStateLocked"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateFirstProfileCreation"
+  SwiftName: "SuplaClientStateFirstProfileCreation"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateStarting"
+  SwiftName: "SuplaClientStateStarting"
+  Properties:
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  Methods:
+  - Selector: "initWithReason:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "doCopyReason:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:)"
+    ResultType: "SharedCoreSuplaClientStateStarting * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateConnecting"
+  SwiftName: "SuplaClientStateConnecting"
+  Properties:
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  Methods:
+  - Selector: "initWithReason:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "doCopyReason:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:)"
+    ResultType: "SharedCoreSuplaClientStateConnecting * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateConnected"
+  SwiftName: "SuplaClientStateConnected"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateDisconnecting"
+  SwiftName: "SuplaClientStateDisconnecting"
+  Properties:
+  - Name: "disconnectRequested"
+    PropertyKind: "Instance"
+    SwiftName: "disconnectRequested"
+    Type: "BOOL"
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  Methods:
+  - Selector: "initWithReason:disconnectRequested:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:disconnectRequested:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "doCopyReason:disconnectRequested:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:disconnectRequested:)"
+    ResultType: "SharedCoreSuplaClientStateDisconnecting * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateAddingDevice"
+  SwiftName: "SuplaClientStateAddingDevice"
+  Properties:
+  - Name: "finishRequested"
+    PropertyKind: "Instance"
+    SwiftName: "finishRequested"
+    Type: "BOOL"
+  - Name: "lockRequested"
+    PropertyKind: "Instance"
+    SwiftName: "lockRequested"
+    Type: "BOOL"
+  - Name: "waitingForClient"
+    PropertyKind: "Instance"
+    SwiftName: "waitingForClient"
+    Type: "BOOL"
+  Methods:
+  - Selector: "initWithWaitingForClient:lockRequested:finishRequested:"
+    MethodKind: "Instance"
+    SwiftName: "init(waitingForClient:lockRequested:finishRequested:)"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+    - Position: 1
+      Type: "BOOL"
+    - Position: 2
+      Type: "BOOL"
+  - Selector: "doCopyWaitingForClient:lockRequested:finishRequested:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(waitingForClient:lockRequested:finishRequested:)"
+    ResultType: "SharedCoreSuplaClientStateAddingDevice * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+    - Position: 1
+      Type: "BOOL"
+    - Position: 2
+      Type: "BOOL"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateLocking"
+  SwiftName: "SuplaClientStateLocking"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateFinished"
+  SwiftName: "SuplaClientStateFinished"
+  Properties:
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  Methods:
+  - Selector: "initWithReason:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "doCopyReason:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:)"
+    ResultType: "SharedCoreSuplaClientStateFinished * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
 - Name: "SharedCoreGetCaptionUseCase"
   SwiftName: "GetCaptionUseCase"
   Methods:
@@ -10562,6 +11314,944 @@ Classes:
     MethodKind: "Instance"
     SwiftName: "description()"
     ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventInitialized"
+  SwiftName: "SuplaClientEventInitialized"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventNoAccount"
+  SwiftName: "SuplaClientEventNoAccount"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventFirstProfileCreated"
+  SwiftName: "SuplaClientEventFirstProfileCreated"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventConnecting"
+  SwiftName: "SuplaClientEventConnecting"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventConnected"
+  SwiftName: "SuplaClientEventConnected"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventLock"
+  SwiftName: "SuplaClientEventLock"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventUnlock"
+  SwiftName: "SuplaClientEventUnlock"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventOnStart"
+  SwiftName: "SuplaClientEventOnStart"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventOnStop"
+  SwiftName: "SuplaClientEventOnStop"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventNetworkConnected"
+  SwiftName: "SuplaClientEventNetworkConnected"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventAddWizardStarted"
+  SwiftName: "SuplaClientEventAddWizardStarted"
+  Properties:
+  - Name: "onReady"
+    PropertyKind: "Instance"
+    SwiftName: "onReady"
+    Type: "void (^ _Nonnull)(SharedCoreKotlinThrowable * _Nullable)"
+  Methods:
+  - Selector: "initWithOnReady:"
+    MethodKind: "Instance"
+    SwiftName: "init(onReady:)"
+    Parameters:
+    - Position: 0
+      Type: "void (^ _Nonnull)(SharedCoreKotlinThrowable * _Nullable)"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventAddWizardFinished"
+  SwiftName: "SuplaClientEventAddWizardFinished"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventRetryRequested"
+  SwiftName: "SuplaClientEventRetryRequested"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventLocalNetworkPermissionGranted"
+  SwiftName: "SuplaClientEventLocalNetworkPermissionGranted"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventProfileSwitchStarted"
+  SwiftName: "SuplaClientEventProfileSwitchStarted"
+  Properties:
+  - Name: "onReady"
+    PropertyKind: "Instance"
+    SwiftName: "onReady"
+    Type: "void (^ _Nonnull)(SharedCoreKotlinThrowable * _Nullable)"
+  Methods:
+  - Selector: "initWithOnReady:"
+    MethodKind: "Instance"
+    SwiftName: "init(onReady:)"
+    Parameters:
+    - Position: 0
+      Type: "void (^ _Nonnull)(SharedCoreKotlinThrowable * _Nullable)"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventProfileActivated"
+  SwiftName: "SuplaClientEventProfileActivated"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventLoginDataProvided"
+  SwiftName: "SuplaClientEventLoginDataProvided"
+  Methods:
+  - Selector: "initWithPassword:"
+    MethodKind: "Instance"
+    SwiftName: "init(password:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventCancel"
+  SwiftName: "SuplaClientEventCancel"
+  Properties:
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  Methods:
+  - Selector: "initWithReason:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "doCopyReason:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:)"
+    ResultType: "SharedCoreSuplaClientEventCancel * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventDisconnectRequested"
+  SwiftName: "SuplaClientEventDisconnectRequested"
+  Properties:
+  - Name: "onReady"
+    PropertyKind: "Instance"
+    SwiftName: "onReady"
+    Type: "void (^ _Nonnull)(SharedCoreKotlinThrowable * _Nullable)"
+  Methods:
+  - Selector: "initWithOnReady:"
+    MethodKind: "Instance"
+    SwiftName: "init(onReady:)"
+    Parameters:
+    - Position: 0
+      Type: "void (^ _Nonnull)(SharedCoreKotlinThrowable * _Nullable)"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventStopRequested"
+  SwiftName: "SuplaClientEventStopRequested"
+  Properties:
+  - Name: "lockRequested"
+    PropertyKind: "Instance"
+    SwiftName: "lockRequested"
+    Type: "BOOL"
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nonnull"
+  Methods:
+  - Selector: "initWithReason:lockRequested:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:lockRequested:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "doCopyReason:lockRequested:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:lockRequested:)"
+    ResultType: "SharedCoreSuplaClientEventStopRequested * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventFinished"
+  SwiftName: "SuplaClientEventFinished"
+  Properties:
+  - Name: "client"
+    PropertyKind: "Instance"
+    SwiftName: "client"
+    Type: "id<SharedCoreSuplaClientSharedApi> _Nonnull"
+  Methods:
+  - Selector: "initWithClient:"
+    MethodKind: "Instance"
+    SwiftName: "init(client:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientSharedApi> _Nonnull"
+  - Selector: "doCopyClient:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(client:)"
+    ResultType: "SharedCoreSuplaClientEventFinished * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientSharedApi> _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventStopNotNeeded"
+  SwiftName: "SuplaClientEventStopNotNeeded"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientEventError"
+  SwiftName: "SuplaClientEventError"
+  Properties:
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "id<SharedCoreSuplaClientStateReason> _Nonnull"
+  Methods:
+  - Selector: "initWithReason:"
+    MethodKind: "Instance"
+    SwiftName: "init(reason:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nonnull"
+  - Selector: "doCopyReason:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(reason:)"
+    ResultType: "SharedCoreSuplaClientEventError * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaAppStateHolder"
+  SwiftName: "SuplaAppStateHolder"
+  Properties:
+  - Name: "client"
+    PropertyKind: "Instance"
+    SwiftName: "client"
+    Type: "id<SharedCoreSuplaClientSharedApi> _Nullable"
+  - Name: "state"
+    PropertyKind: "Instance"
+    SwiftName: "state"
+    Type: "id<SharedCoreSuplaClientState> _Nonnull"
+  Methods:
+  - Selector: "initWithPlatform:"
+    MethodKind: "Instance"
+    SwiftName: "init(platform:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaSessionPlatform> _Nonnull"
+  - Selector: "handleEventEvent:"
+    MethodKind: "Instance"
+    SwiftName: "handleEvent(event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+- Name: "SharedCoreSuplaClientStateResultStay"
+  SwiftName: "SuplaClientStateResultStay"
+  Methods:
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateResultTransition"
+  SwiftName: "SuplaClientStateResultTransition"
+  Properties:
+  - Name: "state"
+    PropertyKind: "Instance"
+    SwiftName: "state"
+    Type: "id<SharedCoreSuplaClientState> _Nonnull"
+  Methods:
+  - Selector: "initWithState:"
+    MethodKind: "Instance"
+    SwiftName: "init(state:)"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientState> _Nonnull"
+  - Selector: "doCopyState:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(state:)"
+    ResultType: "SharedCoreSuplaClientStateResultTransition * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientState> _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreSuplaClientStateResultRejected"
+  SwiftName: "SuplaClientStateResultRejected"
+  Properties:
+  - Name: "error"
+    PropertyKind: "Instance"
+    SwiftName: "error"
+    Type: "SharedCoreKotlinIllegalStateException * _Nonnull"
+  Methods:
+  - Selector: "initWithError:"
+    MethodKind: "Instance"
+    SwiftName: "init(error:)"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreKotlinIllegalStateException * _Nonnull"
+  - Selector: "doCopyError:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(error:)"
+    ResultType: "SharedCoreSuplaClientStateResultRejected * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreKotlinIllegalStateException * _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "SharedCoreIllegalEvent"
+  SwiftName: "IllegalEvent"
+  Methods:
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalInitializedEvent"
+  SwiftName: "IllegalEvent.IllegalInitializedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalNoAccountEvent"
+  SwiftName: "IllegalEvent.IllegalNoAccountEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalConnectingEvent"
+  SwiftName: "IllegalEvent.IllegalConnectingEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalConnectedEvent"
+  SwiftName: "IllegalEvent.IllegalConnectedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalCancelEvent"
+  SwiftName: "IllegalEvent.IllegalCancelEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalLockEvent"
+  SwiftName: "IllegalEvent.IllegalLockEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalUnlockEvent"
+  SwiftName: "IllegalEvent.IllegalUnlockEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalFinishEvent"
+  SwiftName: "IllegalEvent.IllegalFinishEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalErrorEvent"
+  SwiftName: "IllegalEvent.IllegalErrorEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalAddWizardStartedEvent"
+  SwiftName: "IllegalEvent.IllegalAddWizardStartedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalAddWizardFinishedEvent"
+  SwiftName: "IllegalEvent.IllegalAddWizardFinishedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalAddWizardStoppedEvent"
+  SwiftName: "IllegalEvent.IllegalAddWizardStoppedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalProfileSwitchStartedEvent"
+  SwiftName: "IllegalEvent.IllegalProfileSwitchStartedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalFirstProfileCreatedEvent"
+  SwiftName: "IllegalEvent.IllegalFirstProfileCreatedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
+- Name: "SharedCoreIllegalEventIllegalLoginDataProvidedEvent"
+  SwiftName: "IllegalEvent.IllegalLoginDataProvidedEvent"
+  Methods:
+  - Selector: "initWithMessage:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "init"
+    MethodKind: "Instance"
+    SwiftName: "init()"
+    Availability: "nonswift"
+  - Selector: "initWithMessage:cause:"
+    MethodKind: "Instance"
+    SwiftName: "init(message:cause:)"
+    Availability: "nonswift"
+  - Selector: "initWithCause:"
+    MethodKind: "Instance"
+    SwiftName: "init(cause:)"
+    Availability: "nonswift"
 - Name: "SharedCoreRgbwwValue"
   SwiftName: "RgbwwValue"
   Properties:
@@ -11850,6 +13540,17 @@ Protocols:
 - Name: "SharedCoreSuplaClientSharedApi"
   SwiftName: "SuplaClientSharedApi"
   Methods:
+  - Selector: "cancelReason:"
+    MethodKind: "Instance"
+    SwiftName: "cancel(reason:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientStateReason> _Nullable"
+  - Selector: "canceled"
+    MethodKind: "Instance"
+    SwiftName: "canceled()"
+    ResultType: "BOOL"
   - Selector: "getRegistrationEnabled"
     MethodKind: "Instance"
     SwiftName: "getRegistrationEnabled()"
@@ -11863,6 +13564,29 @@ Protocols:
       Type: "int32_t"
     - Position: 1
       Type: "int32_t"
+- Name: "SharedCoreSuplaClientState"
+  SwiftName: "SuplaClientState"
+  Methods:
+  - Selector: "nextStateEvent:foreground:"
+    MethodKind: "Instance"
+    SwiftName: "nextState(event:foreground:)"
+    ResultType: "id<SharedCoreSuplaClientStateResult> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+    - Position: 1
+      Type: "BOOL"
+  - Selector: "onEnterHolder:event:"
+    MethodKind: "Instance"
+    SwiftName: "onEnter(holder:event:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreSuplaAppStateHolder * _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientEvent> _Nonnull"
+- Name: "SharedCoreSuplaClientStateReason"
+  SwiftName: "SuplaClientStateReason"
 - Name: "SharedCoreBaseData"
   SwiftName: "BaseData"
   Properties:
@@ -12032,6 +13756,47 @@ Protocols:
     PropertyKind: "Instance"
     SwiftName: "remoteId"
     Type: "int32_t"
+- Name: "SharedCoreSuplaSessionPlatform"
+  SwiftName: "SuplaSessionPlatform"
+  Methods:
+  - Selector: "buildAndStartClientPassword:"
+    MethodKind: "Instance"
+    SwiftName: "buildAndStartClient(password:)"
+    ResultType: "id<SharedCoreSuplaClientSharedApi> _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nullable"
+  - Selector: "isSameClientCurrent:finished:"
+    MethodKind: "Instance"
+    SwiftName: "isSameClient(current:finished:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientSharedApi> _Nonnull"
+    - Position: 1
+      Type: "id<SharedCoreSuplaClientSharedApi> _Nonnull"
+  - Selector: "publishStateState:"
+    MethodKind: "Instance"
+    SwiftName: "publishState(state:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<SharedCoreSuplaClientState> _Nonnull"
+  - Selector: "reportClientStartFailureError:"
+    MethodKind: "Instance"
+    SwiftName: "reportClientStartFailure(error:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "SharedCoreKotlinThrowable * _Nonnull"
+  - Selector: "scheduleInitialization"
+    MethodKind: "Instance"
+    SwiftName: "scheduleInitialization()"
+    ResultType: "void"
+- Name: "SharedCoreSuplaClientEvent"
+  SwiftName: "SuplaClientEvent"
+- Name: "SharedCoreSuplaClientStateResult"
+  SwiftName: "SuplaClientStateResult"
 - Name: "SharedCoreKotlinx_serialization_coreKSerializer"
   SwiftName: "Kotlinx_serialization_coreKSerializer"
   Properties:

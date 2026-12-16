@@ -19,10 +19,11 @@
 import Combine
 import Foundation
 import RxSwift
+import SharedCore
 import UIKit
 
 class AppRouter: ObservableObject {
-    @Singleton<SuplaAppStateHolder> private var stateHolder
+    @Singleton<SuplaClientStateHolder> private var stateHolder
     @Singleton<SuplaSchedulers> private var schedulers
     @Singleton<GlobalSettings> private var settings
     @Singleton<AuthorizationCoordinator> private var authorizationCoordinator
@@ -49,6 +50,7 @@ class AppRouter: ObservableObject {
         guard stateDisposable == nil else { return }
 
         stateDisposable = stateHolder.state()
+            .distinctUntilChanged(Self.isRedundantStateUpdate)
             .subscribe(on: schedulers.background)
             .observe(on: schedulers.main)
             .subscribe(
@@ -65,6 +67,20 @@ class AppRouter: ObservableObject {
     func setRoot(_ root: AppRoot) {
         path.removeAll()
         self.root = root
+    }
+
+    func showFirstProfileCreation() {
+        root = .status
+        path = [allowedRoute(for: .profile(profileId: ProfileDto.INVALID_ID, withLockCheck: true))]
+    }
+
+    func closeAccountRemoval() {
+        guard case .removeAccountWeb(let needsRestart, _) = currentRoute else { return }
+        if needsRestart {
+            showFirstProfileCreation()
+        } else {
+            back()
+        }
     }
 
     func navigate(to route: AppRoute) {
@@ -122,6 +138,11 @@ class AppRouter: ObservableObject {
     }
 
     func connectionWasLost() {
+        connectionWasLost(keepingLogin: false)
+    }
+
+    private func connectionWasLost(keepingLogin: Bool) {
+        authorizationCoordinator.cancelPendingRequest(keepingLogin: keepingLogin)
         switch connectionTakeoverPolicy {
         case .allowed:
             showConnectionStatus()
@@ -131,24 +152,48 @@ class AppRouter: ObservableObject {
         }
     }
 
-    private func handle(appState: SuplaAppState) {
-        switch appState {
+    private func handle(appState: any SuplaClientState) {
+        switch onEnum(of: appState) {
+        case .starting, .connecting:
+            connectionWasLost(keepingLogin: true)
+
+        case .disconnecting(let state):
+            connectionWasLost(keepingLogin: !(state.reason is SuplaClientStateReasonAppInBackground))
+
+        case .finished(let state):
+            connectionWasLost(keepingLogin: !(state.reason is SuplaClientStateReasonAppInBackground))
+
         case .initialization,
-             .connecting,
-             .disconnecting,
-             .finished:
+             .initializationFailed,
+             .switchingProfile,
+             .addingDevice:
             connectionWasLost()
 
         case .locked:
+            authorizationCoordinator.cancelPendingRequest(keepingLogin: false)
             showConnectionStatus()
 
-        default:
+        case .connected, .firstProfileCreation, .locking:
             break
         }
     }
 
+    private static func isRedundantStateUpdate(_ previous: any SuplaClientState, _ current: any SuplaClientState) -> Bool {
+        switch (onEnum(of: previous), onEnum(of: current)) {
+        case (.initialization, .initialization), (.switchingProfile, .switchingProfile):
+            true
+        case let (.starting(starting), .connecting(connecting)):
+            starting.reason.map { onEnum(of: $0) } == connecting.reason.map { onEnum(of: $0) }
+        case let (.disconnecting(previous), .disconnecting(current)):
+            previous.reason.map { onEnum(of: $0) } == current.reason.map { onEnum(of: $0) }
+        case let (.addingDevice(previous), .addingDevice(current)):
+            previous.waitingForClient == current.waitingForClient
+        default:
+            false
+        }
+    }
+
     private func showConnectionStatus() {
-        authorizationCoordinator.cancelPendingRequest()
         path.removeAll()
         root = .status
     }
@@ -161,7 +206,14 @@ class AppRouter: ObservableObject {
     }
 
     private var isAddWizardActive: Bool {
-        path.contains(.addWizard) || stateHolder.currentState() == .finished(reason: .addWizardStarted)
+        if path.contains(.addWizard) { return true }
+        guard let state = stateHolder.currentState() else { return false }
+
+        return switch onEnum(of: state) {
+        case .addingDevice(let addingDevice): !addingDevice.waitingForClient
+        case .finished(let finished): finished.reason is SuplaClientStateReasonAddWizardStarted
+        default: false
+        }
     }
 
     private func allowedRoute(for route: AppRoute) -> AppRoute {

@@ -18,6 +18,7 @@
  */
     
 import RxSwift
+import SharedCore
 import XCTest
 @testable import SUPLA
 
@@ -25,7 +26,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
     private lazy var settings: GlobalSettingsMock! = GlobalSettingsMock()
     private lazy var dateProvider: DateProviderMock! = DateProviderMock()
     private lazy var profileRepository: ProfileRepositoryMock! = ProfileRepositoryMock()
-    private lazy var stateHolder: SuplaAppStateHolderMock! = SuplaAppStateHolderMock()
+    private lazy var stateHolder: SuplaClientStateHolderMock! = SuplaClientStateHolderMock()
     
     private lazy var useCase: CheckPinUseCase! = CheckPinUseCaseImpl()
     
@@ -35,7 +36,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         DiContainer.shared.register(type: GlobalSettings.self, settings!)
         DiContainer.shared.register(type: DateProvider.self, dateProvider!)
         DiContainer.shared.register(type: (any ProfileRepository).self, profileRepository!)
-        DiContainer.shared.register(type: SuplaAppStateHolder.self, stateHolder!)
+        DiContainer.shared.register(type: SuplaClientStateHolder.self, stateHolder!)
     }
     
     override func tearDown() {
@@ -63,7 +64,8 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.unlocked)
         
-        XCTAssertEqual(stateHolder.handleParameters, [.unlock])
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(stateHolder.sharedEvents.first is SuplaClientEventUnlock)
         XCTAssertEqual(settings.lockScreenSettingsValues, [LockScreenSettings(scope: .application, pinSum: password.sha1(), biometricAllowed: false)]) // Cleanups wrong pins count
         XCTAssertEqual(dateProvider.currentTimestampCalls, 0)
     }
@@ -81,7 +83,8 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.unlockedNoAccount)
         
-        XCTAssertEqual(stateHolder.handleParameters, [.noAccount])
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(stateHolder.sharedEvents.first is SuplaClientEventNoAccount)
         XCTAssertEqual(settings.lockScreenSettingsValues, [LockScreenSettings(scope: .application, pinSum: password.sha1(), biometricAllowed: false)]) // Cleanups wrong pins count
         XCTAssertEqual(dateProvider.currentTimestampCalls, 0)
     }
@@ -102,7 +105,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.unlocked)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [LockScreenSettings(scope: .application, pinSum: password.sha1(), biometricAllowed: false), LockScreenSettings.DEFAULT])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 0)
     }
@@ -123,7 +126,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.unlocked)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(0), lockTime: .value(nil)), lockScreenSettings.copy(scope: .value(.accounts))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 0)
     }
@@ -144,7 +147,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.unlocked)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(0), lockTime: .value(nil)), lockScreenSettings.copy(scope: .value(.application))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 0)
     }
@@ -162,7 +165,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.failure)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(3))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 0)
     }
@@ -181,7 +184,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.failure)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(6), lockTime: .value(1005))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 1)
     }
@@ -200,7 +203,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.failure)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(11), lockTime: .value(1060))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 1)
     }
@@ -219,7 +222,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.failure)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(16), lockTime: .value(1300))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 1)
     }
@@ -238,7 +241,7 @@ final class CheckPinUseCaseTests: SingleTestCase<CheckPinResult> {
         let checkPinResult = try? result?.get()
         XCTAssertEqual(checkPinResult, CheckPinResult.failure)
         
-        XCTAssertEqual(stateHolder.handleParameters, [])
+        XCTAssertTrue(stateHolder.sharedEvents.isEmpty)
         XCTAssertEqual(settings.lockScreenSettingsValues, [lockScreenSettings.copy(failsCount: .value(21), lockTime: .value(1600))])
         XCTAssertEqual(dateProvider.currentTimestampCalls, 1)
     }

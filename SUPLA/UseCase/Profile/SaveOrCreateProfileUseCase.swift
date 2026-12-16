@@ -17,6 +17,7 @@
  */
 
 import RxSwift
+import SharedCore
 
 protocol SaveOrCreateProfileUseCase {
     func invoke(profileDto: ProfileDto) -> Observable<SaveOrCreateProfileResult>
@@ -26,24 +27,71 @@ final class SaveOrCreateProfileUseCaseImpl: SaveOrCreateProfileUseCase {
     
     @Singleton<ProfileRepository> private var profileRepository
     @Singleton<GlobalSettings> private var globalSettings
-    @Singleton<SuplaAppStateHolder> private var stateHolder
+    @Singleton<SuplaClientStateHolder> private var stateHolder
     @Singleton<ReadOrCreateProfileServerUseCase> private var readOrCreateProfileServerUseCase
+    @Singleton<ActivateProfile.UseCase> private var activateProfileUseCase
     
     func invoke(profileDto: ProfileDto) -> Observable<SaveOrCreateProfileResult> {
         self.profileRepository.getAllProfilesIntern()
             .map { try self.validateAndFindProfile(profiles: $0, profile: profileDto) }
-            .flatMap { self.notNullOrCreate($0) }
-            .flatMap { self.setServerRelation($0, profileDto.serverAddress) }
+            .flatMap { existingProfile in
+                if let profile = existingProfile {
+                    let authDataChanged = self.authDataChanged(profileDto: profileDto, profileDb: profile)
+                    if profile.isActive && authDataChanged {
+                        return self.updateActiveSession(profile, with: profileDto)
+                    }
+
+                    return self.save(profile, with: profileDto, authDataChanged: authDataChanged)
+                        .map { SaveOrCreateProfileResult(saved: true, needsReauth: false) }
+                }
+
+                return self.createProfile(with: profileDto)
+            }
+    }
+
+    private func updateActiveSession(_ profile: AuthProfileItem, with profileDto: ProfileDto) -> Observable<SaveOrCreateProfileResult> {
+        let context = profile.managedObjectContext
+        return activateProfileUseCase.replaceSession {
+            let profileOnContext = Observable.just(profile)
+            let source = context.map { profileOnContext.observe(on: ContextScheduler(context: $0)) } ?? profileOnContext
+
+            return source
+                .flatMap { self.save($0, with: profileDto, authDataChanged: true) }
+                .ignoreElements()
+                .asCompletable()
+        }
+        .andThen(Observable.just(SaveOrCreateProfileResult(saved: true, needsReauth: true)))
+    }
+
+    private func createProfile(with profileDto: ProfileDto) -> Observable<SaveOrCreateProfileResult> {
+        profileRepository.create()
             .flatMap { profile in
-                let authDataChanged = self.authDataChanged(profileDto: profileDto, profileDb: profile)
-                
+                let isFirstProfile = !self.globalSettings.anyAccountRegistered
+                profile.isActive = isFirstProfile
+                profile.id = self.globalSettings.nextProfileId
+
+                return self.save(profile, with: profileDto, authDataChanged: true)
+                    .map {
+                        if isFirstProfile {
+                            self.stateHolder.handle(event: SuplaClientEventFirstProfileCreated.shared)
+                        }
+                        return SaveOrCreateProfileResult(saved: true, needsReauth: isFirstProfile)
+                    }
+            }
+    }
+
+    private func save(_ profile: AuthProfileItem, with profileDto: ProfileDto, authDataChanged: Bool) -> Observable<Void> {
+        let autoDetectServer = profileDto.authorizationType == .email && profileDto.serverAutoDetect
+
+        return setServerRelation(profile, autoDetectServer ? nil : profileDto.serverAddress)
+            .flatMap { profile in
+                if autoDetectServer && (profile.authorizationType != .email || !profile.serverAutoDetect) {
+                    // Resolve the server again when switching to automatic detection.
+                    profile.server = nil
+                }
                 profile.name = profileDto.name
                 profile.authorizationType = profileDto.authorizationType
                 profile.advancedSetup = profileDto.advancedSetup
-                if (!profile.serverAutoDetect && profileDto.serverAutoDetect) {
-                    // User changed back to server auto detect. Server must be cleaned up to get it again during connecting
-                    profile.server = nil
-                }
                 profile.serverAutoDetect = profileDto.serverAutoDetect
                 profile.email = profileDto.email
                 profile.accessId = profileDto.accessId ?? 0
@@ -57,19 +105,7 @@ final class SaveOrCreateProfileUseCaseImpl: SaveOrCreateProfileUseCase {
                 
                 return self.profileRepository
                     .save(profile)
-                    .map {
-                        self.globalSettings.anyAccountRegistered = true
-                        
-                        let needsReauth = profile.isActive && authDataChanged
-                        if (needsReauth) {
-                            self.stateHolder.handle(event: .connecting)
-                        }
-                        
-                        return SaveOrCreateProfileResult(
-                            saved: true,
-                            needsReauth: needsReauth
-                        )
-                    }
+                    .do(onNext: { self.globalSettings.anyAccountRegistered = true })
             }
     }
     
@@ -82,21 +118,6 @@ final class SaveOrCreateProfileUseCaseImpl: SaveOrCreateProfileUseCase {
         }
         
         return profiles.first { $0.id == profile.id }
-    }
-    
-    private func notNullOrCreate(_ profile: AuthProfileItem?) -> Observable<AuthProfileItem> {
-        if let profile {
-            return Observable.just(profile)
-        } else {
-            return profileRepository
-                .create()
-                .map {
-                    $0.isActive = !self.globalSettings.anyAccountRegistered
-                    $0.id = self.globalSettings.nextProfileId
-                    return $0
-                }
-        }
-        
     }
     
     private func setServerRelation(_ profile: AuthProfileItem, _ address: String?) -> Observable<AuthProfileItem> {
@@ -120,11 +141,21 @@ final class SaveOrCreateProfileUseCaseImpl: SaveOrCreateProfileUseCase {
     }
     
     private func authDataChanged(profileDto: ProfileDto, profileDb: AuthProfileItem) -> Bool {
-        return profileDb.email != profileDto.email
-        || profileDb.serverAutoDetect != profileDto.serverAutoDetect
-        || profileDb.server?.address != profileDto.serverAddress
-        || profileDb.accessId != profileDto.accessId
-        || profileDb.accessIdPassword != profileDto.accessIdPassword
+        if profileDb.authorizationType != profileDto.authorizationType {
+            return true
+        }
+
+        let serverChanged = (profileDb.server?.address ?? "") != (profileDto.serverAddress ?? "")
+        switch profileDto.authorizationType {
+        case .email:
+            return profileDb.email != profileDto.email
+                || profileDb.serverAutoDetect != profileDto.serverAutoDetect
+                || (!profileDto.serverAutoDetect && serverChanged)
+        case .accessId:
+            return serverChanged
+                || profileDb.accessId != (profileDto.accessId ?? 0)
+                || profileDb.accessIdPassword != profileDto.accessIdPassword
+        }
     }
 }
 

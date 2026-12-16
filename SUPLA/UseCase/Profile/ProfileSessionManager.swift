@@ -17,9 +17,15 @@
  */
 
 import RxSwift
+import SharedCore
 
 protocol ProfileSessionManager {
     func activateProfile(profileId: Int32, force: Bool)
+    func saveProfile(
+        profileDto: ProfileDto,
+        onSuccess: @escaping (SaveOrCreateProfileResult) -> Void,
+        onError: @escaping (Error) -> Void
+    )
     func deleteProfile(
         profileId: Int32,
         onSuccess: @escaping (DeleteProfileResult) -> Void,
@@ -28,22 +34,12 @@ protocol ProfileSessionManager {
 }
 
 final class ProfileSessionManagerImpl: ProfileSessionManager {
-    private let activateProfileUseCase: ActivateProfileUseCase
-    private let deleteProfileUseCase: DeleteProfileUseCase
-    
+    @Singleton<ActivateProfile.UseCase> private var activateProfileUseCase
+    @Singleton<SaveOrCreateProfileUseCase> private var saveOrCreateProfileUseCase
     @Singleton<SuplaSchedulers> private var schedulers
     
+    private let deleteProfileUseCase = DeleteProfileUseCase()
     private let disposeBag = DisposeBag()
-    
-    init(
-        activateProfileUseCase: ActivateProfileUseCase = ActivateProfileUseCase(),
-        deleteProfileUseCase: DeleteProfileUseCase? = nil
-    ) {
-        self.activateProfileUseCase = activateProfileUseCase
-        self.deleteProfileUseCase = deleteProfileUseCase ?? DeleteProfileUseCase(
-            activateProfileUseCase: activateProfileUseCase
-        )
-    }
     
     func activateProfile(profileId: Int32, force: Bool) {
         activateProfileUseCase.invoke(profileId: profileId, force: force)
@@ -56,6 +52,17 @@ final class ProfileSessionManagerImpl: ProfileSessionManager {
                     SALog.error("Profile activation failed: \(String(describing: $0))")
                 }
             )
+            .disposed(by: disposeBag)
+    }
+
+    func saveProfile(
+        profileDto: ProfileDto,
+        onSuccess: @escaping (SaveOrCreateProfileResult) -> Void,
+        onError: @escaping (Error) -> Void
+    ) {
+        saveOrCreateProfileUseCase.invoke(profileDto: profileDto)
+            .observe(on: schedulers.main)
+            .subscribe(onNext: onSuccess, onError: onError)
             .disposed(by: disposeBag)
     }
 
@@ -78,53 +85,12 @@ final class ProfileSessionManagerImpl: ProfileSessionManager {
     }
 }
 
-class ActivateProfileUseCase {
-    @Singleton<ProfileRepository> private var profileRepository
-    @Singleton<SuplaCloudConfigHolder> private var cloudConfigHolder
-    @Singleton<CloudApiTokenStore> private var cloudApiTokenStore
-    @Singleton<ReconnectUseCase> private var reconnectUseCase
-    
-    func invoke(profileId: Int32, force: Bool) -> Completable {
-        profileRepository.getProfile(withId: profileId)
-            .flatMapCompletable {
-                guard let profile = $0 else {
-                    return Completable.complete()
-                }
-           
-                if (profile.isActive && !force) {
-                    return Completable.complete()
-                }
-                
-                return self.activateProfile(profile)
-            }
-    }
-    
-    private func activateProfile(_ profile: AuthProfileItem) -> Completable {
-        let markProfileActive = profileRepository.markProfileActive(profile.objectID)
-            .do(onCompleted: {
-                self.cloudConfigHolder.clean()
-                self.cloudApiTokenStore.clean()
-            })
-            .ignoreElements()
-            .asCompletable()
-
-        return reconnectUseCase.invoke(afterDisconnect: markProfileActive)
-    }
-}
-
 class DeleteProfileUseCase {
     @Singleton<ProfileRepository> private var profileRepository
     @Singleton<SingleCall> private var singleCall
     @Singleton<DeleteAllProfileDataUseCase> private var deleteAllProfileDataUseCase
     @Singleton<GlobalSettings> private var settings
-    @Singleton<DisconnectUseCase> private var disconnectUseCase
-    @Singleton<SuplaAppStateHolder> private var suplaAppStateHolder
-    
-    private let activateProfileUseCase: ActivateProfileUseCase
-    
-    init(activateProfileUseCase: ActivateProfileUseCase = ActivateProfileUseCase()) {
-        self.activateProfileUseCase = activateProfileUseCase
-    }
+    @Singleton<ActivateProfile.UseCase> private var activateProfileUseCase
     
     func invoke(profileId: Int32) -> Observable<DeleteProfileResult> {
         profileRepository.getProfile(withId: profileId)
@@ -134,8 +100,7 @@ class DeleteProfileUseCase {
                 }
                 
                 if (profile.isActive) {
-                    return self.disconnectUseCase.invoke()
-                        .andThen(self.activateAndRemove(profile: profile))
+                    return self.activateAndRemove(profile: profile)
                 } else {
                     let serverAddress = self.getServerAddress(profile)
                     return self.removeLocally(profile: profile)
@@ -187,7 +152,7 @@ class DeleteProfileUseCase {
                         force: true
                     )
                     .andThen(
-                        self.removeLocally(profile: profile)
+                        Observable.deferred { self.removeLocally(profile: profile) }
                             .map {
                                 DeleteProfileResult(
                                     restartNeeded: false,
@@ -197,17 +162,18 @@ class DeleteProfileUseCase {
                             }
                     )
                 } else {
-                    return self.removeLocally(profile: profile)
-                        .map {
-                            self.settings.anyAccountRegistered = false
-                            self.suplaAppStateHolder.handle(event: .noAccount)
-                            
-                            return DeleteProfileResult(
-                                restartNeeded: true,
-                                reauthNeeded: true,
-                                serverAddress: serverAddress
-                            )
+                    return self.activateProfileUseCase
+                        .replaceSession(completionEvent: SuplaClientEventNoAccount.shared) {
+                            self.removeLocally(profile: profile)
+                                .ignoreElements()
+                                .asCompletable()
+                                .do(onCompleted: { self.settings.anyAccountRegistered = false })
                         }
+                        .andThen(Observable.just(DeleteProfileResult(
+                            restartNeeded: true,
+                            reauthNeeded: true,
+                            serverAddress: serverAddress
+                        )))
                 }
             }
     }

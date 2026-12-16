@@ -18,6 +18,7 @@
  */
     
 import RxSwift
+import SharedCore
 
 private let FIRST_STAGE_LOCK_TIME_SECS: TimeInterval = 5
 private let SECOND_STAGE_LOCK_TIME_SECS: TimeInterval = 60
@@ -32,7 +33,7 @@ final class CheckPinUseCaseImpl: CheckPinUseCase {
     @Singleton<GlobalSettings> private var settings
     @Singleton<DateProvider> private var dateProvider
     @Singleton<ProfileRepository> private var profileRepository
-    @Singleton<SuplaAppStateHolder> private var stateHandler
+    @Singleton<SuplaClientStateHolder> private var stateHandler
     
     func invoke(unlockAction: LockScreenFeature.UnlockAction, pinAction: CheckPinAction) -> Single<CheckPinResult> {
         Single.create { single in
@@ -91,9 +92,9 @@ final class CheckPinUseCaseImpl: CheckPinUseCase {
         switch (unlockAction) {
         case .authorizeApplication:
             if (result == .unlocked) {
-                stateHandler.handle(event: .unlock)
+                stateHandler.handle(event: SuplaClientEventUnlock.shared)
             } else if (result == .unlockedNoAccount) {
-                stateHandler.handle(event: .noAccount)
+                stateHandler.handle(event: SuplaClientEventNoAccount.shared)
             }
         case .turnOffPin:
             settings.lockScreenSettings = LockScreenSettings.DEFAULT

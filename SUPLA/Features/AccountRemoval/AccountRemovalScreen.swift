@@ -21,7 +21,6 @@ import SwiftUI
 struct AccountRemovalScreen: View {
     @EnvironmentObject private var router: AppRouter
 
-    let needsRestart: Bool
     let serverAddress: String?
 
     var body: some View {
@@ -29,14 +28,11 @@ struct AccountRemovalScreen: View {
             SuplaCore.TopBar(
                 navigationIcon: .back,
                 title: "",
-                onNavigationIconTap: router.back
+                onNavigationIconTap: router.closeAccountRemoval
             )
         } content: {
             SuplaCore.ViewControllerHost {
-                let viewController = AccountRemovalVC(
-                    needsRestart: needsRestart,
-                    serverAddress: serverAddress
-                )
+                let viewController = AccountRemovalVC(serverAddress: serverAddress)
                 viewController.navigationBarMaintainedByParent = true
                 return viewController
             }

@@ -32,7 +32,7 @@ protocol AuthorizationCoordinator: AnyObject {
         onDismissed: @escaping () -> Void
     )
 
-    func cancelPendingRequest()
+    func cancelPendingRequest(keepingLogin: Bool)
 }
 
 extension AuthorizationCoordinator {
@@ -92,8 +92,9 @@ final class AuthorizationCoordinatorImpl: ObservableObject, AuthorizationCoordin
         }
     }
 
-    func cancelPendingRequest() {
+    func cancelPendingRequest(keepingLogin: Bool) {
         performOnMainSync {
+            guard !keepingLogin || self.request?.requestType != .login else { return }
             self.cancelPendingRequestOnMain()
         }
     }

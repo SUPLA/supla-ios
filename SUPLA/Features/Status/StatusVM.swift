@@ -16,11 +16,13 @@
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+import RxSwift
+import SharedCore
+
 extension StatusFeature {
     class ViewModel: SuplaCore.ViewModel<ViewState> {
         @Singleton<AuthorizationCoordinator> private var authorizationCoordinator
-        @Singleton<DisconnectUseCase> private var disconnectUseCase
-        @Singleton<SuplaAppStateHolder> private var stateHolder
+        @Singleton<SuplaClientStateHolder> private var stateHolder
         @Singleton<SuplaSchedulers> private var schedulers
         @Singleton<AppRouter> private var router
         
@@ -31,26 +33,7 @@ extension StatusFeature {
         override func onViewAppear() {
             stateHolder.state()
                 .asDriverWithoutError()
-                .drive(onNext: { [weak self] state in
-                    SALog.debug("Status got state: \(state)")
-                    
-                    switch (state) {
-                    case .connected: self?.router.setRoot(.main)
-                    case .firstProfileCreation: self?.router.navigate(to: .profile(profileId: ProfileDto.INVALID_ID, withLockCheck: true))
-                    case .finished(let reason): self?.handleErrorState(reason)
-                    case .initialization:
-                        self?.state.viewType = .connecting
-                        self?.state.stateText = .initializing
-                    case .connecting:
-                        self?.state.viewType = .connecting
-                        self?.state.stateText = .connecting
-                    case .disconnecting, .locking:
-                        self?.state.viewType = .connecting
-                        self?.state.stateText = .disconnecting
-                    case .locked:
-                        self?.router.setRoot(.unlockApp(action: .authorizeApplication))
-                    }
-                })
+                .drive(onNext: { [weak self] state in self?.handleState(state) })
                 .disposedWhenDisappear(by: self)
             
             CoreDataManager.shared.initializationSubject
@@ -67,12 +50,22 @@ extension StatusFeature {
         }
         
         func onTryAgain() {
-            stateHolder.handle(event: .connecting)
+            stateHolder.handle(event: SuplaClientEventRetryRequested.shared)
         }
 
         func goToProfiles() {
-            disconnectUseCase.invoke()
-                .subscribe(on: schedulers.background)
+            Completable.create { observer in
+                self.stateHolder.handle(event: SuplaClientEventDisconnectRequested { error in
+                    if let error {
+                        observer(.error(error.asError()))
+                    } else {
+                        observer(.completed)
+                    }
+                })
+                return Disposables.create()
+            }
+                .observe(on: schedulers.background)
+                .do(onCompleted: cleanDisconnectedSession)
                 .observe(on: schedulers.main)
                 .asDriverWithoutError()
                 .drive(
@@ -81,30 +74,70 @@ extension StatusFeature {
                 .disposed(by: disposeBag)
         }
         
-        private func handleErrorState(_ reason: SuplaAppState.Reason?) {
-            if (reason?.shouldAuthorize == true) {
+        private func handleState(_ clientState: any SuplaClientState) {
+            SALog.debug("Status got state: \(clientState)")
+
+            switch onEnum(of: clientState) {
+            case .connected:
+                router.setRoot(.main)
+            case .firstProfileCreation:
+                if router.path.isEmpty {
+                    router.showFirstProfileCreation()
+                }
+            case .finished(let finished):
+                handleErrorState(finished.reason)
+            case .initializationFailed:
+                handleErrorState(nil)
+            case .initialization:
+                showConnectionState(.initializing)
+            case .starting, .connecting:
+                showConnectionState(.connecting)
+            case .disconnecting, .locking, .switchingProfile:
+                showConnectionState(.disconnecting)
+            case .addingDevice(let addingDevice):
+                if addingDevice.waitingForClient {
+                    showConnectionState(.disconnecting)
+                } else {
+                    handleErrorState(nil)
+                }
+            case .locked:
+                router.setRoot(.unlockApp(action: .authorizeApplication))
+            }
+        }
+
+        private func showConnectionState(_ text: StateText) {
+            state.viewType = .connecting
+            state.stateText = text
+        }
+
+        private func handleErrorState(_ reason: (any SuplaClientStateReason)?) {
+            if let error = reason as? SuplaClientStateReasonRegisterError,
+               error.code == SUPLA_RESULTCODE_REGISTRATION_DISABLED || error.code == SUPLA_RESULTCODE_ACCESSID_NOT_ASSIGNED
+            {
                 authorizationCoordinator.login()
             }
             
-            if (reason == .appInBackground) {
-                state.viewType = .connecting
-                state.stateText = .initializing
+            if reason is SuplaClientStateReasonAppInBackground {
+                showConnectionState(.initializing)
             } else {
                 state.viewType = .error
                 state.errorDescription = getErrorDescription(reason)
             }
         }
         
-        private func getErrorDescription(_ reason: SuplaAppState.Reason?) -> String? {
-            switch (reason) {
-            case .connectionError(let code):
-                switch (code) {
+        private func getErrorDescription(_ reason: (any SuplaClientStateReason)?) -> String? {
+            guard let reason else { return nil }
+
+            return switch onEnum(of: reason) {
+            case .connectionError(let error):
+                switch error.code {
                 case SUPLA_RESULT_CANT_CONNECT_TO_HOST: Strings.Status.errorCantConnectToHost
                 case SUPLA_RESULT_HOST_NOT_FOUND: Strings.Status.errorHostNotFound
                 default: nil
                 }
-            case .registerError(let code): SuplaResultCode.companion.from(value: code).message(isLogin: true).string
-            case .noNetwork, .versionError, .appInBackground, .addWizardStarted, .none: nil
+            case .registerError(let error): SuplaResultCode.companion.from(value: error.code).message(isLogin: true).string
+            case .clientStartFailed: Strings.Status.errorUnknown
+            default: nil
             }
         }
     }

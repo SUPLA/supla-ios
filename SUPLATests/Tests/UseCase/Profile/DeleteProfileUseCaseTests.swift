@@ -17,6 +17,7 @@
  */
 
 import RxSwift
+import SharedCore
 @testable import SUPLA
 import XCTest
 
@@ -31,13 +32,9 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
     
     private lazy var settings: GlobalSettingsMock! = GlobalSettingsMock()
     
-    private lazy var disconnectUseCase: DisconnectUseCaseMock! = DisconnectUseCaseMock()
     
-    private lazy var suplaAppStateHolder: SuplaAppStateHolderMock! = SuplaAppStateHolderMock()
     
-    private lazy var useCase: DeleteProfileUseCase! = DeleteProfileUseCase(
-        activateProfileUseCase: activateProfileUseCase
-    )
+    private lazy var useCase: DeleteProfileUseCase! = DeleteProfileUseCase()
     
     override func setUp() {
         super.setUp()
@@ -46,8 +43,7 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
         DiContainer.shared.register(type: SingleCall.self, singleCall!)
         DiContainer.shared.register(type: DeleteAllProfileDataUseCase.self, deleteAllProfileDataUseCase!)
         DiContainer.shared.register(type: GlobalSettings.self, settings!)
-        DiContainer.shared.register(type: DisconnectUseCase.self, disconnectUseCase!)
-        DiContainer.shared.register(type: SuplaAppStateHolder.self, suplaAppStateHolder!)
+        DiContainer.shared.register(type: ActivateProfile.UseCase.self, activateProfileUseCase!)
     }
     
     override func tearDown() {
@@ -58,8 +54,6 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
         deleteAllProfileDataUseCase = nil
         activateProfileUseCase = nil
         settings = nil
-        disconnectUseCase = nil
-        suplaAppStateHolder = nil
         
         useCase = nil
     }
@@ -127,7 +121,8 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
         profileRepository.deleteObservable = .just(())
         profileRepository.saveObservable = .just(())
         deleteAllProfileDataUseCase.returns = .just(())
-        disconnectUseCase.invokeReturns = .complete()
+        let clientStopped = PublishSubject<Void>()
+        activateProfileUseCase.clientStopped = clientStopped.ignoreElements().asCompletable()
         
         // when
         useCase.invoke(profileId: profile.id)
@@ -135,6 +130,10 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
             .disposed(by: disposeBag)
         
         // then
+        assertEventsCount(0)
+        XCTAssertTrue(profileRepository.deleteParameters.isEmpty)
+        clientStopped.onCompleted()
+        XCTAssertTrue(activateProfileUseCase.completionEvents.first is SuplaClientEventNoAccount)
         assertEvents([
             .next(DeleteProfileResult(restartNeeded: true, reauthNeeded: true, serverAddress: "www")),
             .completed
@@ -165,7 +164,6 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
         profileRepository.saveObservable = .just(())
         deleteAllProfileDataUseCase.returns = .just(())
         activateProfileUseCase.returns = .complete()
-        disconnectUseCase.invokeReturns = .complete()
         
         // when
         useCase.invoke(profileId: profile.id)
@@ -204,7 +202,6 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
         profileRepository.deleteObservable = .mocked { profileRemoved = true }
         deleteAllProfileDataUseCase.returns = .mocked { profileDataRemoved = true }
         activateProfileUseCase.returns = .error(DeleteProfileError.otherProfileNotActivated)
-        disconnectUseCase.invokeReturns = .complete()
         
         // when
         useCase.invoke(profileId: profile.id)
@@ -218,7 +215,7 @@ final class DeleteProfileUseCaseTests: UseCaseTest<DeleteProfileResult> {
         
         XCTAssertEqual(singleCall.registerPushTokenCalls, 0)
         XCTAssertEqual(profileRepository.deleteParameters, [])
-        XCTAssertEqual(deleteAllProfileDataUseCase.parameters, [profile])
+        XCTAssertEqual(deleteAllProfileDataUseCase.parameters, [])
         XCTAssertNil(profileRemoved)
         XCTAssertNil(profileDataRemoved)
         XCTAssertEqual(settings.anyAccountRegisteredValues, [])

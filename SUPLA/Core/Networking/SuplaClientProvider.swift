@@ -20,16 +20,18 @@ import SharedCore
 
 protocol SuplaClientProvider {
     func provide() -> SuplaClientProtocol?
-    func forcedProvide() -> SuplaClientProtocol
 }
 
 class SuplaClientProviderImpl: SuplaClientProvider {
-    func provide() -> SuplaClientProtocol? { SAApp.instance().optionalSuplaClient() }
-    func forcedProvide() -> any SuplaClientProtocol { SAApp.suplaClient() }
+    @Singleton<SuplaClientStateHolder> private var stateHolder
+
+    func provide() -> SuplaClientProtocol? { stateHolder.client }
 }
 
 class SuplaClientSharedApiProvider: SharedCore.SuplaClientSharedProvider {
-    func provide() -> (any SuplaClientSharedApi)? { SAApp.instance().optionalSuplaClient() }
+    @Singleton<SuplaClientStateHolder> private var stateHolder
+
+    func provide() -> (any SuplaClientSharedApi)? { stateHolder.client }
 }
 
 extension SuplaClientProtocol {

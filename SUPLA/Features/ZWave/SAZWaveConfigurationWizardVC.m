@@ -399,7 +399,7 @@
         [self watchdogActivateWithTime:GET_NODE_LIST_TIMEOUT_SEC
                         timeoutMessage:@"The waiting time for the list of z-wave devices has expired."
                         calCfg:YES];
-        [SAApp.SuplaClient zwaveGetNodeListForDeviceId:_selectedChannel.device_id];
+        [[SuplaAppStateHolderProxy currentClient] zwaveGetNodeListForDeviceId:_selectedChannel.device_id];
     } else {
         [self.pfNodeList update];
     }
@@ -583,7 +583,7 @@
                         timeoutMessage:@"The waiting time for changing the channel function has expired."
                                 calCfg:NO];
         
-       [SAApp.SuplaClient setFunction:_selectedFunc forChannelId:_selectedChannel.remote_id];
+       [[SuplaAppStateHolderProxy currentClient] setFunction:_selectedFunc forChannelId:_selectedChannel.remote_id];
     }
 }
 
@@ -621,7 +621,7 @@
                         timeoutMessage:@"The waiting time for changing the channel function has expired."
                                 calCfg:NO];
         
-        [SAApp.SuplaClient setChannelCaption:_selectedChannel.remote_id caption:self.tfCaption.text];
+        [[SuplaAppStateHolderProxy currentClient] setChannelCaption:_selectedChannel.remote_id caption:self.tfCaption.text];
     }
     
 }
@@ -668,7 +668,7 @@
 - (void)onCfgModeNotificationTimer:(NSTimer*)timer {
     if (self.page != self.channelSelectionPage
         && _selectedChannel) {
-        [SAApp.SuplaClient zwaveCfgModeIsStillActiveForDeviceId:_selectedChannel.device_id];
+        [[SuplaAppStateHolderProxy currentClient] zwaveCfgModeIsStillActiveForDeviceId:_selectedChannel.device_id];
     }
 }
 
@@ -809,7 +809,7 @@
                     timeoutMessage:@"The waiting time for basic channel configuration data has expired."
                     calCfg:NO];
     
-    [SAApp.SuplaClient getChannelBasicCfg:channelId];
+    [[SuplaAppStateHolderProxy currentClient] getChannelBasicCfg:channelId];
 }
 
 - (void)loadChannelList {
@@ -849,7 +849,7 @@
               showProgress:YES];
     }
     
-    [SAApp.SuplaClient zwaveGetAssignedNodeIdForChannelId:_selectedChannel.remote_id];
+    [[SuplaAppStateHolderProxy currentClient] zwaveGetAssignedNodeIdForChannelId:_selectedChannel.remote_id];
 }
 
 - (SAZWaveNode *)selectedNode {
@@ -952,12 +952,12 @@
           timeoutMessage:@"The waiting time for the z-wave network reset has expired."
           showProgress:NO];
     
-    [SAApp.SuplaClient zwaveResetAndClearSettingsWithDeviceId:_selectedChannel.device_id];
+    [[SuplaAppStateHolderProxy currentClient] zwaveResetAndClearSettingsWithDeviceId:_selectedChannel.device_id];
 }
 
 - (void)cancelAllCommands {
     if (_selectedChannel) {
-        [SAApp.SuplaClient deviceCalCfgCancelAllCommandsWithDeviceId:_selectedChannel.device_id];
+        [[SuplaAppStateHolderProxy currentClient] deviceCalCfgCancelAllCommandsWithDeviceId:_selectedChannel.device_id];
     }
 }
 
@@ -967,7 +967,7 @@
     [self cfgModeNotificationTimerDeactivate];
     
     for(NSNumber *deviceId in _devicesToRestart) {
-        [SAApp.SuplaClient reconnectDeviceWithId: [deviceId intValue]];
+        [[SuplaAppStateHolderProxy currentClient] reconnectDeviceWithId: [deviceId intValue]];
     }
     
     [_devicesToRestart removeAllObjects];
@@ -1194,7 +1194,7 @@
     self.preloaderVisible = YES;
     
     if (_tappedNode && _tappedNode.nodeId != _assignedNodeId) {
-        [SAApp.SuplaClient zwaveAssignChannelId: _selectedChannel.remote_id toNodeId:_tappedNode.nodeId];
+        [[SuplaAppStateHolderProxy currentClient] zwaveAssignChannelId: _selectedChannel.remote_id toNodeId:_tappedNode.nodeId];
     } else {
         [self _onZWaveAssignNodeIdResult:[SAZWaveNodeIdResult
                                           resultWithResultCode:SUPLA_CALCFG_RESULT_TRUE
@@ -1236,7 +1236,7 @@
               withTimeout:ADD_NODE_BUTTON_PRESS_TIMEOUT_SEC
            timeoutMessage:@"The waiting time for pressing the button has elapsed." showProgress:NO];
     
-    [SAApp.SuplaClient zwaveAddNodeToDeviceWithId:_selectedChannel.device_id];
+    [[SuplaAppStateHolderProxy currentClient] zwaveAddNodeToDeviceWithId:_selectedChannel.device_id];
 }
 
 - (IBAction)btnDeleteTouch:(id)sender {
@@ -1248,7 +1248,7 @@
               withTimeout:REMOVE_NODE_TIMEOUT_SEC
            timeoutMessage:@"The waiting time to remove the device has expired." showProgress:NO];
     
-    [SAApp.SuplaClient zwaveRemoveNodeFromTheDeviceWithId:_selectedChannel.device_id];
+    [[SuplaAppStateHolderProxy currentClient] zwaveRemoveNodeFromTheDeviceWithId:_selectedChannel.device_id];
 }
 
 - (IBAction)btnResetTouch:(id)sender {

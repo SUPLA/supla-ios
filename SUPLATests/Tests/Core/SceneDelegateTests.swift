@@ -18,6 +18,8 @@
  */
 
 @testable import SUPLA
+import RxSwift
+import SharedCore
 import XCTest
 
 final class SceneDelegateTests: XCTestCase {
@@ -33,8 +35,8 @@ final class SceneDelegateTests: XCTestCase {
         var state = BackgroundDisconnectState()
 
         XCTAssertTrue(state.start())
-        XCTAssertNil(state.handleActivation(.onStart))
-        XCTAssertEqual(state.finish(), .onStart)
+        XCTAssertNil(state.handleActivation(SuplaClientEventOnStart.shared))
+        XCTAssertTrue(state.finish() is SuplaClientEventOnStart)
         XCTAssertFalse(state.isInProgress)
     }
 
@@ -42,7 +44,7 @@ final class SceneDelegateTests: XCTestCase {
         var state = BackgroundDisconnectState()
 
         XCTAssertTrue(state.start())
-        XCTAssertNil(state.handleActivation(.onStart))
+        XCTAssertNil(state.handleActivation(SuplaClientEventOnStart.shared))
         XCTAssertFalse(state.start())
         XCTAssertNil(state.finish())
     }
@@ -50,6 +52,16 @@ final class SceneDelegateTests: XCTestCase {
     func test_shouldHandleActivationImmediatelyWhenDisconnectIsNotInProgress() {
         var state = BackgroundDisconnectState()
 
-        XCTAssertEqual(state.handleActivation(.onStart), .onStart)
+        XCTAssertTrue(state.handleActivation(SuplaClientEventOnStart.shared) is SuplaClientEventOnStart)
+    }
+
+    func test_shouldConfirmStopWithoutAnActiveClient() {
+        let holder = SuplaClientStateHolderImpl()
+        let stopped = expectation(description: "No active client to wait for")
+        let subscription = holder.waitForCurrentClientToFinish()
+            .subscribe(onCompleted: { stopped.fulfill() })
+        defer { subscription.dispose() }
+
+        wait(for: [stopped], timeout: 2)
     }
 }

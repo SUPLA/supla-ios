@@ -17,13 +17,15 @@
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
     
+import SharedCore
+
 private let INITIALIZATION_MIN_TIME_S: Double = 1
 
 enum InitializationUseCase {
     static func invoke() {
         @Singleton<DateProvider> var dateProvider
         @Singleton<ProfileRepository> var profileRepository
-        @Singleton<SuplaAppStateHolder> var stateHolder
+        @Singleton<SuplaClientStateHolder> var stateHolder
         @Singleton<GlobalSettings> var settings
         @Singleton<ThreadHandler> var threadHandler
             
@@ -55,11 +57,11 @@ enum InitializationUseCase {
         // Go to next state
         SALog.debug("Active profile found: \(profileFound), pin required \(pinRequired)")
         if (pinRequired) {
-            stateHolder.handle(event: .lock)
+            stateHolder.handle(event: SuplaClientEventLock.shared)
         } else if (profileFound) {
-            stateHolder.handle(event: .initialized)
+            stateHolder.handle(event: SuplaClientEventInitialized.shared)
         } else {
-            stateHolder.handle(event: .noAccount)
+            stateHolder.handle(event: SuplaClientEventNoAccount.shared)
         }
     }
 }

@@ -97,8 +97,8 @@ private extension AppRootView {
             case .zWave: ZWaveFeature.Screen()
             case .profile(let profileId, _): CreateProfileFeature.Screen(profileId: profileId)
             case .createAccountWeb: CreateAccountScreen()
-            case .removeAccountWeb(let needsRestart, let serverAddress):
-                AccountRemovalScreen(needsRestart: needsRestart, serverAddress: serverAddress)
+            case .removeAccountWeb(_, let serverAddress):
+                AccountRemovalScreen(serverAddress: serverAddress)
             case .standardDetail(let item, let pages): StandardDetailFeature.Screen(item: item, pages: pages)
             case .impulseCounterDetail(let item, let pages): ImpulseCounterDetailFeature.Screen(item: item, pages: pages)
             case .rgbwDetail(let item, let pages): RgbAndDimmerDetailFeature.Screen(item: item, pages: pages)

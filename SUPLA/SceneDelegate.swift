@@ -17,6 +17,8 @@
  */
 
 import Combine
+import RxSwift
+import SharedCore
 import SwiftUI
 
 extension AppRoot {
@@ -63,7 +65,7 @@ private let BACKGROUND_UNLOCKED_TIME_S: Double = 120
 
 struct BackgroundDisconnectState {
     private(set) var isInProgress = false
-    private var pendingActivationEvent: SuplaAppEvent?
+    private var pendingActivationEvent: (any SuplaClientEvent)?
 
     mutating func start() -> Bool {
         pendingActivationEvent = nil
@@ -74,14 +76,14 @@ struct BackgroundDisconnectState {
         return true
     }
 
-    mutating func handleActivation(_ event: SuplaAppEvent) -> SuplaAppEvent? {
+    mutating func handleActivation(_ event: any SuplaClientEvent) -> (any SuplaClientEvent)? {
         guard isInProgress else { return event }
 
         pendingActivationEvent = event
         return nil
     }
 
-    mutating func finish() -> SuplaAppEvent? {
+    mutating func finish() -> (any SuplaClientEvent)? {
         isInProgress = false
         defer { pendingActivationEvent = nil }
         return pendingActivationEvent
@@ -91,8 +93,7 @@ struct BackgroundDisconnectState {
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     @Singleton private var settings: GlobalSettings
     @Singleton private var dateProvider: DateProvider
-    @Singleton private var disconnectUseCase: DisconnectUseCase
-    @Singleton private var suplaAppStateHolder: SuplaAppStateHolder
+    @Singleton private var suplaClientStateHolder: SuplaClientStateHolder
     @Singleton private var appRouter: AppRouter
     @Singleton private var authorizationCoordinator: AuthorizationCoordinator
 
@@ -100,6 +101,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private var wasInBackground = true
     private var backgroundDisconnectState = BackgroundDisconnectState()
+    private var backgroundDisconnectSubscription: Disposable?
     private var backgroundTask = UIBackgroundTaskIdentifier.invalid
     private var backgroundUnlockedTime: Double {
         #if DEBUG
@@ -107,6 +109,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         #else
         BACKGROUND_UNLOCKED_TIME_S
         #endif
+    }
+
+    deinit {
+        backgroundDisconnectSubscription?.dispose()
     }
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
@@ -167,20 +173,20 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
 
-        let activationEvent: SuplaAppEvent
+        let activationEvent: any SuplaClientEvent
         if wasInBackground && settings.lockScreenSettings.pinForAppRequired,
            let backgroundEntryTime = settings.backgroundEntryTime,
            dateProvider.currentTimestamp() - backgroundEntryTime > backgroundUnlockedTime
         {
-            activationEvent = .lock
+            activationEvent = SuplaClientEventLock.shared
         } else {
-            activationEvent = .onStart
+            activationEvent = SuplaClientEventOnStart.shared
         }
 
         wasInBackground = false
 
         if let event = backgroundDisconnectState.handleActivation(activationEvent) {
-            suplaAppStateHolder.handle(event: event)
+            handleActivation(event)
         }
     }
 
@@ -195,32 +201,45 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         settings.backgroundEntryTime = dateProvider.currentTimestamp()
 
-        disconnectInBackground(reason: .appInBackground)
+        disconnectInBackground()
     }
 
-    private func disconnectInBackground(reason: SuplaAppState.Reason) {
+    private func disconnectInBackground() {
         guard backgroundDisconnectState.start() else { return }
 
+        suplaClientStateHolder.handle(event: SuplaClientEventOnStop.shared)
         backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Disconnect") { [weak self] in
             self?.endBackgroundTask()
         }
 
-        let disconnectUseCase = disconnectUseCase
-        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            disconnectUseCase.invokeSynchronous(reason: reason)
-
-            DispatchQueue.main.async {
-                self?.backgroundDisconnectDidFinish()
-            }
-        }
+        backgroundDisconnectSubscription = suplaClientStateHolder.waitForCurrentClientToFinish()
+            .subscribe(onCompleted: { [weak self] in
+                DispatchQueue.global(qos: .userInitiated).async {
+                    cleanDisconnectedSession()
+                    DispatchQueue.main.async {
+                        self?.backgroundDisconnectDidFinish()
+                    }
+                }
+            })
+        suplaClientStateHolder.handle(
+            event: SuplaClientEventStopRequested(reason: SuplaClientStateReasonAppInBackground.shared, lockRequested: false)
+        )
     }
 
     private func backgroundDisconnectDidFinish() {
+        backgroundDisconnectSubscription = nil
         let activationEvent = backgroundDisconnectState.finish()
         endBackgroundTask()
 
         if let activationEvent {
-            suplaAppStateHolder.handle(event: activationEvent)
+            handleActivation(activationEvent)
+        }
+    }
+
+    private func handleActivation(_ event: any SuplaClientEvent) {
+        suplaClientStateHolder.handle(event: event)
+        if event is SuplaClientEventLock {
+            suplaClientStateHolder.handle(event: SuplaClientEventOnStart.shared)
         }
     }
 

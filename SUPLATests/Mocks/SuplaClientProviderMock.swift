@@ -16,6 +16,7 @@
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+import SharedCore
 @testable import SUPLA
 
 class SuplaClientProviderMock: SuplaClientProvider {
@@ -23,14 +24,15 @@ class SuplaClientProviderMock: SuplaClientProvider {
     var suplaClientMock = SuplaClientProtocolMock()
     
     func provide() -> SuplaClientProtocol? { suplaClientMock }
-    
-    func forcedProvide() -> any SuplaClientProtocol { suplaClientMock }
+
 }
 
 class SuplaClientProtocolMock: NSObject, SuplaClientProtocol {
     
     var cancelCalls: Int = 0
     func cancel() { cancelCalls += 1 }
+    func cancel(reason: (any SuplaClientStateReason)?) { cancel() }
+    func canceled() -> Bool { isCancelled() }
     
     var reconnectCalls: Int = 0
     func reconnect() { reconnectCalls += 1 }

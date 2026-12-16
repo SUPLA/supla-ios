@@ -19,24 +19,25 @@
     
 
 @testable import SUPLA
+import SharedCore
 import XCTest
 
 final class StatusVMTests: XCTestCase {
-    private lazy var stateHolder: SuplaAppStateHolderMock! = SuplaAppStateHolderMock()
+    private lazy var stateHolder: SuplaClientStateHolderMock! = SuplaClientStateHolderMock()
     private lazy var settings: GlobalSettingsMock! = GlobalSettingsMock()
     private lazy var appRouter: AppRouter! = AppRouter()
     private lazy var authorizationCoordinator: AuthorizationCoordinatorImpl! = AuthorizationCoordinatorImpl()
-    private lazy var disconnectUseCase: DisconnectUseCaseMock! = DisconnectUseCaseMock()
     private lazy var schedulers: SuplaSchedulersMock! = SuplaSchedulersMock()
     
     private lazy var viewModel: StatusFeature.ViewModel! = StatusFeature.ViewModel()
     
     override func setUp() {
-        DiContainer.shared.register(type: SuplaAppStateHolder.self, stateHolder!)
+        DiContainer.shared.register(type: SuplaClientStateHolder.self, stateHolder!)
         DiContainer.shared.register(type: GlobalSettings.self, settings!)
         DiContainer.shared.register(type: AppRouter.self, appRouter!)
         DiContainer.shared.register(type: AuthorizationCoordinator.self, authorizationCoordinator!)
-        DiContainer.shared.register(type: DisconnectUseCase.self, disconnectUseCase!)
+        DiContainer.shared.register(type: SuplaAppProvider.self, SuplaAppProviderMock())
+        DiContainer.shared.register(type: UpdateEventsManager.self, UpdateEventsManagerMock())
         DiContainer.shared.register(type: SuplaSchedulers.self, schedulers!)
     }
     
@@ -45,7 +46,6 @@ final class StatusVMTests: XCTestCase {
         settings = nil
         appRouter = nil
         authorizationCoordinator = nil
-        disconnectUseCase = nil
         schedulers = nil
         
         viewModel = nil
@@ -53,7 +53,7 @@ final class StatusVMTests: XCTestCase {
     
     func test_shouldNavigateToMain_whenConnected() {
         // given
-        stateHolder.stateReturns = .just(.connected)
+        stateHolder.stateReturns = .just(SuplaClientStateConnected.shared)
         
         // when
         viewModel.onViewAppear()
@@ -64,7 +64,7 @@ final class StatusVMTests: XCTestCase {
     
     func test_shouldNavigateToProfile_whenFirstProfileCreation() {
         // given
-        stateHolder.stateReturns = .just(.firstProfileCreation)
+        stateHolder.stateReturns = .just(SuplaClientStateFirstProfileCreation.shared)
         
         // when
         viewModel.onViewAppear()
@@ -76,7 +76,7 @@ final class StatusVMTests: XCTestCase {
     func test_shouldNavigateToLockScreen_whenFirstProfileCreationAndAccountsLocked() {
         // given
         settings.lockScreenSettingsReturns = LockScreenSettings(scope: .accounts, pinSum: "1234", biometricAllowed: false)
-        stateHolder.stateReturns = .just(.firstProfileCreation)
+        stateHolder.stateReturns = .just(SuplaClientStateFirstProfileCreation.shared)
 
         // when
         viewModel.onViewAppear()
@@ -84,10 +84,20 @@ final class StatusVMTests: XCTestCase {
         // then
         XCTAssertEqual(appRouter.path, [.lockScreen(action: .authorizeAccountsCreate)])
     }
+
+    func test_shouldKeepExistingFirstProfileRouteWhenStatusAppearsAgain() {
+        let firstProfile = AppRoute.profile(profileId: ProfileDto.INVALID_ID, withLockCheck: false)
+        stateHolder.stateReturns = .just(SuplaClientStateFirstProfileCreation.shared)
+        appRouter.path = [firstProfile]
+
+        viewModel.onViewAppear()
+
+        XCTAssertEqual(appRouter.path, [firstProfile])
+    }
     
     func test_shouldShowInitialization() {
         // given
-        stateHolder.stateReturns = .just(.initialization)
+        stateHolder.stateReturns = .just(SuplaClientStateInitialization(initialized: false))
         
         // when
         viewModel.onViewAppear()
@@ -99,7 +109,7 @@ final class StatusVMTests: XCTestCase {
     
     func test_shouldShowConnecting() {
         // given
-        stateHolder.stateReturns = .just(.connecting(reason: nil))
+        stateHolder.stateReturns = .just(SuplaClientStateConnecting(reason: nil))
         
         // when
         viewModel.onViewAppear()
@@ -111,7 +121,7 @@ final class StatusVMTests: XCTestCase {
     
     func test_shouldShowDisconnecting() {
         // given
-        stateHolder.stateReturns = .just(.disconnecting())
+        stateHolder.stateReturns = .just(SuplaClientStateDisconnecting(reason: nil, disconnectRequested: false))
         
         // when
         viewModel.onViewAppear()
@@ -123,7 +133,7 @@ final class StatusVMTests: XCTestCase {
     
     func test_shouldShowLocking() {
         // given
-        stateHolder.stateReturns = .just(.locking)
+        stateHolder.stateReturns = .just(SuplaClientStateLocking.shared)
         
         // when
         viewModel.onViewAppear()
@@ -136,7 +146,7 @@ final class StatusVMTests: XCTestCase {
     func test_shouldShowApplicationLockAsRoot_whenLocked() {
         // given
         appRouter.navigate(to: .settings)
-        stateHolder.stateReturns = .just(.locked)
+        stateHolder.stateReturns = .just(SuplaClientStateLocked.shared)
 
         // when
         viewModel.onViewAppear()
@@ -146,23 +156,42 @@ final class StatusVMTests: XCTestCase {
         XCTAssertEqual(appRouter.path, [])
     }
     
+    func test_shouldRequestRetryWhenUserTriesAgain() {
+        viewModel.onTryAgain()
+
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(stateHolder.sharedEvents.first is SuplaClientEventRetryRequested)
+    }
+
+    func test_shouldIgnoreRetryWhileStartingOrAddingDevice() {
+        let retry = SuplaClientEventRetryRequested.shared
+        let starting = SuplaClientStateStarting(reason: nil)
+        let addingDevice = SuplaClientStateAddingDevice(waitingForClient: false, lockRequested: false, finishRequested: false)
+
+        XCTAssertTrue(starting.nextState(event: retry, foreground: true) is SuplaClientStateResultStay)
+        XCTAssertTrue(addingDevice.nextState(event: retry, foreground: true) is SuplaClientStateResultStay)
+    }
+
     func test_shouldDisconnectAndGoToProfile() {
         // given
-        disconnectUseCase.invokeReturns = .complete()
         
         // when
         viewModel.goToProfiles()
         schedulers.testScheduler.start()
         
         // then
-        XCTAssertEqual(disconnectUseCase.invokeCounter, 1)
+        XCTAssertTrue(appRouter.path.isEmpty)
+        let request = stateHolder.sharedEvents.first as? SuplaClientEventDisconnectRequested
+        XCTAssertNotNil(request)
+        request?.onReady(nil)
+        schedulers.testScheduler.start()
         XCTAssertEqual(appRouter.path, [.profiles])
         
     }
     
     func test_handleError_authorizationNeeded() async {
         // given
-        stateHolder.stateReturns = .just(.finished(reason: .registerError(code: SUPLA_RESULTCODE_REGISTRATION_DISABLED)))
+        stateHolder.stateReturns = .just(SuplaClientStateFinished(reason: SuplaClientStateReasonRegisterError(code: SUPLA_RESULTCODE_REGISTRATION_DISABLED)))
         
         // when
         await MainActor.run {
@@ -182,7 +211,7 @@ final class StatusVMTests: XCTestCase {
     
     func test_shouldShowInitializing_whenFinishedBecauseAppInBackground() {
         // given
-        stateHolder.stateReturns = .just(.finished(reason: .appInBackground))
+        stateHolder.stateReturns = .just(SuplaClientStateFinished(reason: SuplaClientStateReasonAppInBackground.shared))
         
         // when
         viewModel.onViewAppear()
@@ -191,6 +220,26 @@ final class StatusVMTests: XCTestCase {
         XCTAssertNil(authorizationCoordinator.request)
         XCTAssertEqual(viewModel.state.viewType, .connecting)
         XCTAssertEqual(viewModel.state.stateText, .initializing)
+    }
+
+    func test_shouldShowErrorWhenInitializationFails() {
+        stateHolder.stateReturns = .just(SuplaClientStateInitializationFailed.shared)
+
+        viewModel.onViewAppear()
+
+        XCTAssertEqual(viewModel.state.viewType, .error)
+        XCTAssertNil(viewModel.state.errorDescription)
+    }
+
+    func test_shouldShowDisconnectingWhileWizardWaitsForClient() {
+        stateHolder.stateReturns = .just(
+            SuplaClientStateAddingDevice(waitingForClient: true, lockRequested: false, finishRequested: false)
+        )
+
+        viewModel.onViewAppear()
+
+        XCTAssertEqual(viewModel.state.viewType, .connecting)
+        XCTAssertEqual(viewModel.state.stateText, .disconnecting)
     }
 
     private func waitForAuthorizationRequest() async -> AuthorizationCoordinatorImpl.Request? {

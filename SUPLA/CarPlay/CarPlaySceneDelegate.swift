@@ -19,11 +19,12 @@
 import AVFoundation
 import CarPlay
 import RxSwift
+import SharedCore
 
 class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
     @Singleton<ReadCarPlayItems.UseCase> private var readCarPlayItemsUseCase
     @Singleton<CarPlayRefresh.UseCase> private var carPlayRefreshUseCase
-    @Singleton<SuplaAppStateHolder> private var suplaAppStateHolder
+    @Singleton<SuplaClientStateHolder> private var suplaClientStateHolder
     @Singleton<UpdateEventsManager> private var updateEventsManager
     @Singleton<GlobalSettings> private var settings
 
@@ -86,7 +87,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
                     }
                     list?.updateSections([CPListSection(items: sectionItems)])
 
-                    if (sectionItems.isEmpty && self?.suplaAppStateHolder.loading == false) {
+                    if (sectionItems.isEmpty && self?.suplaClientStateHolder.loading == false) {
                         let emptyDialog = CPAlertTemplate(titleVariants: [Strings.CarPlay.empty], actions: [])
                         self?.interfaceController?.presentTemplate(emptyDialog, animated: true, completion: { _, _ in })
                     }  else if (!sectionItems.isEmpty && self?.interfaceController?.presentedTemplate != nil) {
@@ -157,20 +158,13 @@ private extension ReadCarPlayItems.Item {
     }
 }
 
-private extension SuplaAppStateHolder {
+private extension SuplaClientStateHolder {
     var loading: Bool {
-        if let state = currentState() {
-            switch (state) {
-            case .initialization, .connecting: return true
-            case .locked,
-                 .firstProfileCreation,
-                 .connected,
-                 .disconnecting(_),
-                 .locking,
-                 .finished: return false
-            }
-        }
+        guard let state = currentState() else { return false }
 
-        return false
+        return switch onEnum(of: state) {
+        case .initialization, .starting, .connecting: true
+        default: false
+        }
     }
 }

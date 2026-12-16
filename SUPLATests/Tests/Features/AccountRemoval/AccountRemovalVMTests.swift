@@ -41,7 +41,7 @@ class AccountRemovalVMTest: XCTestCase {
     }
     
     func testIfFinishIsEmittedForProperUrl() {
-        sut = AccountRemovalVM(needsRestart: false)
+        sut = AccountRemovalVM()
         
         // given
         let observer = scheduler.createObserver(AccountRemovalViewEvent.self)
@@ -55,23 +55,8 @@ class AccountRemovalVMTest: XCTestCase {
         XCTAssertEqual(observer.events, [.next(0, .finish)])
     }
     
-    func testIfFinishWithRestartIsEmittedForProperUrl() {
-        sut = AccountRemovalVM(needsRestart: true)
-        
-        // given
-        let observer = scheduler.createObserver(AccountRemovalViewEvent.self)
-        sut.eventsObervable().subscribe(observer).disposed(by: disposeBag)
-        
-        // when
-        _ = sut.shouldHandle(url: "https://cloud.supla.org/db99845855b2ecbfecca9a095062b96c3e27703f?ack=true")
-        
-        // then
-        
-        XCTAssertEqual(observer.events, [.next(0, .finishAndRestart)])
-    }
-    
     func testIfNothingIsEmmittedForOtherUrls() {
-        sut = AccountRemovalVM(needsRestart: false)
+        sut = AccountRemovalVM()
         
         // given
         let observer = scheduler.createObserver(AccountRemovalViewEvent.self)
@@ -88,7 +73,7 @@ class AccountRemovalVMTest: XCTestCase {
     
     func test_shouldUseAddressToBuildUrl() {
         // given
-        sut = AccountRemovalVM(needsRestart: false, serverAddress: "beta-cloud.supla.org")
+        sut = AccountRemovalVM(serverAddress: "beta-cloud.supla.org")
         
         // when
         let url = sut.provideUrl()
@@ -99,7 +84,7 @@ class AccountRemovalVMTest: XCTestCase {
     
     func test_shouldUseSuplaWhenNoAddressProvided() {
         // given
-        sut = AccountRemovalVM(needsRestart: false)
+        sut = AccountRemovalVM()
         
         // when
         let url = sut.provideUrl()

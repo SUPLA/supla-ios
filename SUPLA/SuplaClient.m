@@ -421,9 +421,7 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
     NSDate *_connectingStatusLastTime;
 }
 
-@synthesize delegate;
-
-- (id)initWithOneTimePassword:(NSString*)oneTimePassword {
+- (instancetype)initWithOneTimePassword:(NSString* _Nullable)oneTimePassword {
     assert(_sclient == NULL);
     if (self = [super init]) {
         _oneTimePassword = oneTimePassword;
@@ -650,18 +648,8 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
         }
     }
     
-    [self performSelectorOnMainThread:@selector(_onTerminated) withObject:nil waitUntilDone:NO];
-    [SuplaAppStateHolderProxy finish];
-    //NSLog(@"SuplaClient Finished");
+    [SuplaAppStateHolderProxy finishWithClient:self];
 }
-
-- (void) _onTerminated {
-    if (self.delegate) {
-        [self.delegate onSuplaClientTerminated:self];
-    }
-}
-
-
 
 - (void) _onVersionError:(SAVersionError*)ve {
     [[NSNotificationCenter defaultCenter] postNotificationName:kSAVersionErrorNotification object:self userInfo:[[NSDictionary alloc] initWithObjects:@[ve] forKeys:@[@"version_error"]]];
@@ -685,7 +673,7 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
                            withObject:ve waitUntilDone:NO];
     
     [self cancel];
-    [SuplaAppStateHolderProxy versionError];
+    [SuplaAppStateHolderProxy versionErrorWithClient:self];
 }
 
 - (void) _onConnected {
@@ -707,7 +695,7 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
         [self cancel];
     }
     
-    [SuplaAppStateHolderProxy connectionErrorWithCode: code];
+    [SuplaAppStateHolderProxy connectionErrorWithCode:code client:self];
 }
 
 - (void) _onDisconnected {
@@ -737,7 +725,7 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
     [self cancel];
     
     [self performSelectorOnMainThread:@selector(_onRegisterError:) withObject:[NSNumber numberWithInt:code] waitUntilDone:NO];
-    [SuplaAppStateHolderProxy registerErrorWithCode:code];
+    [SuplaAppStateHolderProxy registerErrorWithCode:code client:self];
 }
 
 - (void) _onRegistered:(SARegResult*)result {
@@ -788,7 +776,7 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
     [self performSelectorOnMainThread:@selector(_onRegistered:) withObject:result waitUntilDone:NO];
     
     if (!self.isCancelled) {
-        [SuplaAppStateHolderProxy connected];
+        [SuplaAppStateHolderProxy connectedWithClient:self];
     }
 }
 
@@ -798,7 +786,7 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
 
 - (void) onConnecting {
     [self performSelectorOnMainThread:@selector(_onConnecting) withObject:nil waitUntilDone:NO];
-    [SuplaAppStateHolderProxy connecting];
+    [SuplaAppStateHolderProxy connectingWithClient:self];
 }
 
 - (void) _onDataChanged {
@@ -1700,8 +1688,16 @@ void sasuplaclient_device_config_update_or_result(void *_suplaclient,
 }
 
 - (void) cancel {
+    [SuplaAppStateHolderProxy cancelWithClient:self];
     [super cancel];
-    [SuplaAppStateHolderProxy cancel];
+}
+
+- (void) cancelReason:(id<SharedCoreSuplaClientStateReason> _Nullable)reason {
+    [super cancel];
+}
+
+- (BOOL) canceled {
+    return [self isCancelled];
 }
 
 - (int) getServerTimeDiffInSec {

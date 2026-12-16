@@ -46,7 +46,7 @@ extension DiContainer {
         register(SessionResponseProvider.self, SessionResponseProviderImpl())
         register(SuplaSchedulers.self, SuplaSchedulersImpl())
         register(ThreadHandler.self, ThreadHandlerImpl())
-        register(SuplaAppStateHolder.self, SuplaAppStateHolderImpl())
+        register(SuplaClientStateHolder.self, SuplaClientStateHolderImpl())
         register(BuildInfo.self, BuildInfoImpl())
         register(SecureSettings.Interface.self, SecureSettings.Implementation())
         register(SharedCore.ThermometerValueFormatter.self, SharedCore.ThermometerValueFormatter(preferences: globalSettings))
@@ -209,8 +209,6 @@ extension DiContainer {
         register(AuthorizeUseCase.self, AuthorizeUseCaseImpl())
         register(LoginUseCase.self, LoginUseCaseImpl())
         register(ExecuteFacadeBlindActionUseCase.self, ExecuteFacadeBlindActionUseCaseImpl())
-        register(DisconnectUseCase.self, DisconnectUseCaseImpl())
-        register(ReconnectUseCase.self, ReconnectUseCaseImpl())
         register(ExecuteRgbAction.UseCase.self, ExecuteRgbAction.instance())
         // Usecases - Detail
         register(ProvideChannelDetailTypeUseCase.self, ProvideChannelDetailTypeUseCaseImpl())
@@ -235,6 +233,7 @@ extension DiContainer {
         register(ToggleLocationUseCase.self, ToggleLocationUseCaseImpl())
         register(ReadLocationByRemoteIdUseCase.self, ReadLocationByRemoteIdUseCaseImpl())
         // Usecases - Profile
+        register(ActivateProfile.UseCase.self, ActivateProfile.Implementation())
         register(DeleteAllProfileDataUseCase.self, DeleteAllProfileDataUseCaseImpl())
         register(ReadProfileByIdUseCase.self, ReadProfileByIdUseCaseImpl())
         register(SaveOrCreateProfileUseCase.self, SaveOrCreateProfileUseCaseImpl())

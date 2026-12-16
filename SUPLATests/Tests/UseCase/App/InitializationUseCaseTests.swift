@@ -18,20 +18,21 @@
  */
     
 
+import SharedCore
 import XCTest
 @testable import SUPLA
 
 final class InitializationUseCaseTests: XCTestCase {
     private lazy var dateProvider: DateProviderMock! = DateProviderMock()
     private lazy var profileRepository: ProfileRepositoryMock! = ProfileRepositoryMock()
-    private lazy var stateHolder: SuplaAppStateHolderMock! = SuplaAppStateHolderMock()
+    private lazy var stateHolder: SuplaClientStateHolderMock! = SuplaClientStateHolderMock()
     private lazy var settings: GlobalSettingsMock! = GlobalSettingsMock()
     private lazy var threadHandler: ThreadHandlerMock! = ThreadHandlerMock()
     
     override func setUp() {
         DiContainer.shared.register(type: DateProvider.self, dateProvider!)
         DiContainer.shared.register(type: (any ProfileRepository).self, profileRepository!)
-        DiContainer.shared.register(type: SuplaAppStateHolder.self, stateHolder!)
+        DiContainer.shared.register(type: SuplaClientStateHolder.self, stateHolder!)
         DiContainer.shared.register(type: GlobalSettings.self, settings!)
         DiContainer.shared.register(type: ThreadHandler.self, threadHandler!)
     }
@@ -54,7 +55,8 @@ final class InitializationUseCaseTests: XCTestCase {
         InitializationUseCase.invoke()
         
         // then
-        XCTAssertEqual(stateHolder.handleParameters, [.lock])
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(stateHolder.sharedEvents.first is SuplaClientEventLock)
         XCTAssertEqual(dateProvider.currentTimestampCalls, 2)
         XCTAssertEqual(threadHandler.usleepParameters, [800_000])
         XCTAssertEqual(profileRepository.activeProfileCalls, 1)
@@ -70,7 +72,8 @@ final class InitializationUseCaseTests: XCTestCase {
         InitializationUseCase.invoke()
         
         // then
-        XCTAssertEqual(stateHolder.handleParameters, [.noAccount])
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(stateHolder.sharedEvents.first is SuplaClientEventNoAccount)
         XCTAssertEqual(dateProvider.currentTimestampCalls, 2)
         XCTAssertEqual(threadHandler.usleepParameters, [800_000])
         XCTAssertEqual(profileRepository.activeProfileCalls, 1)
@@ -89,7 +92,8 @@ final class InitializationUseCaseTests: XCTestCase {
         InitializationUseCase.invoke()
         
         // then
-        XCTAssertEqual(stateHolder.handleParameters, [.initialized])
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(stateHolder.sharedEvents.first is SuplaClientEventInitialized)
         XCTAssertEqual(dateProvider.currentTimestampCalls, 2)
         XCTAssertEqual(threadHandler.usleepParameters, [])
         XCTAssertEqual(profileRepository.activeProfileCalls, 1)

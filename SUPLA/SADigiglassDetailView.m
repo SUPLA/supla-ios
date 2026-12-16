@@ -17,7 +17,8 @@
  */
 
 #import "SADigiglassDetailView.h"
-#import "SuplaApp.h"
+#import "SuplaClient.h"
+#import "SUPLA-Swift.h"
 
 #define REFRESH_HOLD_TIME_SEC 3.0
 
@@ -68,7 +69,7 @@
 }
 
 - (void)setDgfTransparencyMask:(short)mask activeBits:(short)active_bits {
-    SASuplaClient *client = [SAApp SuplaClient];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
     if ( client != nil && self.channelBase != nil ) {
         
         if (_delayTimer1!=nil) {

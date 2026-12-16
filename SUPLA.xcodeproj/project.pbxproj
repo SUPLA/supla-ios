@@ -381,7 +381,6 @@
 		A52BFEF62B18883600A2F64C /* AuthInfo+Mock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52BFEF52B18883600A2F64C /* AuthInfo+Mock.swift */; };
 		A52BFEF82B189ECC00A2F64C /* ActivateProfileUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52BFEF72B189ECC00A2F64C /* ActivateProfileUseCaseTests.swift */; };
 		A52BFEFA2B18A43000A2F64C /* DeleteProfileUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52BFEF92B18A43000A2F64C /* DeleteProfileUseCaseTests.swift */; };
-		A52D13B12C8F0F3000134961 /* SuplaClient+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52D13B02C8F0F3000134961 /* SuplaClient+Ext.swift */; };
 		A52DD5A92F3B641F00B3B332 /* CallNfcActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52DD5A82F3B641A00B3B332 /* CallNfcActionView.swift */; };
 		A52DD5AB2F3B645F00B3B332 /* CallNfcActionFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52DD5AA2F3B645B00B3B332 /* CallNfcActionFeature.swift */; };
 		A52DD5AD2F3B64C200B3B332 /* CallNfcActionVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52DD5AC2F3B64BA00B3B332 /* CallNfcActionVM.swift */; };
@@ -795,7 +794,7 @@
 		A58316FE2B6452AB006113F8 /* ThermometerAndHumidityValueProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A58316FD2B6452AB006113F8 /* ThermometerAndHumidityValueProvider.swift */; };
 		A58317002B645814006113F8 /* ThermometerAndHumidityValueStringProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A58316FF2B645814006113F8 /* ThermometerAndHumidityValueStringProvider.swift */; };
 		A5843DE42C1088C800DA0784 /* ShadingSystemPositionPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5843DE32C1088C800DA0784 /* ShadingSystemPositionPresentation.swift */; };
-		A58472062C2EC7E500713D36 /* DisconnectUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A58472052C2EC7E500713D36 /* DisconnectUseCase.swift */; };
+		A58472062C2EC7E500713D36 /* CleanDisconnectedSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A58472052C2EC7E500713D36 /* CleanDisconnectedSession.swift */; };
 		A58472082C2ED60E00713D36 /* SuplaAppProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A58472072C2ED60E00713D36 /* SuplaAppProvider.swift */; };
 		A584E1F62CA6897400232A98 /* SummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A584E1F52CA6896600232A98 /* SummaryCard.swift */; };
 		A584E1F82CA6CA8A00232A98 /* Distance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A584E1F72CA6CA8800232A98 /* Distance.swift */; };
@@ -975,9 +974,7 @@
 		A5A160052C2AAFBD0049AA73 /* Font+Supla.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160042C2AAFBD0049AA73 /* Font+Supla.swift */; };
 		A5A160072C2AB3ED0049AA73 /* SuplaCore+BaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160062C2AB3ED0049AA73 /* SuplaCore+BaseViewModel.swift */; };
 		A5A160092C2AB42F0049AA73 /* SuplaCore+BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160082C2AB42F0049AA73 /* SuplaCore+BaseViewController.swift */; };
-		A5A1600D2C2AC17F0049AA73 /* SuplaAppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A1600C2C2AC17F0049AA73 /* SuplaAppState.swift */; };
-		A5A1600F2C2AC18F0049AA73 /* SuplaAppEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A1600E2C2AC18F0049AA73 /* SuplaAppEvent.swift */; };
-		A5A160112C2AD0F70049AA73 /* SuplaAppStateHolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160102C2AD0F70049AA73 /* SuplaAppStateHolder.swift */; };
+		A5A160112C2AD0F70049AA73 /* SuplaClientStateHolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160102C2AD0F70049AA73 /* SuplaClientStateHolder.swift */; };
 		A5A160132C2AD4470049AA73 /* Synchronization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160122C2AD4470049AA73 /* Synchronization.swift */; };
 		A5A160182C2AE9F30049AA73 /* InitializationUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A160172C2AE9F30049AA73 /* InitializationUseCase.swift */; };
 		A5A1C0A829F2AAFA0083818D /* VibrationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5A1C0A729F2AAFA0083818D /* VibrationService.swift */; };
@@ -1381,9 +1378,8 @@
 		A5E9C20C2DCCBF710001F263 /* View+ScaleFactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A54782202CA2C12E00CD3010 /* View+ScaleFactor.swift */; };
 		A5E9C20D2DCCBF710001F263 /* View+ShowChannelInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = A54782232CA2C12E00CD3010 /* View+ShowChannelInfo.swift */; };
 		A5E9CE242C32BB8700509702 /* LoginUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E9CE232C32BB8700509702 /* LoginUseCase.swift */; };
-		A5E9CE332C342ADC00509702 /* ReconnectUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E9CE322C342ADC00509702 /* ReconnectUseCase.swift */; };
 		A5E9CE372C3430DB00509702 /* Completable+Supla.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E9CE362C3430DB00509702 /* Completable+Supla.swift */; };
-		A5E9CE392C35385700509702 /* SuplaAppStateHolderMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E9CE382C35385700509702 /* SuplaAppStateHolderMock.swift */; };
+		A5E9CE392C35385700509702 /* SuplaClientStateHolderMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E9CE382C35385700509702 /* SuplaClientStateHolderMock.swift */; };
 		A5EC52402C0F22F40022F055 /* RequestChannelConfigUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EC523F2C0F22F40022F055 /* RequestChannelConfigUseCase.swift */; };
 		A5EC52422C0F2E280022F055 /* SuplaChannelFacadeBlindConfig+Mock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EC52412C0F2E280022F055 /* SuplaChannelFacadeBlindConfig+Mock.swift */; };
 		A5EC52442C0F33990022F055 /* RequestChannelConfigUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EC52432C0F33990022F055 /* RequestChannelConfigUseCaseTests.swift */; };
@@ -1462,6 +1458,7 @@
 		A5F219192F42910000000019 /* GarageDoorFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F219182F42910000000018 /* GarageDoorFeature.swift */; };
 		A5F2191B2F4291000000001B /* GarageDoorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F2191A2F4291000000001A /* GarageDoorScreen.swift */; };
 		A5F219AA2F700000000000AA /* ProfileSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F219AB2F700000000000AB /* ProfileSessionManager.swift */; };
+		A5F219AC2F700000000000AC /* ActivateProfileUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F219AD2F700000000000AD /* ActivateProfileUseCase.swift */; };
 		A5F21A012F42A10000000001 /* AuthorizationCoordinatorMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F21A002F42A10000000000 /* AuthorizationCoordinatorMock.swift */; };
 		A5F21B012F42B10000000001 /* ElectricityMeterGeneralScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F21B002F42B10000000000 /* ElectricityMeterGeneralScreen.swift */; };
 		A5F21B032F42B10000000003 /* ElectricityMeterHistoryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F21B022F42B10000000002 /* ElectricityMeterHistoryScreen.swift */; };
@@ -2311,7 +2308,6 @@
 		A52BFEF52B18883600A2F64C /* AuthInfo+Mock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AuthInfo+Mock.swift"; sourceTree = "<group>"; };
 		A52BFEF72B189ECC00A2F64C /* ActivateProfileUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivateProfileUseCaseTests.swift; sourceTree = "<group>"; };
 		A52BFEF92B18A43000A2F64C /* DeleteProfileUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteProfileUseCaseTests.swift; sourceTree = "<group>"; };
-		A52D13B02C8F0F3000134961 /* SuplaClient+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SuplaClient+Ext.swift"; sourceTree = "<group>"; };
 		A52DD5A82F3B641A00B3B332 /* CallNfcActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallNfcActionView.swift; sourceTree = "<group>"; };
 		A52DD5AA2F3B645B00B3B332 /* CallNfcActionFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallNfcActionFeature.swift; sourceTree = "<group>"; };
 		A52DD5AC2F3B64BA00B3B332 /* CallNfcActionVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallNfcActionVM.swift; sourceTree = "<group>"; };
@@ -2743,7 +2739,7 @@
 		A58316FD2B6452AB006113F8 /* ThermometerAndHumidityValueProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermometerAndHumidityValueProvider.swift; sourceTree = "<group>"; };
 		A58316FF2B645814006113F8 /* ThermometerAndHumidityValueStringProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermometerAndHumidityValueStringProvider.swift; sourceTree = "<group>"; };
 		A5843DE32C1088C800DA0784 /* ShadingSystemPositionPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadingSystemPositionPresentation.swift; sourceTree = "<group>"; };
-		A58472052C2EC7E500713D36 /* DisconnectUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisconnectUseCase.swift; sourceTree = "<group>"; };
+		A58472052C2EC7E500713D36 /* CleanDisconnectedSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanDisconnectedSession.swift; sourceTree = "<group>"; };
 		A58472072C2ED60E00713D36 /* SuplaAppProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaAppProvider.swift; sourceTree = "<group>"; };
 		A584E1F52CA6896600232A98 /* SummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCard.swift; sourceTree = "<group>"; };
 		A584E1F72CA6CA8800232A98 /* Distance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Distance.swift; sourceTree = "<group>"; };
@@ -2923,9 +2919,7 @@
 		A5A160042C2AAFBD0049AA73 /* Font+Supla.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+Supla.swift"; sourceTree = "<group>"; };
 		A5A160062C2AB3ED0049AA73 /* SuplaCore+BaseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SuplaCore+BaseViewModel.swift"; sourceTree = "<group>"; };
 		A5A160082C2AB42F0049AA73 /* SuplaCore+BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SuplaCore+BaseViewController.swift"; sourceTree = "<group>"; };
-		A5A1600C2C2AC17F0049AA73 /* SuplaAppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaAppState.swift; sourceTree = "<group>"; };
-		A5A1600E2C2AC18F0049AA73 /* SuplaAppEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaAppEvent.swift; sourceTree = "<group>"; };
-		A5A160102C2AD0F70049AA73 /* SuplaAppStateHolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaAppStateHolder.swift; sourceTree = "<group>"; };
+		A5A160102C2AD0F70049AA73 /* SuplaClientStateHolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaClientStateHolder.swift; sourceTree = "<group>"; };
 		A5A160122C2AD4470049AA73 /* Synchronization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Synchronization.swift; sourceTree = "<group>"; };
 		A5A160172C2AE9F30049AA73 /* InitializationUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitializationUseCase.swift; sourceTree = "<group>"; };
 		A5A1C0A729F2AAFA0083818D /* VibrationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibrationService.swift; sourceTree = "<group>"; };
@@ -3290,9 +3284,8 @@
 		A5E9451D2F852803008C68FC /* ThermostatScheduleDetailBoxValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermostatScheduleDetailBoxValue.swift; sourceTree = "<group>"; };
 		A5E9C2092DCCBE8C0001F263 /* CellScalingLimit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellScalingLimit.swift; sourceTree = "<group>"; };
 		A5E9CE232C32BB8700509702 /* LoginUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginUseCase.swift; sourceTree = "<group>"; };
-		A5E9CE322C342ADC00509702 /* ReconnectUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconnectUseCase.swift; sourceTree = "<group>"; };
 		A5E9CE362C3430DB00509702 /* Completable+Supla.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Completable+Supla.swift"; sourceTree = "<group>"; };
-		A5E9CE382C35385700509702 /* SuplaAppStateHolderMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaAppStateHolderMock.swift; sourceTree = "<group>"; };
+		A5E9CE382C35385700509702 /* SuplaClientStateHolderMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuplaClientStateHolderMock.swift; sourceTree = "<group>"; };
 		A5EC523F2C0F22F40022F055 /* RequestChannelConfigUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestChannelConfigUseCase.swift; sourceTree = "<group>"; };
 		A5EC52412C0F2E280022F055 /* SuplaChannelFacadeBlindConfig+Mock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SuplaChannelFacadeBlindConfig+Mock.swift"; sourceTree = "<group>"; };
 		A5EC52432C0F33990022F055 /* RequestChannelConfigUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestChannelConfigUseCaseTests.swift; sourceTree = "<group>"; };
@@ -3371,6 +3364,7 @@
 		A5F219182F42910000000018 /* GarageDoorFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageDoorFeature.swift; sourceTree = "<group>"; };
 		A5F2191A2F4291000000001A /* GarageDoorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageDoorScreen.swift; sourceTree = "<group>"; };
 		A5F219AB2F700000000000AB /* ProfileSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSessionManager.swift; sourceTree = "<group>"; };
+		A5F219AD2F700000000000AD /* ActivateProfileUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivateProfileUseCase.swift; sourceTree = "<group>"; };
 		A5F21A002F42A10000000000 /* AuthorizationCoordinatorMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationCoordinatorMock.swift; sourceTree = "<group>"; };
 		A5F21B002F42B10000000000 /* ElectricityMeterGeneralScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterGeneralScreen.swift; sourceTree = "<group>"; };
 		A5F21B022F42B10000000002 /* ElectricityMeterHistoryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectricityMeterHistoryScreen.swift; sourceTree = "<group>"; };
@@ -3934,7 +3928,6 @@
 				011021B325CC386D00621D41 /* SAVersionError.h */,
 				011021B425CC386D00621D41 /* SAVersionError.m */,
 				401CA1F11BA0A28A00117AF4 /* SuplaClient.m */,
-				A52D13B02C8F0F3000134961 /* SuplaClient+Ext.swift */,
 			);
 			name = "supla-client-lib";
 			sourceTree = "<group>";
@@ -4930,9 +4923,8 @@
 				A55A8D9E2BAC263000C540D4 /* ExecuteRollerShutterActionUseCase.swift */,
 				A55A8DA52BAC4F5500C540D4 /* AuthorizeUseCase.swift */,
 				A5074BE32BD251590081B6B1 /* ExecuteFacadeBlindActionUseCase.swift */,
-				A58472052C2EC7E500713D36 /* DisconnectUseCase.swift */,
+				A58472052C2EC7E500713D36 /* CleanDisconnectedSession.swift */,
 				A5E9CE232C32BB8700509702 /* LoginUseCase.swift */,
-				A5E9CE322C342ADC00509702 /* ReconnectUseCase.swift */,
 			);
 			path = Client;
 			sourceTree = "<group>";
@@ -5999,7 +5991,7 @@
 				A5ABE5CC2ABCD89400FFA50B /* LoadingTimoutManagerMock.swift */,
 				A5ABE5CE2ABD696900FFA50B /* DataMocks.swift */,
 				A5F21A002F42A10000000000 /* AuthorizationCoordinatorMock.swift */,
-				A5E9CE382C35385700509702 /* SuplaAppStateHolderMock.swift */,
+				A5E9CE382C35385700509702 /* SuplaClientStateHolderMock.swift */,
 				A5F5C3E52C35501D0058E255 /* SuplaAppProviderMock.swift */,
 			);
 			path = Mocks;
@@ -6702,9 +6694,7 @@
 		A5A1600B2C2AC16A0049AA73 /* State */ = {
 			isa = PBXGroup;
 			children = (
-				A5A1600C2C2AC17F0049AA73 /* SuplaAppState.swift */,
-				A5A1600E2C2AC18F0049AA73 /* SuplaAppEvent.swift */,
-				A5A160102C2AD0F70049AA73 /* SuplaAppStateHolder.swift */,
+				A5A160102C2AD0F70049AA73 /* SuplaClientStateHolder.swift */,
 			);
 			path = State;
 			sourceTree = "<group>";
@@ -8171,6 +8161,7 @@
 				A52BFEEB2B173F7100A2F64C /* ReadProfileByIdUseCase.swift */,
 				A52BFEED2B174AFE00A2F64C /* SaveOrCreateProfileUseCase.swift */,
 				A5F219AB2F700000000000AB /* ProfileSessionManager.swift */,
+				A5F219AD2F700000000000AD /* ActivateProfileUseCase.swift */,
 				A5074BA12BC819390081B6B1 /* LoadActiveProfileUrlUseCase.swift */,
 			);
 			path = Profile;
@@ -9011,6 +9002,7 @@
 				A5E200112F70000000200011 /* CredentialsVM.swift in Sources */,
 				A5B8A47E2CBD0806002FA7B2 /* SuplaCore+Dialog.swift in Sources */,
 				A5F219AA2F700000000000AA /* ProfileSessionManager.swift in Sources */,
+				A5F219AC2F700000000000AC /* ActivateProfileUseCase.swift in Sources */,
 				A539C2752D67795C00D9DD47 /* ValveGeneralView.swift in Sources */,
 				A530EE182A56FADF00F8DAEE /* GarageDoorIconNameProducer.swift in Sources */,
 				A503ABAF2B6A9944008CDA1F /* DownloadGeneralPurposeMeterLogUseCase.swift in Sources */,
@@ -9041,7 +9033,7 @@
 				A598CAD62CC6E92400A784FA /* Int+SuplaChannelFunction.swift in Sources */,
 				011021C425CC39AC00621D41 /* SARegistrationEnabled.m in Sources */,
 				A505EC412CF71FE100E69BDB /* CreateProfileScreen.swift in Sources */,
-				A58472062C2EC7E500713D36 /* DisconnectUseCase.swift in Sources */,
+				A58472062C2EC7E500713D36 /* CleanDisconnectedSession.swift in Sources */,
 				A530EE222A56FF2200F8DAEE /* HumidityAndThermometerIconNameProducer.swift in Sources */,
 				A5F21B1D2F42B1000000001D /* DimmerCctDetailScreen.swift in Sources */,
 				A5E05BB52CB470F500202583 /* TemperatureMeasurementsProvider.swift in Sources */,
@@ -9129,7 +9121,7 @@
 				A584E1F82CA6CA8A00232A98 /* Distance.swift in Sources */,
 				A574E4FC2F5AD4520066B4EA /* WarningIcon.swift in Sources */,
 				011021B525CC386D00621D41 /* SAVersionError.m in Sources */,
-				A5A160112C2AD0F70049AA73 /* SuplaAppStateHolder.swift in Sources */,
+				A5A160112C2AD0F70049AA73 /* SuplaClientStateHolder.swift in Sources */,
 				A54E2AF62E44D43E003F2926 /* View+Focused.swift in Sources */,
 				A5F14B7929DED9F000682FA6 /* BaseViewController.swift in Sources */,
 				A5F29BC22A24E30100ED700A /* ChangeChannelsVisibilityUseCase.swift in Sources */,
@@ -9365,7 +9357,6 @@
 				A56364332EE1A0D900A702C0 /* DimmerDetailView.swift in Sources */,
 				A59E57AF2F8F831100808DBF /* ThermostatTimerDetailView.swift in Sources */,
 				A530EE402A58417D00F8DAEE /* ExecuteSimpleActionUseCase.swift in Sources */,
-				A5A1600D2C2AC17F0049AA73 /* SuplaAppState.swift in Sources */,
 				A59AB8BF2F559FF600565952 /* LockIcon.swift in Sources */,
 				A590790A2EAF620500E6725C /* SAChannelStateExtendedValue+Printable.swift in Sources */,
 				A5F29B832A1F8D9B00ED700A /* SALocation+Ext.swift in Sources */,
@@ -9425,7 +9416,6 @@
 				A5C6E26D304EE36700F64D31 /* HvacThermostatValueStringProvider.swift in Sources */,
 				A5552ED42D53755800A3F6A2 /* SAVoltageMeasurementItem+Ext.swift in Sources */,
 				A5A9CA9E2EE83F1C009C0030 /* ReorderableHstack.swift in Sources */,
-				A5A1600F2C2AC18F0049AA73 /* SuplaAppEvent.swift in Sources */,
 				A5E05BAB2CB469CE00202583 /* ChannelMeasurementsProvider.swift in Sources */,
 				A55A8DB92BADB29A00C540D4 /* GetGroupOnlineSummaryUseCase.swift in Sources */,
 				A5AE6D7B2E1E9F6E00BC2B67 /* AddWizardConfigurationView.swift in Sources */,
@@ -9573,7 +9563,6 @@
 				A55A8D9F2BAC263000C540D4 /* ExecuteRollerShutterActionUseCase.swift in Sources */,
 				A5F14B7429DED41000682FA6 /* BaseViewModel.swift in Sources */,
 				A5EF57D62F5F104600513D3F /* DotsLoadingIndicator.swift in Sources */,
-				A52D13B12C8F0F3000134961 /* SuplaClient+Ext.swift in Sources */,
 				A514746A2EA7741B0044DEF2 /* GateGeneralVM.swift in Sources */,
 				B70000012F90000100000001 /* ActionTriggerGeneralFeature.swift in Sources */,
 				B70000012F90000100000002 /* ActionTriggerGeneralScreen.swift in Sources */,
@@ -10051,7 +10040,6 @@
 				A54637AC2D37BE2800D746F5 /* BaseRowsChartMarkerView.swift in Sources */,
 				A539C2712D67786500D9DD47 /* ValveGeneralFeature.swift in Sources */,
 				A5EDE2402CA574A700BEDAE4 /* ElectricityMeterSettingsVM.swift in Sources */,
-				A5E9CE332C342ADC00509702 /* ReconnectUseCase.swift in Sources */,
 				403150FB1DC769430075D2D2 /* RGBWDetailView.m in Sources */,
 				A59154FE2F55852D00A3DF61 /* NfcCallResult.swift in Sources */,
 				01F8856A22E5E79100D18373 /* SATempHumidityMeasurementItem+CoreDataProperties.m in Sources */,
@@ -10309,7 +10297,7 @@
 				A54A06692AF527DB00C03DBC /* UserStateHolderMock.swift in Sources */,
 				A5D7129C2C4123EF00A8EF52 /* MockReturns.swift in Sources */,
 				A58B2CB62AC197E300764388 /* ChannelBaseUseCasesMocks.swift in Sources */,
-				A5E9CE392C35385700509702 /* SuplaAppStateHolderMock.swift in Sources */,
+				A5E9CE392C35385700509702 /* SuplaClientStateHolderMock.swift in Sources */,
 				A59AB8E12A309C1500D91F1F /* UseCaseTest.swift in Sources */,
 				A573B09E2A5FEF57001E19D0 /* SwitchGeneralVMTests.swift in Sources */,
 				A5F238992DDC72C400E090E9 /* AuthProfileItemTokenTests.swift in Sources */,

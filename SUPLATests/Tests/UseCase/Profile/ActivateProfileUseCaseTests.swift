@@ -18,6 +18,7 @@
 
 @testable import SUPLA
 import RxSwift
+import SharedCore
 import XCTest
 
 final class ActivateProfileUseCaseTests: CompletableTestCase {
@@ -30,18 +31,25 @@ final class ActivateProfileUseCaseTests: CompletableTestCase {
         SuplaCloudConfigHolderMock()
     }()
     
-    private lazy var reconnectUseCase: ReconnectUseCaseMock! = ReconnectUseCaseMock()
+    private lazy var stateHolder: SuplaClientStateHolderMock! = SuplaClientStateHolderMock()
+    private lazy var appProvider: SuplaAppProviderMock! = SuplaAppProviderMock()
+    private lazy var updateEventsManager: UpdateEventsManagerMock! = UpdateEventsManagerMock()
+    private lazy var cloudApiTokenStore: ProfileSwitchTokenStoreMock! = ProfileSwitchTokenStoreMock()
     
-    private lazy var useCase: ActivateProfileUseCase! = {
-        ActivateProfileUseCase()
-    }()
+    private lazy var useCase: ActivateProfile.UseCase! = ActivateProfile.Implementation()
     
     override func setUp() {
         super.setUp()
         
         DiContainer.shared.register(type: (any ProfileRepository).self, profileRepository!)
         DiContainer.shared.register(type: SuplaCloudConfigHolder.self, cloudConfigHolder!)
-        DiContainer.shared.register(type: ReconnectUseCase.self, reconnectUseCase!)
+        DiContainer.shared.register(type: SuplaClientStateHolder.self, stateHolder!)
+        DiContainer.shared.register(type: SuplaAppProvider.self, appProvider!)
+        DiContainer.shared.register(type: UpdateEventsManager.self, updateEventsManager!)
+        DiContainer.shared.register(type: CloudApiTokenStore.self, cloudApiTokenStore!)
+        stateHolder.onSharedEvent = { event in
+            (event as? SuplaClientEventProfileSwitchStarted)?.onReady(nil)
+        }
     }
     
     override func tearDown() {
@@ -49,7 +57,10 @@ final class ActivateProfileUseCaseTests: CompletableTestCase {
         
         profileRepository = nil
         cloudConfigHolder = nil
-        reconnectUseCase = nil
+        stateHolder = nil
+        appProvider = nil
+        updateEventsManager = nil
+        cloudApiTokenStore = nil
         
         useCase = nil
     }
@@ -97,7 +108,6 @@ final class ActivateProfileUseCaseTests: CompletableTestCase {
         
         profileRepository.getProfileWithIdMock.returns = .single(.just(notActiveProfileEntity))
         profileRepository.markProfileActiveMock.returns = .single(.just(()))
-        reconnectUseCase.returns = .complete()
         
         // when
         useCase.invoke(profileId: notActiveProfile.id, force: false)
@@ -105,7 +115,9 @@ final class ActivateProfileUseCaseTests: CompletableTestCase {
             .disposed(by: disposeBag)
         
         // then
-        assertEvents(contains: [ .completed ])
+        schedulers.testScheduler.start()
+        assertEvents(count: 1)
+        assertEvents(contains: [.completed])
         XCTAssertEqual(cloudConfigHolder.cleanCalls, 1)
     }
     
@@ -118,7 +130,6 @@ final class ActivateProfileUseCaseTests: CompletableTestCase {
         
         profileRepository.getProfileWithIdMock.returns = .single(.just(activeProfileEntity))
         profileRepository.markProfileActiveMock.returns = .single(.just(()))
-        reconnectUseCase.returns = .complete()
         
         // when
         useCase.invoke(profileId: activeProfile.id, force: true)
@@ -126,54 +137,144 @@ final class ActivateProfileUseCaseTests: CompletableTestCase {
             .disposed(by: disposeBag)
         
         // then
-        assertEvents(contains: [ .completed ])
+        schedulers.testScheduler.start()
+        assertEvents(count: 1)
+        assertEvents(contains: [.completed])
         XCTAssertEqual(cloudConfigHolder.cleanCalls, 1)
     }
 
-    func test_shouldWaitForDisconnectBeforeActivatingProfileAndStartingClient() {
-        // given
+    func test_shouldWaitForClientToStopBeforeActivatingProfile() {
         let profile = AuthProfileItem(testContext: nil)
         profile.id = 7
         profileRepository.getProfileWithIdMock.returns = .single(.just(profile))
 
-        var events: [String] = []
-        var completeDisconnect: (() -> Void)?
-        let disconnectUseCase = DisconnectUseCaseMock()
-        disconnectUseCase.invokeReturns = Completable.create { completable in
-            events.append("disconnect")
-            completeDisconnect = { completable(.completed) }
-            return Disposables.create()
-        }
-
-        let appProvider = SuplaAppProviderMock()
-        appProvider.onInitSuplaClient = { events.append("start client") }
-        cloudConfigHolder.onClean = { events.append("clean cloud config") }
-
         profileRepository.markProfileActiveMock.returns = .single(
-            .deferred {
-                events.append("activate profile")
+            .deferred { [unowned self] in
+                XCTAssertEqual(self.appProvider.revokeOAuthTokenCalls, 1)
+                XCTAssertEqual(self.updateEventsManager.cleanupCounter, 1)
+                XCTAssertEqual(self.stateHolder.sharedEvents.count, 1)
                 return .just(())
             }
         )
+        stateHolder.onSharedEvent = { [unowned self] event in
+            if event is SuplaClientEventProfileActivated {
+                XCTAssertEqual(self.cloudConfigHolder.cleanCalls, 1)
+                XCTAssertEqual(self.cloudApiTokenStore.cleanCalls, 1)
+            }
+        }
 
-        DiContainer.shared.register(type: DisconnectUseCase.self, disconnectUseCase)
-        DiContainer.shared.register(type: SuplaAppProvider.self, appProvider)
-        DiContainer.shared.register(type: ReconnectUseCase.self, ReconnectUseCaseImpl())
-
-        // when
         useCase.invoke(profileId: profile.id, force: false)
             .subscribe(observer)
             .disposed(by: disposeBag)
 
-        // then: the profile must remain untouched while disconnect is pending
-        XCTAssertEqual(events, ["disconnect"])
-        XCTAssertEqual(appProvider.initSuplaClientCalls, 0)
+        let request = stateHolder.sharedEvents.first as? SuplaClientEventProfileSwitchStarted
+        XCTAssertNotNil(request)
+        XCTAssertEqual(profileRepository.markProfileActiveMock.parameters.count, 0)
+        XCTAssertEqual(appProvider.revokeOAuthTokenCalls, 0)
+        assertEvents(count: 0)
 
-        completeDisconnect?()
+        request?.onReady(nil)
+        schedulers.testScheduler.start()
 
-        XCTAssertEqual(events, ["disconnect", "activate profile", "clean cloud config", "start client"])
-        XCTAssertEqual(profileRepository.markProfileActiveMock.parameters.count, 1)
-        XCTAssertEqual(appProvider.initSuplaClientCalls, 1)
+        XCTAssertEqual(profileRepository.markProfileActiveMock.parameters, [profile.objectID])
+        XCTAssertEqual(stateHolder.sharedEvents.count, 2)
+        XCTAssertTrue(stateHolder.sharedEvents.last is SuplaClientEventProfileActivated)
+        assertEvents(count: 1)
         assertEvents(contains: [.completed])
     }
+
+    func test_shouldAcceptFinishedFromCurrentIOSClientAndIgnoreOtherClients() {
+        let platform = ProfileSwitchIOSPlatform()
+        let holder = SharedCore.SuplaAppStateHolder(platform: platform)
+        holder.handleEvent(event: SuplaClientEventOnStart.shared)
+        holder.handleEvent(event: SuplaClientEventInitialized.shared)
+        holder.handleEvent(event: SuplaClientEventConnecting.shared)
+        holder.handleEvent(event: SuplaClientEventConnected.shared)
+        let client = platform.clients[0]
+        var stopAcknowledged = false
+
+        holder.handleEvent(event: SuplaClientEventProfileSwitchStarted { error in
+            XCTAssertNil(error)
+            stopAcknowledged = true
+        })
+        XCTAssertTrue(client.isCancelled)
+
+        holder.handleEvent(event: SuplaClientEventFinished(client: SASuplaClient(oneTimePassword: nil)))
+        XCTAssertFalse(stopAcknowledged)
+        XCTAssertTrue(holder.client as AnyObject? === client)
+
+        holder.handleEvent(event: SuplaClientEventFinished(client: client))
+        XCTAssertTrue(stopAcknowledged)
+        XCTAssertNil(holder.client)
+
+        holder.handleEvent(event: SuplaClientEventProfileActivated.shared)
+        XCTAssertTrue(holder.state is SuplaClientStateStarting)
+        XCTAssertEqual(platform.clients.count, 2)
+    }
+
+    func test_shouldLeaveProfileUntouchedWhenSwitchIsRejected() {
+        let profile = AuthProfileItem(testContext: nil)
+        profile.id = 7
+        profileRepository.getProfileWithIdMock.returns = .single(.just(profile))
+        let error = KotlinThrowable(message: "Profile switch unavailable")
+        stateHolder.onSharedEvent = { event in
+            (event as? SuplaClientEventProfileSwitchStarted)?.onReady(error)
+        }
+
+        useCase.invoke(profileId: profile.id, force: false)
+            .subscribe(observer)
+            .disposed(by: disposeBag)
+        schedulers.testScheduler.start()
+
+        XCTAssertEqual(stateHolder.sharedEvents.count, 1)
+        XCTAssertEqual(profileRepository.markProfileActiveMock.parameters.count, 0)
+        XCTAssertEqual(appProvider.revokeOAuthTokenCalls, 0)
+        assertEvents(count: 1)
+        assertEvents(contains: [.error(error.asError())])
+    }
+
+    func test_shouldReportProfileSwitchFailureWhenSavingFails() {
+        let profile = AuthProfileItem(testContext: nil)
+        profile.id = 7
+        let error = GeneralError.illegalState(message: "Profile could not be saved")
+        profileRepository.getProfileWithIdMock.returns = .single(.just(profile))
+        profileRepository.markProfileActiveMock.returns = .single(.error(error))
+
+        useCase.invoke(profileId: profile.id, force: false)
+            .subscribe(observer)
+            .disposed(by: disposeBag)
+        schedulers.testScheduler.start()
+
+        XCTAssertEqual(stateHolder.sharedEvents.count, 2)
+        XCTAssertTrue((stateHolder.sharedEvents.last as? SuplaClientEventError)?.reason is SuplaClientStateReasonProfileSwitchFailed)
+        XCTAssertEqual(cloudConfigHolder.cleanCalls, 0)
+        assertEvents(count: 1)
+        assertEvents(contains: [.error(error)])
+    }
+}
+
+private final class ProfileSwitchIOSPlatform: NSObject, SuplaSessionPlatform {
+    private(set) var clients = [SASuplaClient]()
+
+    func buildAndStartClient(password: String?) -> any SuplaClientSharedApi {
+        let client = SASuplaClient(oneTimePassword: password)
+        clients.append(client)
+        return client
+    }
+
+    func isSameClient(current: any SuplaClientSharedApi, finished: any SuplaClientSharedApi) -> Bool {
+        current as AnyObject === finished as AnyObject
+    }
+
+    func publishState(state: any SuplaClientState) {}
+    func scheduleInitialization() {}
+    func reportClientStartFailure(error: KotlinThrowable) { XCTFail("Client start failed") }
+}
+
+private final class ProfileSwitchTokenStoreMock: CloudApiTokenStore {
+    var token: CloudApiToken? { nil }
+    var cleanCalls = 0
+
+    func save(_ token: CloudApiToken) {}
+    func clean() { cleanCalls += 1 }
 }

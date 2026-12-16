@@ -52,7 +52,7 @@ final class AuthorizationCoordinatorMock: AuthorizationCoordinator {
         }
     }
 
-    func cancelPendingRequest() {
+    func cancelPendingRequest(keepingLogin: Bool) {
         cancelPendingRequestCalls += 1
     }
 }

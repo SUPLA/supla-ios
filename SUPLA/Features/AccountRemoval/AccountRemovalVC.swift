@@ -23,16 +23,11 @@ class AccountRemovalVC: WebContentVC<AccountRemovalViewState, AccountRemovalView
     
     @Singleton<AppRouter> private var router
     
-    init(needsRestart: Bool, serverAddress: String?) {
-        super.init(viewModel: AccountRemovalVM(needsRestart: needsRestart, serverAddress: serverAddress))
+    init(serverAddress: String?) {
+        super.init(viewModel: AccountRemovalVM(serverAddress: serverAddress))
     }
     
     override func handle(event: AccountRemovalViewEvent) {
-        switch (event) {
-        case .finishAndRestart:
-            router.setRoot(.status)
-        case .finish:
-            router.back()
-        }
+        router.closeAccountRemoval()
     }
 }

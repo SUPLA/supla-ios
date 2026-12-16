@@ -1,4 +1,3 @@
-//
 /*
  Copyright (C) AC SOFTWARE SP. Z O.O.
 
@@ -16,21 +15,15 @@
  along with this program; if not, write to the Free Software
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-    
 
-import Foundation
+func cleanDisconnectedSession() {
+    @Singleton<SuplaAppProvider> var suplaAppProvider
+    @Singleton<UpdateEventsManager> var updateEventsManager
 
-extension SuplaClientProtocol {
-    func cancel(reason: SuplaAppState.Reason?) {
-        (self as? SASuplaClient)?.cancel(reason: reason)
-    }
-}
-
-extension SASuplaClient {
-    func cancel(reason: SuplaAppState.Reason? = nil) {
-        @Singleton var suplaAppStateHolder: SuplaAppStateHolder
-        
-        super.cancel()
-        suplaAppStateHolder.handle(event: .cancel(reason: reason))
-    }
+    SALog.debug("Cleanup")
+    suplaAppProvider.revokeOAuthToken()
+    updateEventsManager.cleanup()
+    updateEventsManager.emitChannelsUpdate()
+    updateEventsManager.emitGroupsUpdate()
+    updateEventsManager.emitScenesUpdate()
 }

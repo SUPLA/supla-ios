@@ -16,14 +16,19 @@
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+import Combine
+import CoreData
+import RxSwift
+import SharedCore
 @testable import SUPLA
 import XCTest
 
 final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResult> {
     private lazy var profileRepository: ProfileRepositoryMock! = ProfileRepositoryMock()
     private lazy var globalSettings: GlobalSettingsMock! = GlobalSettingsMock()
-    private lazy var suplaAppStateHolder: SuplaAppStateHolderMock! = SuplaAppStateHolderMock()
+    private lazy var suplaClientStateHolder: SuplaClientStateHolderMock! = SuplaClientStateHolderMock()
     private lazy var readOrCreateProfileServerUseCase: ReadOrCreateProfileServerUseCaseMock! = ReadOrCreateProfileServerUseCaseMock()
+    private lazy var activateProfileUseCase: ActivateProfileUseCaseMock! = ActivateProfileUseCaseMock()
     
     private lazy var useCase: SaveOrCreateProfileUseCase! = SaveOrCreateProfileUseCaseImpl()
     
@@ -32,8 +37,9 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
         
         DiContainer.shared.register(type: (any ProfileRepository).self, profileRepository!)
         DiContainer.shared.register(type: GlobalSettings.self, globalSettings!)
-        DiContainer.shared.register(type: SuplaAppStateHolder.self, suplaAppStateHolder!)
+        DiContainer.shared.register(type: SuplaClientStateHolder.self, suplaClientStateHolder!)
         DiContainer.shared.register(type: ReadOrCreateProfileServerUseCase.self, readOrCreateProfileServerUseCase!)
+        DiContainer.shared.register(type: ActivateProfile.UseCase.self, activateProfileUseCase!)
     }
     
     override func tearDown() {
@@ -41,12 +47,62 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
         
         profileRepository = nil
         globalSettings = nil
-        suplaAppStateHolder = nil
+        suplaClientStateHolder = nil
         readOrCreateProfileServerUseCase = nil
+        activateProfileUseCase = nil
         
         useCase = nil
     }
     
+    func test_shouldRefreshProfileListAfterSavingWithoutReopeningIt() throws {
+        let context = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType)
+        context.persistentStoreCoordinator = setUpInMemoryManagedObjectContext().persistentStoreCoordinator
+        let repository = ProfileRepositoryImpl()
+        repository.context = context
+        DiContainer.shared.register(type: (any ProfileRepository).self, repository)
+
+        try context.performAndWait {
+            let profile = AuthProfileItem(testContext: context)
+            profile.id = 1
+            profile.name = "Home"
+            profile.isActive = true
+            profile.advancedSetup = false
+            try context.save()
+        }
+
+        let viewModel = ProfilesListFeature.ViewModel()
+        let initialLoad = expectation(description: "The list loads the existing profile")
+        let refresh = expectation(description: "The list shows the new profile after saving")
+        let initialSubscription = viewModel.state.$items
+            .filter { $0.map(\.id) == [1] }
+            .prefix(1)
+            .sink { _ in initialLoad.fulfill() }
+        let refreshSubscription = viewModel.state.$items
+            .filter { $0.map(\.id) == [1, 2] }
+            .prefix(1)
+            .sink { _ in refresh.fulfill() }
+        defer {
+            initialSubscription.cancel()
+            refreshSubscription.cancel()
+        }
+
+        viewModel.onViewCreated()
+        viewModel.onViewAppear()
+        wait(for: [initialLoad], timeout: 2)
+
+        try context.performAndWait {
+            let profile = AuthProfileItem(testContext: context)
+            profile.id = 2
+            profile.name = "Office"
+            profile.position = 1
+            profile.isActive = false
+            profile.advancedSetup = false
+            try context.save()
+        }
+
+        wait(for: [refresh], timeout: 2)
+    }
+
     func test_shouldFailWithDuplicatedName() {
         // given
         let name = "name"
@@ -112,10 +168,12 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
         XCTAssertEqual(profile.preferredProtocolVersion, SUPLA_PROTO_VERSION)
         XCTAssertEqual(profile.isActive, true)
         XCTAssertEqual(globalSettings.anyAccountRegisteredValues, [true])
-        XCTAssertEqual(suplaAppStateHolder.handleParameters, [.connecting])
+        XCTAssertEqual(suplaClientStateHolder.sharedEvents.count, 1)
+        XCTAssertTrue(suplaClientStateHolder.sharedEvents.first is SuplaClientEventFirstProfileCreated)
+        XCTAssertTrue(activateProfileUseCase.completionEvents.isEmpty)
     }
 
-    func test_shouldUpdateExistingProfile() {
+    func test_shouldUpdateInactiveProfileWithoutReplacingSession() {
         // given
         let name = "name"
         let profileDto = ProfileDto(id: 1, name: name, advancedSetup: false, serverAutoDetect: true, email: "some@email.com")
@@ -125,7 +183,7 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
         profile.isActive = false
         profile.advancedSetup = false
         profile.serverAutoDetect = true
-        profile.email = "some@email.com"
+        profile.email = "another@email.com"
 
         profileRepository.allProfilesInternMock.returns = .single(.just([profile]))
         profileRepository.saveObservable = .just(())
@@ -147,10 +205,32 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
         XCTAssertEqual(profile.isActive, false)
         XCTAssertEqual(profile.email, "some@email.com")
         XCTAssertEqual(globalSettings.anyAccountRegisteredValues, [true])
-        XCTAssertEqual(suplaAppStateHolder.handleParameters, [])
+        XCTAssertTrue(suplaClientStateHolder.sharedEvents.isEmpty)
+        XCTAssertTrue(activateProfileUseCase.completionEvents.isEmpty)
     }
 
-    func test_shouldReauthWhenAuthInfoChanged() {
+    func test_shouldRenameActiveProfileWithoutReplacingSession() {
+        let profile = AuthProfileItem(testContext: nil)
+        profile.id = 1
+        profile.name = "old name"
+        profile.isActive = true
+        profile.serverAutoDetect = true
+        profile.email = "some@email.com"
+        let profileDto = ProfileDto(id: 1, name: "new name", serverAutoDetect: true, email: profile.email,
+                                    accessIdPassword: "", serverAddress: "")
+        profileRepository.allProfilesInternMock.returns = .single(.just([profile]))
+        profileRepository.saveObservable = .just(())
+
+        useCase.invoke(profileDto: profileDto)
+            .subscribe(observer)
+            .disposed(by: disposeBag)
+
+        assertEvents([.next(.init(saved: true, needsReauth: false)), .completed])
+        XCTAssertEqual(profile.name, profileDto.name)
+        XCTAssertTrue(activateProfileUseCase.completionEvents.isEmpty)
+    }
+
+    func test_shouldWaitForClientBeforeSavingChangedCredentials() {
         // given
         let name = "name"
         let profileDto = ProfileDto(id: 1, name: name, advancedSetup: false, serverAutoDetect: true, email: "some@email.com")
@@ -164,11 +244,24 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
 
         profileRepository.allProfilesInternMock.returns = .single(.just([profile]))
         profileRepository.saveObservable = .just(())
+        let clientStopped = PublishSubject<Void>()
+        activateProfileUseCase.clientStopped = clientStopped.ignoreElements().asCompletable()
+        let saveCompleted = expectation(description: "Profile save completed on its Core Data context")
 
         // when
         useCase.invoke(profileDto: profileDto)
+            .do(afterCompleted: { saveCompleted.fulfill() })
             .subscribe(observer)
             .disposed(by: disposeBag)
+
+        assertEvents([])
+        XCTAssertEqual(profile.email, "another@email.com")
+        XCTAssertTrue(profileRepository.saveParameters.isEmpty)
+        XCTAssertEqual(activateProfileUseCase.completionEvents.count, 1)
+        XCTAssertTrue(activateProfileUseCase.completionEvents.first is SuplaClientEventProfileActivated)
+
+        clientStopped.onCompleted()
+        wait(for: [saveCompleted], timeout: 2)
 
         // then
         assertEvents([
@@ -182,6 +275,47 @@ final class SaveOrCreateProfileUseCaseTests: UseCaseTest<SaveOrCreateProfileResu
         XCTAssertEqual(profile.email, profileDto.email)
         XCTAssertEqual(profile.isActive, true)
         XCTAssertEqual(globalSettings.anyAccountRegisteredValues, [true])
-        XCTAssertEqual(suplaAppStateHolder.handleParameters, [.connecting])
+        XCTAssertEqual(profileRepository.saveParameters.count, 1)
+        XCTAssertTrue(suplaClientStateHolder.sharedEvents.isEmpty)
+    }
+
+    func test_shouldFinishSavingActiveProfileAfterFormIsReleased() {
+        let profile = AuthProfileItem(testContext: nil)
+        profile.id = 1
+        profile.isActive = true
+        profile.serverAutoDetect = true
+        profile.email = "old@email.com"
+        profileRepository.allProfilesInternMock.returns = .single(.just([profile]))
+
+        let clientStopped = PublishSubject<Void>()
+        activateProfileUseCase.clientStopped = clientStopped.ignoreElements().asCompletable()
+        let saveCompleted = expectation(description: "The manager completes the profile save")
+        profileRepository.saveObservable = Observable.just(())
+            .do(afterCompleted: { DispatchQueue.main.async { saveCompleted.fulfill() } })
+
+        let router = AppRouter()
+        router.setRoot(.main)
+        DiContainer.shared.register(type: SuplaSchedulers.self, SuplaSchedulersImpl())
+        DiContainer.shared.register(type: AppRouter.self, router)
+        DiContainer.shared.register(type: SaveOrCreateProfileUseCase.self, useCase!)
+        DiContainer.shared.register(type: ProfileSessionManager.self, ProfileSessionManagerImpl())
+
+        let form = CreateProfileFeature.ViewState()
+        form.email = "new@email.com"
+        var viewModel: CreateProfileFeature.ViewModel? = .init(profileId: profile.id, state: form)
+        weak var releasedViewModel = viewModel
+
+        viewModel?.save()
+        XCTAssertEqual(activateProfileUseCase.completionEvents.count, 1)
+        XCTAssertTrue(profileRepository.saveParameters.isEmpty)
+
+        viewModel = nil
+        XCTAssertNil(releasedViewModel)
+        clientStopped.onCompleted()
+        wait(for: [saveCompleted], timeout: 2)
+
+        XCTAssertEqual(profileRepository.saveParameters.count, 1)
+        XCTAssertEqual(profile.email, "new@email.com")
+        XCTAssertEqual(router.root, .main)
     }
 }

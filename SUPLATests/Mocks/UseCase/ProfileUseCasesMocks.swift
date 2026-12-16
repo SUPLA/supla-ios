@@ -18,6 +18,7 @@
 
 @testable import SUPLA
 import RxSwift
+import SharedCore
 
 final class DeleteAllProfileDataUseCaseMock: DeleteAllProfileDataUseCase {
     var parameters: [AuthProfileItem] = []
@@ -46,12 +47,23 @@ final class SaveOrCreateProfileUseCaseMock: SaveOrCreateProfileUseCase {
     }
 }
 
-final class ActivateProfileUseCaseMock: ActivateProfileUseCase {
+final class ActivateProfileUseCaseMock: ActivateProfile.UseCase {
     var parameters: [(Int32, Bool)] = []
     var returns: Completable = .empty()
-    override func invoke(profileId: Int32, force: Bool) -> Completable {
+    func invoke(profileId: Int32, force: Bool) -> Completable {
         parameters.append((profileId, force))
         return returns
+    }
+
+    var completionEvents: [any SuplaClientEvent] = []
+    var clientStopped = Completable.complete()
+
+    func replaceSession(
+        completionEvent: any SuplaClientEvent,
+        updateProfile: @escaping () -> Completable
+    ) -> Completable {
+        completionEvents.append(completionEvent)
+        return clientStopped.andThen(Completable.deferred(updateProfile))
     }
 }
 
@@ -59,6 +71,18 @@ final class ProfileSessionManagerMock: ProfileSessionManager {
     var activateProfileParameters: [(Int32, Bool)] = []
     func activateProfile(profileId: Int32, force: Bool) {
         activateProfileParameters.append((profileId, force))
+    }
+
+    var saveProfileMock = FunctionMock<ProfileDto, Result<SaveOrCreateProfileResult, Error>>()
+    func saveProfile(
+        profileDto: ProfileDto,
+        onSuccess: @escaping (SaveOrCreateProfileResult) -> Void,
+        onError: @escaping (Error) -> Void
+    ) {
+        switch saveProfileMock.handle(profileDto) {
+        case .success(let result): onSuccess(result)
+        case .failure(let error): onError(error)
+        }
     }
     
     var deleteProfileParameters: [Int32] = []

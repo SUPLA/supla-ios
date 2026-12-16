@@ -285,11 +285,11 @@
         _lastCalCfgTime = [NSDate date];
         [self setSettingsChanged:YES];
         if (charValue) {
-            [SAApp.SuplaClient deviceCalCfgCommand:command cg:_detailView.channelBase.remote_id group:NO charValue:*charValue];
+            [[SuplaAppStateHolderProxy currentClient] deviceCalCfgCommand:command cg:_detailView.channelBase.remote_id group:NO charValue:*charValue];
         } else if (shortValue) {
-            [SAApp.SuplaClient deviceCalCfgCommand:command cg:_detailView.channelBase.remote_id group:NO shortValue:*shortValue];
+            [[SuplaAppStateHolderProxy currentClient] deviceCalCfgCommand:command cg:_detailView.channelBase.remote_id group:NO shortValue:*shortValue];
         } else {
-            [SAApp.SuplaClient deviceCalCfgCommand:command cg:_detailView.channelBase.remote_id group:NO];
+            [[SuplaAppStateHolderProxy currentClient] deviceCalCfgCommand:command cg:_detailView.channelBase.remote_id group:NO];
         }
     }
 }

@@ -19,11 +19,9 @@
 class AccountRemovalVM: WebContentVM<AccountRemovalViewState, AccountRemovalViewEvent> {
     private static let REMOVAL_FINISHED_SUFIX = "ack=true"
     
-    private let needsRestart: Bool
     private let serverAddress: String?
     
-    init(needsRestart: Bool, serverAddress: String? = nil) {
-        self.needsRestart = needsRestart
+    init(serverAddress: String? = nil) {
         self.serverAddress = serverAddress
     }
     
@@ -31,11 +29,7 @@ class AccountRemovalVM: WebContentVM<AccountRemovalViewState, AccountRemovalView
         guard let url = url else { return true }
         
         if (url.hasSuffix(AccountRemovalVM.REMOVAL_FINISHED_SUFIX)) {
-            if (needsRestart) {
-                send(event: .finishAndRestart)
-            } else {
-                send(event: .finish)
-            }
+            send(event: .finish)
         }
         
         return true
@@ -58,7 +52,6 @@ class AccountRemovalVM: WebContentVM<AccountRemovalViewState, AccountRemovalView
 
 enum AccountRemovalViewEvent: ViewEvent {
     case finish
-    case finishAndRestart
 }
 
 struct AccountRemovalViewState: WebContentViewState {

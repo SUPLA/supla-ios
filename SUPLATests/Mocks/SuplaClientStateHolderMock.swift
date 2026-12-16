@@ -20,23 +20,31 @@
 
 @testable import SUPLA
 import RxSwift
+import SharedCore
 
-final class SuplaAppStateHolderMock: SuplaAppStateHolder {
+final class SuplaClientStateHolderMock: SuplaClientStateHolder {
+    var client: SuplaClientProtocol?
     
     var stateCounter = 0
-    var stateReturns: Observable<SuplaAppState> = .empty()
-    func state() -> Observable<SuplaAppState> {
+    var stateReturns: Observable<any SuplaClientState> = .empty()
+    func state() -> Observable<any SuplaClientState> {
         stateCounter += 1
         return stateReturns
     }
     
-    var currentStateMock: FunctionMock<Void, SuplaAppState?> = .init()
-    func currentState() -> SuplaAppState? {
+    var currentStateMock: FunctionMock<Void, (any SuplaClientState)?> = .init()
+    func currentState() -> (any SuplaClientState)? {
         currentStateMock.handle(())
     }
-    
-    var handleParameters: [SuplaAppEvent] = []
-    func handle(event: SuplaAppEvent) {
-        handleParameters.append(event)
+
+    func waitForCurrentClientToFinish() -> Completable {
+        .complete()
+    }
+
+    var sharedEvents: [any SuplaClientEvent] = []
+    var onSharedEvent: ((any SuplaClientEvent) -> Void)?
+    func handle(event: any SuplaClientEvent) {
+        sharedEvents.append(event)
+        onSharedEvent?(event)
     }
 }

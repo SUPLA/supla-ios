@@ -23,6 +23,7 @@ import RxSwift
 protocol ProfileRepository: RepositoryProtocol where T == AuthProfileItem {
     func getAllProfiles() -> Observable<[ProfileDto]>
     func getAllProfiles() async -> [ProfileDto]
+    func observeProfiles() -> Observable<[ProfileDto]>
     
     func getActiveProfile() -> Observable<AuthProfileItem>
     func getProfile(withId id: Int32) -> Observable<AuthProfileItem?>
@@ -44,11 +45,11 @@ final class ProfileRepositoryImpl: Repository<AuthProfileItem>, ProfileRepositor
     private let userDefaults = UserDefaults.standard
     
     func getAllProfiles() -> Observable<[ProfileDto]> {
-        let request = AuthProfileItem.fetchRequest()
-            .ordered(by: "position")
-            .ordered(by: "name")
-        
-        return query(request).map { $0.map(\.dto) }
+        getAllProfilesIntern().map { $0.map(\.dto) }
+    }
+
+    func observeProfiles() -> Observable<[ProfileDto]> {
+        continuousQuery(allProfilesRequest()).map { $0.map(\.dto) }
     }
     
     func getAllProfiles() async -> [ProfileDto] {
@@ -126,11 +127,13 @@ final class ProfileRepositoryImpl: Repository<AuthProfileItem>, ProfileRepositor
     
     
     func getAllProfilesIntern() -> Observable<[AuthProfileItem]> {
-        let request = AuthProfileItem.fetchRequest()
+        query(allProfilesRequest())
+    }
+
+    private func allProfilesRequest() -> NSFetchRequest<AuthProfileItem> {
+        AuthProfileItem.fetchRequest()
             .ordered(by: "position")
             .ordered(by: "name")
-        
-        return query(request)
     }
     
     func markProfileActive(_ id: ProfileID) -> Observable<Void> {

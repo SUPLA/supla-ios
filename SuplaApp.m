@@ -67,7 +67,6 @@ NSString *kSAOnChannelGroupCaptionSetResult = @"OnChannelGroupCaptionSetResult";
     NSString *_current_server;
     NSString *_current_email;
     
-    SASuplaClient* _SuplaClient;
     SADatabase *_DB;
     SAOAuthToken *_OAuthToken;
 }
@@ -219,137 +218,17 @@ NSString *kSAOnChannelGroupCaptionSetResult = @"OnChannelGroupCaptionSetResult";
    return [[self instance] isBrightnessPickerTypeSlider];
 }
 
--(SASuplaClient*) SuplaClientWithOneTimePassword:(NSString *)password {
-    
-    SASuplaClient *result = nil;
-    
-    @synchronized(self) {
-        
-        if ( _SuplaClient == nil) {
-            
-            _SuplaClient = [[SASuplaClient alloc] initWithOneTimePassword:password];
-            _SuplaClient.delegate = self;
-            [_SuplaClient start];
-        }
-        
-        result = _SuplaClient;
-    }
-    
-    return result;
-    
-}
-
 -(BOOL) isClientRegistered {
-    BOOL result = NO;
-    
-    @synchronized(self) {
-        if ( _SuplaClient != nil) {
-            result = [_SuplaClient isRegistered];
-        }
-    }
-    
-    return result;
-    
-}
-
--(BOOL) isClientWorking {
-    BOOL result = NO;
-    
-    @synchronized(self) {
-        if ( _SuplaClient != nil) {
-            result = ![_SuplaClient isCancelled];
-        }
-    }
-    
-    return result;
-}
-
--(SASuplaClient *) optionalSuplaClient {
-    SASuplaClient *result = nil;
-    
-    @synchronized(self) {
-        if ( _SuplaClient != nil) {
-            result = _SuplaClient;
-        }
-    }
-    
-    return result;
-    
+    return [[SuplaAppStateHolderProxy currentClient] isRegistered];
 }
 
 -(BOOL) isClientAuthorized {
-    BOOL result = NO;
-    @synchronized(self) {
-        if ( _SuplaClient != nil) {
-            result = [_SuplaClient isRegistered] && [_SuplaClient isSuperuserAuthorized];
-        }
-    }
-    
-    return result;
-}
-
-+(SASuplaClient*) SuplaClient {
-    return [[self instance] SuplaClientWithOneTimePassword:nil];
-}
-
-+(SASuplaClient *) SuplaClientWithOneTimePassword:(NSString*)password {
-    return [[self instance] SuplaClientWithOneTimePassword:password];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
+    return [client isRegistered] && [client isSuperuserAuthorized];
 }
 
 +(BOOL) isClientRegistered {
     return [[self instance] isClientRegistered];
-}
-
--(BOOL) SuplaClientTerminate {
-    
-    BOOL result = NO;
-    
-    @synchronized(self) {
-        if ( _SuplaClient != nil ) {
-            [_SuplaClient cancel];
-            result = YES;
-        }
-    }
-    
-    return result;
-}
-
--(void)onSuplaClientTerminated:(SASuplaClient*)client {
-    @synchronized(self) {
-        if ( _SuplaClient == client ) {
-            _SuplaClient = nil;
-        }
-    }
-}
-
-+(void) SuplaClientTerminate {
-    [[self instance] SuplaClientTerminate];
-}
-
-+(void) SuplaClientWaitForTerminate {
-    
-    NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow: 3];
-    BOOL working = [[self instance] SuplaClientTerminate];
-    
-    while(working && [[self instance] isClientWorking]) {
-        @autoreleasepool {
-            NSDate *cDate = [NSDate date];
-            if([cDate earlierDate: deadline] == deadline)
-                break;
-            else
-                [[NSRunLoop currentRunLoop] runUntilDate: cDate];
-        }
-    }
-    
-}
-
--(BOOL) SuplaClientConnected {
-    return _SuplaClient != nil && [_SuplaClient isConnected];
-}
-
-
-+(BOOL) SuplaClientConnected {
-    return [[self instance] SuplaClientConnected];
 }
 
 -(SADatabase*)DB {

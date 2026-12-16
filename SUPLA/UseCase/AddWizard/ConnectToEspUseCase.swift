@@ -27,12 +27,9 @@ enum ConnectToEsp {
     }
 
     class Implementation: UseCase {
-        @Singleton<DisconnectUseCase> private var disconnectUseCase
-
         func invoke(
             progressHandler: @escaping (CGFloat) -> Void
         ) async -> Result {
-            disconnectUseCase.invokeSynchronous(reason: .addWizardStarted)
             var internalErrorRetries = 0
 
             for retry in 0 ..< 3 {

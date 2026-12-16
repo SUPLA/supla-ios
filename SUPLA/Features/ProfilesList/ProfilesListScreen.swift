@@ -20,8 +20,6 @@ import SwiftUI
 
 extension ProfilesListFeature {
     struct Screen: SwiftUI.View {
-        @EnvironmentObject private var router: AppRouter
-
         @StateObject private var viewModel = ViewModel()
 
         var body: some SwiftUI.View {
@@ -30,7 +28,7 @@ extension ProfilesListFeature {
                     SuplaCore.TopBar(
                         navigationIcon: .back,
                         title: Strings.Profiles.Title.short,
-                        onNavigationIconTap: router.back
+                        onNavigationIconTap: viewModel.onBack
                     )
                 } content: {
                     View(

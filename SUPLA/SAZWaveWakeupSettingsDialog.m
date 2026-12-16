@@ -18,6 +18,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #import "SuplaApp.h"
 #import "SAZWaveWakeupSettingsReport.h"
 #import "NSNumber+SUPLA.h"
+#import "SUPLA-Swift.h"
 
 static SAZWaveWakeupSettingsDialog *_zwaveWakeupSettingsDialogGlobalRef = nil;
 
@@ -161,7 +162,7 @@ static SAZWaveWakeupSettingsDialog *_zwaveWakeupSettingsDialogGlobalRef = nil;
     [self startTimeoutTimer];
     [SADialog showModal:self];
     
-    [SAApp.SuplaClient zwaveGetWakeUpSettingsForChannelId:_node.channelId];
+    [[SuplaAppStateHolderProxy currentClient] zwaveGetWakeUpSettingsForChannelId:_node.channelId];
 }
 
 - (NSInteger)hourMax {
@@ -254,7 +255,7 @@ static SAZWaveWakeupSettingsDialog *_zwaveWakeupSettingsDialogGlobalRef = nil;
 
 - (IBAction)bntOkTouch:(id)sender {
     [self startTimeoutTimer];
-    [SAApp.SuplaClient zwaveSetWakeUpTime:_settingsReport.valueSec forChannelId:_node.channelId];
+    [[SuplaAppStateHolderProxy currentClient] zwaveSetWakeUpTime:_settingsReport.valueSec forChannelId:_node.channelId];
 }
 
 @end

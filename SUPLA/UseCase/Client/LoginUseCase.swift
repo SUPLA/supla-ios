@@ -26,7 +26,7 @@ protocol LoginUseCase {
 
 final class LoginUseCaseImpl: LoginUseCase {
     @Singleton<NotificationCenterWrapper> private var notificationCenterWrapper
-    @Singleton<SuplaAppProvider> private var suplaAppProvider
+    @Singleton<SuplaClientStateHolder> private var stateHolder
     @Singleton<ThreadHandler> private var threadHandler
     
     func invoke(userName: String, password: String) -> Completable {
@@ -37,7 +37,7 @@ final class LoginUseCaseImpl: LoginUseCase {
             let registerErrorObserver = RegisterErrorMessageObserver { result = $0 }
             self.register(registerObserver, registerErrorObserver)
             
-            self.suplaAppProvider.initClientWithOneTimePassword(password)
+            self.stateHolder.handle(event: SuplaClientEventLoginDataProvided(password: password))
             self.waitForResponse { result != nil }
             
             self.notificationCenterWrapper.unregisterObserver(registerObserver)

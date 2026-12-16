@@ -16,19 +16,22 @@
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
     
+import SharedCore
+
 extension ProfilesListFeature {
     class ViewModel: SuplaCore.ViewModel<ViewState>, ViewDelegate {
         @Singleton<UpdateProfilesOrder.UseCase> private var updateProfilesOrderUseCase
         @Singleton<ProfileSessionManager> private var profileSessionManager
         @Singleton<ProfileRepository> private var profileRepository
+        @Singleton<SuplaClientStateHolder> private var stateHolder
         @Singleton<AppRouter> private var router
         
         init(state: ViewState = ViewState()) {
             super.init(state: state)
         }
         
-        override func onViewAppear() {
-            profileRepository.getAllProfiles()
+        override func onViewCreated() {
+            profileRepository.observeProfiles()
                 .asDriverWithoutError()
                 .drive(onNext: { [weak self] profiles in
                     self?.state.items = profiles
@@ -36,6 +39,20 @@ extension ProfilesListFeature {
                 .disposed(by: disposeBag)
         }
         
+        func onBack() {
+            guard router.currentRoute == .profiles else { return }
+            
+            if (stateHolder.currentState() is SuplaClientStateConnected) {
+                router.back()
+            } else {
+                router.setRoot(.status)
+                
+                if router.root == .status, router.path.isEmpty, stateHolder.currentState() is SuplaClientStateFinished {
+                    stateHolder.handle(event: SuplaClientEventInitialized.shared)
+                }
+            }
+        }
+
         func onNewProfile() {
             router.navigate(to: .profile(profileId: ProfileDto.INVALID_ID, withLockCheck: true))
         }
@@ -61,11 +78,7 @@ extension ProfilesListFeature {
                 }
             )
             .asDriverWithoutError()
-            .drive(
-                onNext: { [weak self] _ in
-                    self?.onViewAppear()
-                }
-            )
+            .drive()
             .disposed(by: disposeBag)
         }
     }

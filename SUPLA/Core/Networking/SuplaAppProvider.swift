@@ -20,20 +20,10 @@
 protocol SuplaAppProvider {
     func provide() -> SuplaAppApi
     func revokeOAuthToken()
-    func initClientWithOneTimePassword(_ password: String)
-    func initSuplaClient()
 }
 
 final class SuplaAppProviderImpl: SuplaAppProvider {
     func provide() -> SuplaAppApi { SAApp.instance() }
 
     func revokeOAuthToken() { SAApp.revokeOAuthToken() }
-
-    func initClientWithOneTimePassword(_ password: String) {
-        SAApp.suplaClient(withOneTimePassword: password)
-    }
-
-    func initSuplaClient() {
-        SAApp.suplaClient()
-    }
 }

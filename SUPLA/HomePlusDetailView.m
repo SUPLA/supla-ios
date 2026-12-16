@@ -466,7 +466,7 @@ typedef enum {
           return;
       }
     
-    SASuplaClient *client = [SAApp SuplaClient];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
     if (client) {
         TThermostatTemperatureCfg tcfg;
         memset(&tcfg, 0, sizeof(TThermostatTemperatureCfg));
@@ -480,21 +480,21 @@ typedef enum {
 }
 
 -(void)calCfgCommand:(int)command charValue:(char)c {
-    SASuplaClient *client = [SAApp SuplaClient];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
     if (client) {
         [client deviceCalCfgCommand:command cg:self.channelBase.remote_id group:[self isGroup] charValue:c];
     }
 }
 
 -(void)calCfgCommand:(int)command {
-    SASuplaClient *client = [SAApp SuplaClient];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
     if (client) {
         [client deviceCalCfgCommand:command cg:self.channelBase.remote_id group:[self isGroup]];
     }
 }
 
 -(void)calCfgSetTurboTime:(char)t {
-    SASuplaClient *client = [SAApp SuplaClient];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
     if (client) {
        [client deviceCalCfgCommand:SUPLA_THERMOSTAT_CMD_SET_TIME
                cg:self.channelBase.remote_id
@@ -539,7 +539,7 @@ typedef enum {
 -(void)sendScheduleValues {
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(sendScheduleValues)object:nil];
     
-    SASuplaClient *client = [SAApp SuplaClient];
+    SASuplaClient *client = [SuplaAppStateHolderProxy currentClient];
     if (client) {
         SAThermostatScheduleCfg *cfg = [[SAThermostatScheduleCfg alloc] init];
         for(short d=1;d<=7;d++) {

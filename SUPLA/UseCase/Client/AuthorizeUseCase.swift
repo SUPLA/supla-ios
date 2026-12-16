@@ -37,6 +37,10 @@ final class AuthorizeUseCaseImpl: AuthorizeUseCase {
     
     func invoke(userName: String, password: String) -> Completable {
         Completable.create { completable in
+            guard let client = self.suplaClientProvider.provide() else {
+                completable(.error(AuthorizationError(errorMessage: Strings.Status.errorUnknown)))
+                return Disposables.create()
+            }
             var result: AuthorizationMessageObserver.AuthorizationResult? = nil
             
             let observer = AuthorizationMessageObserver()
@@ -46,7 +50,7 @@ final class AuthorizeUseCaseImpl: AuthorizeUseCase {
                 selector: #selector(observer.onMessageReceived(notification:)),
                 name: NSNotification.Name.saSuperuserAuthorization
             )
-            self.suplaClientProvider.forcedProvide().superuserAuthorizationRequest(
+            client.superuserAuthorizationRequest(
                 withEmail: userName,
                 andPassword: password
             )

@@ -32,14 +32,12 @@
 @protocol SuplaAppApi <NSObject>
 
 -(BOOL) isClientRegistered;
--(BOOL) isClientWorking;
 -(BOOL) isClientAuthorized;
--(SASuplaClient *_Nullable) optionalSuplaClient;
 
 @end
 
 NS_ASSUME_NONNULL_BEGIN
-@interface SAApp : NSObject <SASuplaClientDelegate, SuplaAppApi>
+@interface SAApp : NSObject <SuplaAppApi>
 
 +(SAApp*)instance;
 +(BOOL) getClientGUID:(char[_Nullable SUPLA_GUID_SIZE])guid DEPRECATED_ATTRIBUTE;
@@ -50,18 +48,10 @@ NS_ASSUME_NONNULL_BEGIN
 +(BOOL) isBrightnessPickerTypeSet;
 +(BOOL) isBrightnessPickerTypeSlider;
 
-+(SASuplaClient *) SuplaClient;
-+(SASuplaClient *) SuplaClientWithOneTimePassword:(NSString*)password;
 +(BOOL) isClientRegistered;
 +(SADatabase *) DB;
 
-+(void) SuplaClientTerminate;
-+(void) SuplaClientWaitForTerminate;
-+(BOOL) SuplaClientConnected;
 +(void) revokeOAuthToken;
-
--(bool) isClientWorking;
--(SASuplaClient *_Nullable) optionalSuplaClient;
 @end
 
 extern NSString *kSADataChangedNotification;

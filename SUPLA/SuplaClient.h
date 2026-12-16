@@ -50,20 +50,13 @@
 
 @end
 
-@class SASuplaClient;
-@protocol SASuplaClientDelegate <NSObject>
-
-@required
--(void) onSuplaClientTerminated: (SASuplaClient*)client;
-@end
-
 @interface SASuplaClient : NSThread <SuplaClientProtocol>
 {
 @public
     int serverTimeDiffInSec;
 }
 
-- (id)initWithOneTimePassword:(NSString*)oneTimePassword;
+- (instancetype _Nonnull)initWithOneTimePassword:(NSString* _Nullable)oneTimePassword;
 + (NSString *)codeToString:(NSNumber*)code;
 + (NSString *)codeToString:(NSNumber*)code authDialog:(BOOL)authDialog;
 
@@ -111,5 +104,4 @@
 - (void) zwaveSetWakeUpTime:(int)time forChannelId:(int)channelId;
 - (BOOL) turnOn:(BOOL)on remoteId:(int)remoteId group:(BOOL)group channelFunc:(int)channelFunc vibrate:(BOOL)vibrate;
 
-@property (nonatomic, weak) id<SASuplaClientDelegate> delegate;
 @end

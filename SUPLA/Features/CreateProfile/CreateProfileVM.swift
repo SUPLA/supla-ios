@@ -16,13 +16,15 @@
  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
     
+import RxSwift
+import SharedCore
+
 extension CreateProfileFeature {
     class ViewModel: SuplaCore.ViewModel<ViewState> {
-        @Singleton<SaveOrCreateProfileUseCase> private var saveOrCreateProfileUseCase
         @Singleton<ReadProfileByIdUseCase> private var readProfileByIdUseCase
         @Singleton<ProfileSessionManager> private var profileSessionManager
-        @Singleton<SuplaSchedulers> private var schedulers
         @Singleton<AppRouter> private var router
+        @Singleton<SuplaClientStateHolder> private var stateHolder
         @Singleton<GlobalSettings> var settings
 
         private let profileId: Int32
@@ -85,9 +87,13 @@ extension CreateProfileFeature {
             profileSessionManager.deleteProfile(
                 profileId: profileId,
                 onSuccess: { [weak self] result in
+                    if result.restartNeeded {
+                        self?.showFirstProfileAfterLogout()
+                        return
+                    }
+
                     self?.state.loading = false
-                    
-                    if (result.restartNeeded || result.reauthNeeded) {
+                    if result.reauthNeeded {
                         self?.router.setRoot(.status)
                     } else {
                         self?.router.back()
@@ -100,6 +106,21 @@ extension CreateProfileFeature {
             )
         }
         
+        private func showFirstProfileAfterLogout() {
+            stateHolder.state()
+                .filter { $0 is SuplaClientStateFirstProfileCreation || $0 is SuplaClientStateLocked }
+                .take(1)
+                .asDriverWithoutError()
+                .drive(onNext: { [weak self] state in
+                    if state is SuplaClientStateLocked {
+                        self?.router.setRoot(.unlockApp(action: .authorizeApplication))
+                    } else {
+                        self?.router.showFirstProfileCreation()
+                    }
+                })
+                .disposed(by: disposeBag)
+        }
+
         func removeAccount() {
             guard profileId != ProfileDto.INVALID_ID else { return }
             
@@ -134,39 +155,35 @@ extension CreateProfileFeature {
             let profile = state.toProfileDto(profileId: profileId)
             state.loading = true
             
-            saveOrCreateProfileUseCase.invoke(profileDto: profile)
-                .observe(on: schedulers.main)
-                .subscribe(
-                    onNext: { [weak self] result in
-                        self?.state.loading = false
-                        
-                        if (result.saved) {
-                            if (result.needsReauth) {
-                                SAApp.revokeOAuthToken()
-                                self?.router.setRoot(.status)
-                            } else {
-                                self?.router.back()
-                            }
+            profileSessionManager.saveProfile(
+                profileDto: profile,
+                onSuccess: { [weak self] result in
+                    self?.state.loading = false
+
+                    if (result.saved) {
+                        if (result.needsReauth) {
+                            self?.router.setRoot(.status)
                         } else {
-                            self?.state.presentRequiredDataMissing = true
+                            self?.router.back()
                         }
-                    },
-                    onError: { [weak self] error in
-                        self?.state.loading = false
-                        
-                        switch (error) {
-                        case SaveOrCreateProfileError.dataIncomplete:
-                            self?.state.presentRequiredDataMissing = true
-                        case SaveOrCreateProfileError.duplicatedName:
-                            self?.state.presentDuplicatedName = true
-                        default:
-                            SALog.warning("Could not create account: \(String(describing: error))")
-                            self?.state.presentRequiredDataMissing = true
-                        }
+                    } else {
+                        self?.state.presentRequiredDataMissing = true
                     }
-                )
-                .disposed(by: disposeBag)
-            
+                },
+                onError: { [weak self] error in
+                    self?.state.loading = false
+
+                    switch (error) {
+                    case SaveOrCreateProfileError.dataIncomplete:
+                        self?.state.presentRequiredDataMissing = true
+                    case SaveOrCreateProfileError.duplicatedName:
+                        self?.state.presentDuplicatedName = true
+                    default:
+                        SALog.warning("Could not create account: \(String(describing: error))")
+                        self?.state.presentRequiredDataMissing = true
+                    }
+                }
+            )
         }
         
         func createNewAccount() {

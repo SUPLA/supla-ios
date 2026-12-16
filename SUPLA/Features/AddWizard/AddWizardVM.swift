@@ -36,14 +36,14 @@ extension AddWizardFeature {
         @Singleton<ConfigureEsp.UseCase> private var configureEspUseCase
         @Singleton<AuthorizeEsp.UseCase> private var authorizeEspUseCase
         @Singleton<SecureSettings.Interface> private var secureSettings
-        @Singleton<SuplaAppStateHolder> private var suplaAppStateHolder
+        @Singleton<SuplaClientStateHolder> private var suplaClientStateHolder
         @Singleton<ProfileRepository> private var profileRepository
-        @Singleton<DisconnectUseCase> private var disconnectUseCase
         @Singleton<DateProvider> private var dateProvider
         @Singleton<AppRouter> private var router
 
         private lazy var stateHandler: IosEspConfigurationStateHolder = .init(espConfigurationController: self)
         var workingTask: Task<Void, Never>? = nil
+        private var clientPause: Task<Bool, Never>?
         private lazy var locationManagerDelegate = LocationManagerDelegate(viewModel: self)
         
         private lazy var locationManager: CLLocationManager = {
@@ -69,6 +69,10 @@ extension AddWizardFeature {
                 .disposed(by: disposeBag)
         }
         
+        deinit {
+            finishClientPause()
+        }
+
         // MARK: - View methods
         
         func onCancel(_ screen: Screen) {
@@ -115,9 +119,6 @@ extension AddWizardFeature {
                 state.processing = true
                 stateHandler.handle(EspConfigurationEventStart())
             case .success:
-                if let finished = suplaAppStateHolder.currentState()?.isFinished, finished {
-                    suplaAppStateHolder.handle(event: .connecting)
-                }
                 close()
             case .message:
                 close()
@@ -125,7 +126,7 @@ extension AddWizardFeature {
                 state.processing = true
                 stateHandler.handle(EspConfigurationEventNetworkConnected.shared)
             case .manualReconnect:
-                suplaAppStateHolder.handle(event: .addWizardFinished)
+                finishClientPause()
                 stateHandler.handle(EspConfigurationEventReconnected.shared)
             }
         }
@@ -385,6 +386,8 @@ extension AddWizardFeature {
         }
 
         func close() {
+            workingTask?.cancel()
+            finishClientPause()
             router.back()
         }
         
@@ -415,36 +418,67 @@ extension AddWizardFeature {
         }
         
         func connectToNetwork(ssid: String) {
-            if (state.autoMode) {
-                workingTask = Task {
-                    dispatchPrecondition(condition: .notOnQueue(.main))
+            let pause = pauseClientForConfiguration()
+            workingTask = Task { @MainActor [weak self] in
+                let clientStopped = await pause.value
+                guard let self, !Task.isCancelled else { return }
+                guard clientStopped else {
+                    clientPause = nil
+                    stateHandler.handle(EspConfigurationEventNetworkConnectionInternalError.shared)
+                    return
+                }
+
+                if state.autoMode {
                     let result = await connectToEspUseCase.invoke { [weak self] progress in
                         if let self {
                             self.state.progress = (self.stateHandler.currentState.progress / 2) + Float(0.5 * progress)
                         }
                     }
-                    
-                    await MainActor.run {
-                        switch (result) {
-                        case .success: stateHandler.handle(EspConfigurationEventNetworkConnected.shared)
-                        case .failure: stateHandler.handle(EspConfigurationEventNetworkConnectionFailure.shared)
-                        case .fatalError: stateHandler.handle(EspConfigurationEventNetworkConnectionInternalError.shared)
-                        }
+                    guard !Task.isCancelled else { return }
+                    switch result {
+                    case .success: stateHandler.handle(EspConfigurationEventNetworkConnected.shared)
+                    case .failure: stateHandler.handle(EspConfigurationEventNetworkConnectionFailure.shared)
+                    case .fatalError: stateHandler.handle(EspConfigurationEventNetworkConnectionInternalError.shared)
                     }
-                }
-            } else {
-                workingTask = Task {
-                    dispatchPrecondition(condition: .notOnQueue(.main))
-                    disconnectUseCase.invokeSynchronous(reason: .addWizardStarted)
-                    
-                    await MainActor.run {
-                        state.screens = state.screens.push(.manualConfiguration)
-                        state.processing = false
-                    }
+                } else {
+                    state.screens = state.screens.push(.manualConfiguration)
+                    state.processing = false
                 }
             }
         }
-        
+
+        private func pauseClientForConfiguration() -> Task<Bool, Never> {
+            if let clientPause { return clientPause }
+
+            let stateHolder = suplaClientStateHolder
+            let pause = Task {
+                await withCheckedContinuation { continuation in
+                    stateHolder.handle(event: SuplaClientEventAddWizardStarted { error in
+                        if let error {
+                            SALog.error("Could not stop the client for device configuration: \(error)")
+                        } else {
+                            cleanDisconnectedSession()
+                        }
+                        continuation.resume(returning: error == nil)
+                    })
+                }
+            }
+            clientPause = pause
+            return pause
+        }
+
+        private func finishClientPause() {
+            guard let pause = clientPause else { return }
+            clientPause = nil
+
+            let stateHolder = suplaClientStateHolder
+            Task {
+                if await pause.value {
+                    stateHolder.handle(event: SuplaClientEventAddWizardFinished.shared)
+                }
+            }
+        }
+
         func findEspNetwork() {
             // In iOS we're not able to find ESP network. This step is skipped
             stateHandler.handle(EspConfigurationEventNetworkFound(ssid: ""))
@@ -495,7 +529,8 @@ extension AddWizardFeature {
                 try? await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 let result = await awaitConnectivityUseCase.invoke()
                 await MainActor.run {
-                    suplaAppStateHolder.handle(event: .addWizardFinished)
+                    guard !Task.isCancelled else { return }
+                    finishClientPause()
                     switch (result) {
                     case .success: stateHandler.handle(EspConfigurationEventReconnected.shared)
                     case .timeout: stateHandler.handle(EspConfigurationEventReconnectTimeout.shared)

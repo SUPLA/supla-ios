@@ -92,6 +92,10 @@ public enum Skie {
     }
     public enum SuplaClientMessage {
     }
+    public enum SuplaClientState {
+      public enum Reason {
+      }
+    }
     public enum BaseData {
     }
     public enum ChannelIssueItem {
@@ -115,6 +119,12 @@ public enum Skie {
     public enum EspConfigurationState {
     }
     public enum ChannelDto {
+    }
+    public enum SuplaClientEvent {
+    }
+    public enum SuplaClientStateResult {
+    }
+    public enum IllegalEvent {
     }
   }
   public typealias supla_android__shared_core_ = SharedCore::Skie.SharedCore::supla_android__shared_core
@@ -2171,6 +2181,50 @@ extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::Su
 }
 public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientMessage.SharedCore::__Sealed where __Sealed : SharedCore::SuplaClientMessage
 @_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientMessage.SharedCore::__Sealed? where __Sealed : SharedCore::SuplaClientMessage
+extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState {
+  @frozen public enum __Sealed : Swift::Hashable {
+    case addingDevice(SharedCore::SuplaClientStateAddingDevice)
+    case connected(SharedCore::SuplaClientStateConnected)
+    case connecting(SharedCore::SuplaClientStateConnecting)
+    case disconnecting(SharedCore::SuplaClientStateDisconnecting)
+    case finished(SharedCore::SuplaClientStateFinished)
+    case firstProfileCreation(SharedCore::SuplaClientStateFirstProfileCreation)
+    case initialization(SharedCore::SuplaClientStateInitialization)
+    case initializationFailed(SharedCore::SuplaClientStateInitializationFailed)
+    case locked(SharedCore::SuplaClientStateLocked)
+    case locking(SharedCore::SuplaClientStateLocking)
+    case starting(SharedCore::SuplaClientStateStarting)
+    case switchingProfile(SharedCore::SuplaClientStateSwitchingProfile)
+    public static func == (a: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::__Sealed, b: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::__Sealed) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::__Sealed where __Sealed : SharedCore::SuplaClientState
+@_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::__Sealed? where __Sealed : SharedCore::SuplaClientState
+extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::Reason {
+  @frozen public enum __Sealed : Swift::Hashable {
+    case addWizardStarted(SharedCore::SuplaClientStateReasonAddWizardStarted)
+    case appInBackground(SharedCore::SuplaClientStateReasonAppInBackground)
+    case clientStartFailed(SharedCore::SuplaClientStateReasonClientStartFailed)
+    case connectionError(SharedCore::SuplaClientStateReasonConnectionError)
+    case localNetworkPermissionNeeded(SharedCore::SuplaClientStateReasonLocalNetworkPermissionNeeded)
+    case lockSettingsUnavailable(SharedCore::SuplaClientStateReasonLockSettingsUnavailable)
+    case noNetwork(SharedCore::SuplaClientStateReasonNoNetwork)
+    case profileSwitchFailed(SharedCore::SuplaClientStateReasonProfileSwitchFailed)
+    case registerError(SharedCore::SuplaClientStateReasonRegisterError)
+    case versionError(SharedCore::SuplaClientStateReasonVersionError)
+    public static func == (a: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::Reason.SharedCore::__Sealed, b: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::Reason.SharedCore::__Sealed) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::Reason.SharedCore::__Sealed where __Sealed : SharedCore::SuplaClientStateReason
+@_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientState.SharedCore::Reason.SharedCore::__Sealed? where __Sealed : SharedCore::SuplaClientStateReason
 extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::BaseData {
   @frozen public enum __Sealed : Swift::Hashable {
     case channel(SharedCore::Channel)
@@ -2387,6 +2441,80 @@ extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::Ch
 }
 public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::ChannelDto.SharedCore::__Sealed where __Sealed : SharedCore::ChannelDto
 @_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::ChannelDto.SharedCore::__Sealed? where __Sealed : SharedCore::ChannelDto
+extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientEvent {
+  @frozen public enum __Sealed : Swift::Hashable {
+    case addWizardFinished(SharedCore::SuplaClientEventAddWizardFinished)
+    case addWizardStarted(SharedCore::SuplaClientEventAddWizardStarted)
+    case cancel(SharedCore::SuplaClientEventCancel)
+    case connected(SharedCore::SuplaClientEventConnected)
+    case connecting(SharedCore::SuplaClientEventConnecting)
+    case disconnectRequested(SharedCore::SuplaClientEventDisconnectRequested)
+    case error(SharedCore::SuplaClientEventError)
+    case finished(SharedCore::SuplaClientEventFinished)
+    case firstProfileCreated(SharedCore::SuplaClientEventFirstProfileCreated)
+    case initialized(SharedCore::SuplaClientEventInitialized)
+    case localNetworkPermissionGranted(SharedCore::SuplaClientEventLocalNetworkPermissionGranted)
+    case lock(SharedCore::SuplaClientEventLock)
+    case loginDataProvided(SharedCore::SuplaClientEventLoginDataProvided)
+    case networkConnected(SharedCore::SuplaClientEventNetworkConnected)
+    case noAccount(SharedCore::SuplaClientEventNoAccount)
+    case onStart(SharedCore::SuplaClientEventOnStart)
+    case onStop(SharedCore::SuplaClientEventOnStop)
+    case profileActivated(SharedCore::SuplaClientEventProfileActivated)
+    case profileSwitchStarted(SharedCore::SuplaClientEventProfileSwitchStarted)
+    case retryRequested(SharedCore::SuplaClientEventRetryRequested)
+    case stopNotNeeded(SharedCore::SuplaClientEventStopNotNeeded)
+    case stopRequested(SharedCore::SuplaClientEventStopRequested)
+    case unlock(SharedCore::SuplaClientEventUnlock)
+    public static func == (a: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientEvent.SharedCore::__Sealed, b: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientEvent.SharedCore::__Sealed) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientEvent.SharedCore::__Sealed where __Sealed : SharedCore::SuplaClientEvent
+@_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientEvent.SharedCore::__Sealed? where __Sealed : SharedCore::SuplaClientEvent
+extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientStateResult {
+  @frozen public enum __Sealed : Swift::Hashable {
+    case rejected(SharedCore::SuplaClientStateResultRejected)
+    case stay(SharedCore::SuplaClientStateResultStay)
+    case transition(SharedCore::SuplaClientStateResultTransition)
+    public static func == (a: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientStateResult.SharedCore::__Sealed, b: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientStateResult.SharedCore::__Sealed) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientStateResult.SharedCore::__Sealed where __Sealed : SharedCore::SuplaClientStateResult
+@_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::SuplaClientStateResult.SharedCore::__Sealed? where __Sealed : SharedCore::SuplaClientStateResult
+extension SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::IllegalEvent {
+  @frozen public enum __Sealed : Swift::Hashable {
+    case illegalAddWizardFinishedEvent(SharedCore::IllegalEvent.SharedCore::IllegalAddWizardFinishedEvent)
+    case illegalAddWizardStartedEvent(SharedCore::IllegalEvent.SharedCore::IllegalAddWizardStartedEvent)
+    case illegalAddWizardStoppedEvent(SharedCore::IllegalEvent.SharedCore::IllegalAddWizardStoppedEvent)
+    case illegalCancelEvent(SharedCore::IllegalEvent.SharedCore::IllegalCancelEvent)
+    case illegalConnectedEvent(SharedCore::IllegalEvent.SharedCore::IllegalConnectedEvent)
+    case illegalConnectingEvent(SharedCore::IllegalEvent.SharedCore::IllegalConnectingEvent)
+    case illegalErrorEvent(SharedCore::IllegalEvent.SharedCore::IllegalErrorEvent)
+    case illegalFinishEvent(SharedCore::IllegalEvent.SharedCore::IllegalFinishEvent)
+    case illegalFirstProfileCreatedEvent(SharedCore::IllegalEvent.SharedCore::IllegalFirstProfileCreatedEvent)
+    case illegalInitializedEvent(SharedCore::IllegalEvent.SharedCore::IllegalInitializedEvent)
+    case illegalLockEvent(SharedCore::IllegalEvent.SharedCore::IllegalLockEvent)
+    case illegalLoginDataProvidedEvent(SharedCore::IllegalEvent.SharedCore::IllegalLoginDataProvidedEvent)
+    case illegalNoAccountEvent(SharedCore::IllegalEvent.SharedCore::IllegalNoAccountEvent)
+    case illegalProfileSwitchStartedEvent(SharedCore::IllegalEvent.SharedCore::IllegalProfileSwitchStartedEvent)
+    case illegalUnlockEvent(SharedCore::IllegalEvent.SharedCore::IllegalUnlockEvent)
+    public static func == (a: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::IllegalEvent.SharedCore::__Sealed, b: SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::IllegalEvent.SharedCore::__Sealed) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+public func onEnum<__Sealed>(of sealed: __Sealed) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::IllegalEvent.SharedCore::__Sealed where __Sealed : SharedCore::IllegalEvent
+@_disfavoredOverload public func onEnum<__Sealed>(of sealed: __Sealed?) -> SharedCore::Skie.SharedCore::supla_android__shared_core.SharedCore::IllegalEvent.SharedCore::__Sealed? where __Sealed : SharedCore::IllegalEvent
 extension SharedCore::Skie.SharedCore::KotlinxSerializationCore.SharedCore::SerialKind {
   @frozen public enum __Sealed : Swift::Hashable {
     case polymorphicKind(SharedCore::Kotlinx_serialization_corePolymorphicKind)

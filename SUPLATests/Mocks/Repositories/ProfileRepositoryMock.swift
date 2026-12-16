@@ -39,6 +39,11 @@ final class ProfileRepositoryMock: BaseRepositoryMock<AuthProfileItem>, ProfileR
     func getAllProfiles() async -> [ProfileDto] {
         []
     }
+
+    var observedProfiles: Observable<[ProfileDto]> = .empty()
+    func observeProfiles() -> Observable<[ProfileDto]> {
+        observedProfiles
+    }
     
     var getProfileWithIdMock: FunctionMock<Int32, Observable<AuthProfileItem?>> = FunctionMock()
     func getProfile(withId id: Int32) -> Observable<AuthProfileItem?> {
