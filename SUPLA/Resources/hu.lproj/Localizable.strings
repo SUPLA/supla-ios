@@ -728,7 +728,7 @@
 "add_wizard_manual_mode_example_network" = "pl. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Térj vissza a SUPLA alkalmazásba";
 "add_wizard_manual_mode_step_3_message" = "Amint megjelenik egy pipa ✓ a hálózat mellett, térj vissza ide, és koppints a **START** gombra.";
-"add_wizard_manual_reconnect_title" = "Az internetkapcsolat nem sikerült!";
+"add_wizard_manual_reconnect_title" = "Az adatok elküldése sikerült az eszközre. Állítsa vissza az internetkapcsolatot az alábbi útmutató szerint.";
 "add_wizard_manual_reconnect_step_2_title" = "Állítsa helyre az internetkapcsolatot";
 "add_wizard_manual_reconnect_step_2_message" = "Állítsa helyre az internetkapcsolatot mobiladat vagy Wi-Fi-hálózat használatával.";
 "add_wizard_manual_reconnect_step_3_message" = "Az internetkapcsolat helyreállítása után térjen vissza ide, és nyomja meg a **Tovább** gombot.";

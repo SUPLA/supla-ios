@@ -604,7 +604,7 @@
 "add_wizard_manual_mode_example_network" = "e.g. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Return to the SUPLA app";
 "add_wizard_manual_mode_step_3_message" = "Once a checkmark ✓ appears next to the network, return here and tap **START**.";
-"add_wizard_manual_reconnect_title" = "Internet connection failed!";
+"add_wizard_manual_reconnect_title" = "Data has been sent to the device. Restore your internet connection according to the instructions below.";
 "add_wizard_manual_reconnect_step_2_title" = "Ensure internet access";
 "add_wizard_manual_reconnect_step_2_message" = "Restore your internet connection using mobile data or a Wi-Fi network.";
 "add_wizard_manual_reconnect_step_3_message" = "When the internet connection is restored, return here and press **Next**.";

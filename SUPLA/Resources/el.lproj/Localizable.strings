@@ -686,7 +686,7 @@
 "add_wizard_manual_mode_example_network" = "π.χ. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Επιστρέψτε στην εφαρμογή SUPLA";
 "add_wizard_manual_mode_step_3_message" = "Μόλις εμφανιστεί ένα σημάδι επιλογής ✓ δίπλα στο δίκτυο, επιστρέψτε εδώ και πατήστε **ΕΝΑΡΞΗ**.";
-"add_wizard_manual_reconnect_title" = "Η σύνδεση στο διαδίκτυο απέτυχε!";
+"add_wizard_manual_reconnect_title" = "Τα δεδομένα στάλθηκαν στη συσκευή. Επαναφέρετε τη σύνδεσή σας στο διαδίκτυο ακολουθώντας τις παρακάτω οδηγίες.";
 "add_wizard_manual_reconnect_step_2_title" = "Εξασφαλίστε σύνδεση στο διαδίκτυο";
 "add_wizard_manual_reconnect_step_2_message" = "Αποκαταστήστε τη σύνδεση στο διαδίκτυο μέσω δεδομένων κινητής τηλεφωνίας ή δικτύου Wi-Fi.";
 "add_wizard_manual_reconnect_step_3_message" = "Όταν αποκατασταθεί η σύνδεση στο διαδίκτυο, επιστρέψτε εδώ και πατήστε **Επόμενο**.";

@@ -685,7 +685,7 @@
 "add_wizard_manual_mode_example_network" = "bijv. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Ga terug naar de SUPLA-app";
 "add_wizard_manual_mode_step_3_message" = "Zodra er een vinkje ✓ naast het netwerk verschijnt, keert u terug naar dit scherm en tikt u op **OPSTARTEN**.";
-"add_wizard_manual_reconnect_title" = "Internetverbinding mislukt!";
+"add_wizard_manual_reconnect_title" = "De gegevens zijn naar het apparaat verzonden. Herstel de internetverbinding volgens de onderstaande instructies.";
 "add_wizard_manual_reconnect_step_2_title" = "Zorg voor een internetverbinding";
 "add_wizard_manual_reconnect_step_2_message" = "Herstel de internetverbinding via mobiele data of een Wi-Fi-netwerk.";
 "add_wizard_manual_reconnect_step_3_message" = "Ga hierheen terug zodra de internetverbinding is hersteld en druk op **Volgende**.";

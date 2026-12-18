@@ -758,7 +758,7 @@
 "add_wizard_manual_mode_example_network" = "np. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Wróć do aplikacji SUPLA";
 "add_wizard_manual_mode_step_3_message" = "Gdy obok sieci pojawi się znacznik ✓, wróć tutaj i naciśnij **START**.";
-"add_wizard_manual_reconnect_title" = "Nie udało się połączyć z internetem!";
+"add_wizard_manual_reconnect_title" = "Dane przesłano do urządzenia. Przywróć połączenie z internetem według poniższej instrukcji.";
 "add_wizard_manual_reconnect_step_2_title" = "Zapewnij dostęp do internetu";
 "add_wizard_manual_reconnect_step_2_message" = "Przywróć połączenie z internetem przez dane mobilne lub sieć Wi-Fi.";
 "add_wizard_manual_reconnect_step_3_message" = "Gdy połączenie z internetem zostanie przywrócone, wróć tutaj i naciśnij **Dalej**.";

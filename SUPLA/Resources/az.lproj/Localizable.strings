@@ -754,7 +754,7 @@
 "add_wizard_manual_mode_example_network" = "məs. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "SUPLA tətbiqinə qayıdın";
 "add_wizard_manual_mode_step_3_message" = "Şəbəkənin yanında ✓ işarəsi göründükdə buraya qayıdın və **BAŞLAT** düyməsinə toxunun.";
-"add_wizard_manual_reconnect_title" = "İnternet bağlantısı uğursuz oldu!";
+"add_wizard_manual_reconnect_title" = "Məlumatlar cihaza göndərildi. Aşağıdakı təlimata uyğun olaraq internet bağlantısını bərpa edin.";
 "add_wizard_manual_reconnect_step_2_title" = "İnternet bağlantısını təmin edin";
 "add_wizard_manual_reconnect_step_2_message" = "Mobil data və ya Wi-Fi şəbəkəsi vasitəsilə internet bağlantısını bərpa edin.";
 "add_wizard_manual_reconnect_step_3_message" = "İnternet bağlantısı bərpa olunduqda buraya qayıdın və **İrəli** düyməsinə basın.";

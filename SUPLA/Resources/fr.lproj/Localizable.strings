@@ -686,7 +686,7 @@
 "add_wizard_manual_mode_example_network" = "p. ex. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Revenez dans l’application SUPLA";
 "add_wizard_manual_mode_step_3_message" = "Lorsqu’une coche ✓ apparaît à côté du réseau, revenez ici et touchez **DÉMARRER**.";
-"add_wizard_manual_reconnect_title" = "La connexion Internet a échoué !";
+"add_wizard_manual_reconnect_title" = "Les données ont été envoyées à l’appareil. Rétablissez la connexion Internet en suivant les instructions ci-dessous.";
 "add_wizard_manual_reconnect_step_2_title" = "Rétablissez la connexion Internet";
 "add_wizard_manual_reconnect_step_2_message" = "Rétablissez votre connexion Internet à l’aide des données mobiles ou d’un réseau Wi-Fi.";
 "add_wizard_manual_reconnect_step_3_message" = "Lorsque la connexion Internet sera rétablie, revenez ici et appuyez sur **Suivant**.";

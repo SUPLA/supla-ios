@@ -685,7 +685,7 @@
 "add_wizard_manual_mode_example_network" = "např. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Vraťte se do aplikace SUPLA";
 "add_wizard_manual_mode_step_3_message" = "Jakmile se vedle sítě objeví značka ✓, vraťte se sem a klepněte na **START**.";
-"add_wizard_manual_reconnect_title" = "Připojení k internetu se nezdařilo!";
+"add_wizard_manual_reconnect_title" = "Data byla odeslána do zařízení. Obnovte připojení k internetu podle pokynů níže.";
 "add_wizard_manual_reconnect_step_2_title" = "Zajistěte připojení k internetu";
 "add_wizard_manual_reconnect_step_2_message" = "Obnovte připojení k internetu pomocí mobilních dat nebo sítě Wi-Fi.";
 "add_wizard_manual_reconnect_step_3_message" = "Až se připojení k internetu obnoví, vraťte se sem a stiskněte **Další**.";

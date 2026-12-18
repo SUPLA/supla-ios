@@ -684,7 +684,7 @@
 "add_wizard_manual_mode_example_network" = "f.eks. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Gå tilbake til SUPLA-appen";
 "add_wizard_manual_mode_step_3_message" = "Når et hakemerke ✓ vises ved siden av nettverket, går du tilbake hit og trykker på **START**.";
-"add_wizard_manual_reconnect_title" = "Internett-tilkoblingen mislyktes!";
+"add_wizard_manual_reconnect_title" = "Dataene er sendt til enheten. Gjenopprett internettilkoblingen ved å følge instruksjonene nedenfor.";
 "add_wizard_manual_reconnect_step_2_title" = "Sørg for internettilgang";
 "add_wizard_manual_reconnect_step_2_message" = "Gjenopprett internettilkoblingen med mobildata eller et Wi-Fi-nettverk.";
 "add_wizard_manual_reconnect_step_3_message" = "Når internettforbindelsen er gjenopprettet, går du tilbake hit og trykker på **Neste**.";

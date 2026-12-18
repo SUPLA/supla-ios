@@ -686,7 +686,7 @@
 "add_wizard_manual_mode_example_network" = "npr. SUPLA-A220A63612B1";
 "add_wizard_manual_mode_step_3_title" = "Vrnite se v aplikacijo SUPLA";
 "add_wizard_manual_mode_step_3_message" = "Ko se ob omrežju prikaže kljukica ✓, se vrnite sem in tapnite **START**.";
-"add_wizard_manual_reconnect_title" = "Povezava z internetom ni uspela!";
+"add_wizard_manual_reconnect_title" = "Podatki so bili poslani v napravo. Po spodnjih navodilih znova vzpostavite internetno povezavo.";
 "add_wizard_manual_reconnect_step_2_title" = "Zagotovite internetno povezavo";
 "add_wizard_manual_reconnect_step_2_message" = "Obnovite internetno povezavo prek mobilnih podatkov ali omrežja Wi-Fi.";
 "add_wizard_manual_reconnect_step_3_message" = "Ko bo internetna povezava znova vzpostavljena, se vrnite sem in pritisnite **Naprej**.";
