@@ -863,3 +863,23 @@
 "schedule_change_error_forbidden" = "Neturite teisės keisti šio tvarkaraščio.";
 "schedule_change_error_not_found" = "Šis tvarkaraštis arba jo įrenginys nebepasiekiamas. Atnaujinkite sąrašą ir bandykite dar kartą.";
 "schedule_change_error_valve_manually_closed" = "Šis vožtuvas uždarytas rankiniu būdu. Prieš bandydami dar kartą, atidarykite jį rankiniu būdu.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "atidaryta";
+"binary_sensor_state_closed" = "uždaryta";
+"binary_sensor_state_flood_detected" = "aptiktas užtvindymas";
+"binary_sensor_state_no_flood" = "užtvindymo nėra";
+"binary_sensor_state_no_motion" = "judesio nėra";
+"binary_sensor_state_motion_detected" = "aptiktas judesys";
+"binary_sensor_state_threat_detected" = "aptiktas pavojus";
+"binary_sensor_state_no_alarm" = "pavojaus signalo nėra";
+"binary_sensor_state_armed" = "įjungta apsauga";
+"binary_sensor_state_disarmed" = "apsauga išjungta";
+"binary_sensor_state_mail_present" = "paštas yra";
+"binary_sensor_state_no_mail" = "pašto nėra";
+"binary_sensor_state_card_present" = "kortelė yra";
+"binary_sensor_state_no_card" = "kortelės nėra";
+"binary_sensor_state_level_reached" = "lygis pasiektas";
+"binary_sensor_state_level_not_reached" = "lygis nepasiektas";
+"binary_sensor_state_active" = "aktyvus";
+"binary_sensor_state_inactive" = "neaktyvus";
+

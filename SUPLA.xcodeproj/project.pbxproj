@@ -306,6 +306,11 @@
 		A50E5D7E2BFFDA7800303BAE /* ChannelBaseActionUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50E5D7D2BFFDA7800303BAE /* ChannelBaseActionUseCaseTests.swift */; };
 		A5112F212BFD30CB0081EBC3 /* GetGroupActivePercentageUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5112F202BFD30CB0081EBC3 /* GetGroupActivePercentageUseCaseTests.swift */; };
 		A514745B2EA65D520044DEF2 /* GateGeneralFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = A514745A2EA65D4D0044DEF2 /* GateGeneralFeature.swift */; };
+		B71000012F90000100000021 /* BinarySensorGeneralFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71000012F90000100000011 /* BinarySensorGeneralFeature.swift */; };
+		B71000012F90000100000022 /* BinarySensorGeneralViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71000012F90000100000012 /* BinarySensorGeneralViewState.swift */; };
+		B71000012F90000100000023 /* BinarySensorGeneralScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71000012F90000100000013 /* BinarySensorGeneralScreen.swift */; };
+		B71000012F90000100000024 /* BinarySensorGeneralVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71000012F90000100000014 /* BinarySensorGeneralVM.swift */; };
+		B71000012F90000100000025 /* BinarySensorGeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71000012F90000100000015 /* BinarySensorGeneralView.swift */; };
 		A514745D2EA65FF40044DEF2 /* GateGeneralViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A514745C2EA65FEA0044DEF2 /* GateGeneralViewState.swift */; };
 		A514745F2EA660AC0044DEF2 /* ChannelCurrentStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A514745E2EA660A90044DEF2 /* ChannelCurrentStateView.swift */; };
 		A51474622EA662F20044DEF2 /* ThermostatStateHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51474612EA662EC0044DEF2 /* ThermostatStateHelper.swift */; };
@@ -910,6 +915,7 @@
 		A59AB8BF2F559FF600565952 /* LockIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AB8BE2F559FEE00565952 /* LockIcon.swift */; };
 		A59AB8C12F55A00500565952 /* Icon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AB8C02F55A00100565952 /* Icon.swift */; };
 		A59AB8C32A308AF700D91F1F /* ProvideDetailTypeUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AB8C22A308AF700D91F1F /* ProvideDetailTypeUseCaseTests.swift */; };
+		B71100012F90000100000032 /* BinarySensorGeneralVMTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71100012F90000100000031 /* BinarySensorGeneralVMTests.swift */; };
 		A59AB8C32F55CE0F00565952 /* NfcTagDetailVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AB8C22F55CE0700565952 /* NfcTagDetailVM.swift */; };
 		A59AB8C52A308F7D00D91F1F /* ChannelExtendedValueRepositoryMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AB8C42A308F7D00D91F1F /* ChannelExtendedValueRepositoryMock.swift */; };
 		A59AB8C52F55D11F00565952 /* ReadNfcItemUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AB8C42F55D11700565952 /* ReadNfcItemUseCase.swift */; };
@@ -2235,6 +2241,11 @@
 		A50E5D7D2BFFDA7800303BAE /* ChannelBaseActionUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelBaseActionUseCaseTests.swift; sourceTree = "<group>"; };
 		A5112F202BFD30CB0081EBC3 /* GetGroupActivePercentageUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetGroupActivePercentageUseCaseTests.swift; sourceTree = "<group>"; };
 		A514745A2EA65D4D0044DEF2 /* GateGeneralFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GateGeneralFeature.swift; sourceTree = "<group>"; };
+		B71000012F90000100000011 /* BinarySensorGeneralFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinarySensorGeneralFeature.swift; sourceTree = "<group>"; };
+		B71000012F90000100000012 /* BinarySensorGeneralViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinarySensorGeneralViewState.swift; sourceTree = "<group>"; };
+		B71000012F90000100000013 /* BinarySensorGeneralScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinarySensorGeneralScreen.swift; sourceTree = "<group>"; };
+		B71000012F90000100000014 /* BinarySensorGeneralVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinarySensorGeneralVM.swift; sourceTree = "<group>"; };
+		B71000012F90000100000015 /* BinarySensorGeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinarySensorGeneralView.swift; sourceTree = "<group>"; };
 		A514745C2EA65FEA0044DEF2 /* GateGeneralViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GateGeneralViewState.swift; sourceTree = "<group>"; };
 		A514745E2EA660A90044DEF2 /* ChannelCurrentStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelCurrentStateView.swift; sourceTree = "<group>"; };
 		A51474612EA662EC0044DEF2 /* ThermostatStateHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermostatStateHelper.swift; sourceTree = "<group>"; };
@@ -2855,6 +2866,7 @@
 		A59AB8BE2F559FEE00565952 /* LockIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockIcon.swift; sourceTree = "<group>"; };
 		A59AB8C02F55A00100565952 /* Icon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Icon.swift; sourceTree = "<group>"; };
 		A59AB8C22A308AF700D91F1F /* ProvideDetailTypeUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvideDetailTypeUseCaseTests.swift; sourceTree = "<group>"; };
+		B71100012F90000100000031 /* BinarySensorGeneralVMTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinarySensorGeneralVMTests.swift; sourceTree = "<group>"; };
 		A59AB8C22F55CE0700565952 /* NfcTagDetailVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NfcTagDetailVM.swift; sourceTree = "<group>"; };
 		A59AB8C42A308F7D00D91F1F /* ChannelExtendedValueRepositoryMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelExtendedValueRepositoryMock.swift; sourceTree = "<group>"; };
 		A59AB8C42F55D11700565952 /* ReadNfcItemUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadNfcItemUseCase.swift; sourceTree = "<group>"; };
@@ -4570,6 +4582,26 @@
 			path = GateDetail;
 			sourceTree = "<group>";
 		};
+		B71000012F90000100000001 /* BinarySensorDetail */ = {
+			isa = PBXGroup;
+			children = (
+				B71000012F90000100000002 /* General */,
+			);
+			path = BinarySensorDetail;
+			sourceTree = "<group>";
+		};
+		B71000012F90000100000002 /* General */ = {
+			isa = PBXGroup;
+			children = (
+				B71000012F90000100000013 /* BinarySensorGeneralScreen.swift */,
+				B71000012F90000100000014 /* BinarySensorGeneralVM.swift */,
+				B71000012F90000100000015 /* BinarySensorGeneralView.swift */,
+				B71000012F90000100000012 /* BinarySensorGeneralViewState.swift */,
+				B71000012F90000100000011 /* BinarySensorGeneralFeature.swift */,
+			);
+			path = General;
+			sourceTree = "<group>";
+		};
 		A51474592EA65D400044DEF2 /* General */ = {
 			isa = PBXGroup;
 			children = (
@@ -5041,6 +5073,7 @@
 			children = (
 				A563640C2EDF9B1000A702C0 /* RgbAndDimmerDetail */,
 				A51474542EA65C5C0044DEF2 /* GateDetail */,
+				B71000012F90000100000001 /* BinarySensorDetail */,
 				B70000012F90000100000010 /* ActionTrigger */,
 				A5DDF91C2D79A4940056B539 /* ContainerDetail */,
 				A539C26A2D67772900D9DD47 /* ValveDetail */,
@@ -7538,6 +7571,7 @@
 		A5E40B622B86240A00DB6ABE /* Details */ = {
 			isa = PBXGroup;
 			children = (
+				B71100012F90000100000021 /* BinarySensorDetail */,
 				C0DE20261109000100000013 /* ActionTriggerGeneral */,
 				C0DE20261109000200000003 /* ActionTriggerSchedule */,
 				A50B5D102BECC58800918D18 /* WindowDetail */,
@@ -7547,6 +7581,14 @@
 				A54A06642AF526EE00C03DBC /* ThermometerDetail */,
 			);
 			path = Details;
+			sourceTree = "<group>";
+		};
+		B71100012F90000100000021 /* BinarySensorDetail */ = {
+			isa = PBXGroup;
+			children = (
+				B71100012F90000100000031 /* BinarySensorGeneralVMTests.swift */,
+			);
+			path = BinarySensorDetail;
 			sourceTree = "<group>";
 		};
 		A5E40B632B86248300DB6ABE /* GpmDetail */ = {
@@ -8918,6 +8960,11 @@
 				A5741D532E40AA6B0089DBD0 /* EspConfigurationSession.swift in Sources */,
 				A57668F32AEAA2600025509D /* DownloadTempHumidityLogUseCase.swift in Sources */,
 				A514745B2EA65D520044DEF2 /* GateGeneralFeature.swift in Sources */,
+				B71000012F90000100000021 /* BinarySensorGeneralFeature.swift in Sources */,
+				B71000012F90000100000022 /* BinarySensorGeneralViewState.swift in Sources */,
+				B71000012F90000100000023 /* BinarySensorGeneralScreen.swift in Sources */,
+				B71000012F90000100000024 /* BinarySensorGeneralVM.swift in Sources */,
+				B71000012F90000100000025 /* BinarySensorGeneralView.swift in Sources */,
 				A6B2D1093E6A4C1800D1BEEF /* RecuperatorGeneralFeature.swift in Sources */,
 				A56504E72E422FE3008DAE3D /* SetPasswordDialog.swift in Sources */,
 				A598CACD2CC2998300A784FA /* DoubleFormatter.swift in Sources */,
@@ -10267,6 +10314,7 @@
 				A5ABE5C72ABCD52500FFA50B /* ThermostatGeneralVMTests.swift in Sources */,
 				C0DE20261127000100000001 /* ThermostatSlavesVMTests.swift in Sources */,
 				C0DE20261109000100000011 /* ActionTriggerGeneralVMTests.swift in Sources */,
+				B71100012F90000100000032 /* BinarySensorGeneralVMTests.swift in Sources */,
 				C0DE20261109000200000001 /* ActionTriggerScheduleVMTests.swift in Sources */,
 				A5E40B532B85F31100DB6ABE /* SuplaChannelGeneralPurposeMeterConfig+Mock.swift in Sources */,
 				A5519B3E2B6D37F100811747 /* DistanceValueProviderTest.swift in Sources */,

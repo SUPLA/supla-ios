@@ -335,6 +335,57 @@ final class ProvideDetailTypeUseCaseTests: XCTestCase {
         }
     }
 
+    func test_binarySensorFunctionsProvideGeneralDetail() {
+        [
+            SUPLA_CHANNELFNC_OPENINGSENSOR_GATEWAY,
+            SUPLA_CHANNELFNC_OPENINGSENSOR_GATE,
+            SUPLA_CHANNELFNC_OPENINGSENSOR_GARAGEDOOR,
+            SUPLA_CHANNELFNC_OPENINGSENSOR_DOOR,
+            SUPLA_CHANNELFNC_OPENINGSENSOR_ROLLERSHUTTER,
+            SUPLA_CHANNELFNC_OPENINGSENSOR_ROOFWINDOW,
+            SUPLA_CHANNELFNC_OPENINGSENSOR_WINDOW,
+            SUPLA_CHANNELFNC_FLOOD_SENSOR,
+            SUPLA_CHANNELFNC_NOLIQUIDSENSOR,
+            SUPLA_CHANNELFNC_MOTION_SENSOR,
+            SUPLA_CHANNELFNC_SMOKE_SENSOR,
+            SUPLA_CHANNELFNC_CARBON_MONOXIDE_SENSOR,
+            SUPLA_CHANNELFNC_GAS_SENSOR,
+            SUPLA_CHANNELFNC_ALARMARMAMENTSENSOR,
+            SUPLA_CHANNELFNC_MAILSENSOR,
+            SUPLA_CHANNELFNC_HOTELCARDSENSOR,
+            SUPLA_CHANNELFNC_CONTAINER_LEVEL_SENSOR,
+            SUPLA_CHANNELFNC_BINARY_SENSOR
+        ].forEach { function in
+            doTest(expectedResult: .standardDetail(pages: [.binarySensorGeneral])) {
+                let channel = SAChannel(testContext: nil)
+                channel.func = function
+                return channel
+            }
+        }
+    }
+
+    func test_actionTriggerListIsAddedToBinarySensorWithDirectDefaultRelation() {
+        let channel = SAChannel(testContext: nil)
+        channel.func = SUPLA_CHANNELFNC_BINARY_SENSOR
+
+        doTest(
+            expectedResult: .standardDetail(pages: [.binarySensorGeneral, .actionTriggerList]),
+            channel: channel,
+            children: [makeActionTrigger(relationType: .default)]
+        )
+    }
+
+    func test_actionTriggerListIsNotAddedToBinarySensorWithoutActionTrigger() {
+        let channel = SAChannel(testContext: nil)
+        channel.func = SUPLA_CHANNELFNC_BINARY_SENSOR
+
+        doTest(
+            expectedResult: .standardDetail(pages: [.binarySensorGeneral]),
+            channel: channel,
+            children: []
+        )
+    }
+
     func test_actionTriggerListIsAddedToSwitchWithDirectDefaultRelation() {
         let channel = SAChannel(testContext: nil)
         channel.func = SUPLA_CHANNELFNC_LIGHTSWITCH

@@ -53,6 +53,25 @@ final class ProvideChannelDetailTypeUseCaseImpl: BaseDetailTypeProviderUseCase, 
 
             case SUPLA_CHANNELFNC_ACTIONTRIGGER: .standardDetail(pages: getActionTriggerDetailPages(channelWithChildren))
 
+            case SUPLA_CHANNELFNC_OPENINGSENSOR_GATEWAY,
+                 SUPLA_CHANNELFNC_OPENINGSENSOR_GATE,
+                 SUPLA_CHANNELFNC_OPENINGSENSOR_GARAGEDOOR,
+                 SUPLA_CHANNELFNC_OPENINGSENSOR_DOOR,
+                 SUPLA_CHANNELFNC_OPENINGSENSOR_ROLLERSHUTTER,
+                 SUPLA_CHANNELFNC_OPENINGSENSOR_ROOFWINDOW,
+                 SUPLA_CHANNELFNC_OPENINGSENSOR_WINDOW,
+                 SUPLA_CHANNELFNC_FLOOD_SENSOR,
+                 SUPLA_CHANNELFNC_NOLIQUIDSENSOR,
+                 SUPLA_CHANNELFNC_MOTION_SENSOR,
+                 SUPLA_CHANNELFNC_SMOKE_SENSOR,
+                 SUPLA_CHANNELFNC_CARBON_MONOXIDE_SENSOR,
+                 SUPLA_CHANNELFNC_GAS_SENSOR,
+                 SUPLA_CHANNELFNC_ALARMARMAMENTSENSOR,
+                 SUPLA_CHANNELFNC_MAILSENSOR,
+                 SUPLA_CHANNELFNC_HOTELCARDSENSOR,
+                 SUPLA_CHANNELFNC_CONTAINER_LEVEL_SENSOR,
+                 SUPLA_CHANNELFNC_BINARY_SENSOR: .standardDetail(pages: getBinarySensorDetailPages(channelWithChildren))
+
             case SUPLA_CHANNELFNC_CONTAINER,
                  SUPLA_CHANNELFNC_WATER_TANK,
                  SUPLA_CHANNELFNC_SEPTIC_TANK: .standardDetail(pages: [.containerGeneral])
@@ -134,6 +153,14 @@ final class ProvideChannelDetailTypeUseCaseImpl: BaseDetailTypeProviderUseCase, 
             list.append(.actionTriggerList)
         }
         return list
+    }
+
+    private func getBinarySensorDetailPages(_ channelWithChildren: ChannelWithChildren) -> [DetailPage] {
+        var pages: [DetailPage] = [.binarySensorGeneral]
+        if (channelWithChildren.hasActionTriggers) {
+            pages.append(.actionTriggerList)
+        }
+        return pages
     }
 
     private func getActionTriggerDetailPages(_ channelWithChildren: ChannelWithChildren) -> [DetailPage] {

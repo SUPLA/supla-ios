@@ -860,3 +860,23 @@
 "schedule_change_error_forbidden" = "Du har ikke tillatelse til å endre denne tidsplanen.";
 "schedule_change_error_not_found" = "Denne tidsplanen eller enheten er ikke lenger tilgjengelig. Oppdater tidsplanlisten og prøv igjen.";
 "schedule_change_error_valve_manually_closed" = "Denne ventilen ble stengt manuelt. Åpne den manuelt før du prøver igjen.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "åpen";
+"binary_sensor_state_closed" = "lukket";
+"binary_sensor_state_flood_detected" = "oversvømmelse oppdaget";
+"binary_sensor_state_no_flood" = "ingen oversvømmelse";
+"binary_sensor_state_no_motion" = "ingen bevegelse";
+"binary_sensor_state_motion_detected" = "bevegelse oppdaget";
+"binary_sensor_state_threat_detected" = "fare oppdaget";
+"binary_sensor_state_no_alarm" = "ingen alarm";
+"binary_sensor_state_armed" = "tilkoblet";
+"binary_sensor_state_disarmed" = "frakoblet";
+"binary_sensor_state_mail_present" = "post til stede";
+"binary_sensor_state_no_mail" = "ingen post";
+"binary_sensor_state_card_present" = "kort til stede";
+"binary_sensor_state_no_card" = "ikke noe kort";
+"binary_sensor_state_level_reached" = "nivå nådd";
+"binary_sensor_state_level_not_reached" = "nivå ikke nådd";
+"binary_sensor_state_active" = "aktiv";
+"binary_sensor_state_inactive" = "inaktiv";
+

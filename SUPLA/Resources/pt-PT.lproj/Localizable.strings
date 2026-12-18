@@ -863,3 +863,23 @@
 "schedule_change_error_forbidden" = "Não tem permissão para alterar esta programação.";
 "schedule_change_error_not_found" = "Esta programação ou o respetivo dispositivo já não está disponível. Atualize a lista e tente novamente.";
 "schedule_change_error_valve_manually_closed" = "Esta válvula foi fechada manualmente. Abra-a manualmente antes de tentar novamente.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "aberto";
+"binary_sensor_state_closed" = "fechado";
+"binary_sensor_state_flood_detected" = "inundação detetada";
+"binary_sensor_state_no_flood" = "sem inundação";
+"binary_sensor_state_no_motion" = "sem movimento";
+"binary_sensor_state_motion_detected" = "movimento detetado";
+"binary_sensor_state_threat_detected" = "perigo detetado";
+"binary_sensor_state_no_alarm" = "sem alarme";
+"binary_sensor_state_armed" = "armado";
+"binary_sensor_state_disarmed" = "desarmado";
+"binary_sensor_state_mail_present" = "correspondência presente";
+"binary_sensor_state_no_mail" = "sem correspondência";
+"binary_sensor_state_card_present" = "cartão presente";
+"binary_sensor_state_no_card" = "sem cartão";
+"binary_sensor_state_level_reached" = "nível atingido";
+"binary_sensor_state_level_not_reached" = "nível não atingido";
+"binary_sensor_state_active" = "ativo";
+"binary_sensor_state_inactive" = "inativo";
+

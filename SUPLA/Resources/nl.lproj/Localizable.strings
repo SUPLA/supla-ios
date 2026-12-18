@@ -861,3 +861,23 @@
 "schedule_change_error_forbidden" = "Je hebt geen toestemming om dit schema te wijzigen.";
 "schedule_change_error_not_found" = "Dit schema of het bijbehorende apparaat is niet meer beschikbaar. Vernieuw de lijst en probeer het opnieuw.";
 "schedule_change_error_valve_manually_closed" = "Deze klep is handmatig gesloten. Open de klep handmatig voordat je het opnieuw probeert.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "geopend";
+"binary_sensor_state_closed" = "gesloten";
+"binary_sensor_state_flood_detected" = "overstroming gedetecteerd";
+"binary_sensor_state_no_flood" = "geen overstroming";
+"binary_sensor_state_no_motion" = "geen beweging";
+"binary_sensor_state_motion_detected" = "beweging gedetecteerd";
+"binary_sensor_state_threat_detected" = "gevaar gedetecteerd";
+"binary_sensor_state_no_alarm" = "geen alarm";
+"binary_sensor_state_armed" = "ingeschakeld";
+"binary_sensor_state_disarmed" = "uitgeschakeld";
+"binary_sensor_state_mail_present" = "post aanwezig";
+"binary_sensor_state_no_mail" = "geen post";
+"binary_sensor_state_card_present" = "kaart aanwezig";
+"binary_sensor_state_no_card" = "geen kaart";
+"binary_sensor_state_level_reached" = "niveau bereikt";
+"binary_sensor_state_level_not_reached" = "niveau niet bereikt";
+"binary_sensor_state_active" = "actief";
+"binary_sensor_state_inactive" = "inactief";
+

@@ -131,6 +131,7 @@ private extension DetailPage {
              .valveGeneral,
              .containerGeneral,
              .gateGeneral,
+             .binarySensorGeneral,
              .actionTriggerGeneral: Strings.StandardDetail.tabGeneral
         }
     }
@@ -171,6 +172,7 @@ private extension DetailPage {
              .valveGeneral,
              .containerGeneral,
              .gateGeneral,
+             .binarySensorGeneral,
              .actionTriggerGeneral: String.Icons.general
         }
     }

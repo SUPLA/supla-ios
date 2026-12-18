@@ -860,3 +860,23 @@
 "schedule_change_error_forbidden" = "Nemáte oprávnenie zmeniť tento harmonogram.";
 "schedule_change_error_not_found" = "Tento harmonogram alebo jeho zariadenie už nie sú dostupné. Obnovte zoznam harmonogramov a skúste to znova.";
 "schedule_change_error_valve_manually_closed" = "Tento ventil bol zatvorený manuálne. Pred ďalším pokusom ho otvorte manuálne.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "otvorené";
+"binary_sensor_state_closed" = "zatvorené";
+"binary_sensor_state_flood_detected" = "zistené zaplavenie";
+"binary_sensor_state_no_flood" = "bez zaplavenia";
+"binary_sensor_state_no_motion" = "bez pohybu";
+"binary_sensor_state_motion_detected" = "zistený pohyb";
+"binary_sensor_state_threat_detected" = "zistené nebezpečenstvo";
+"binary_sensor_state_no_alarm" = "bez alarmu";
+"binary_sensor_state_armed" = "zabezpečené";
+"binary_sensor_state_disarmed" = "zabezpečenie vypnuté";
+"binary_sensor_state_mail_present" = "pošta prítomná";
+"binary_sensor_state_no_mail" = "bez pošty";
+"binary_sensor_state_card_present" = "karta prítomná";
+"binary_sensor_state_no_card" = "bez karty";
+"binary_sensor_state_level_reached" = "úroveň dosiahnutá";
+"binary_sensor_state_level_not_reached" = "úroveň nedosiahnutá";
+"binary_sensor_state_active" = "aktívne";
+"binary_sensor_state_inactive" = "neaktívne";
+

@@ -861,3 +861,23 @@
 "schedule_change_error_forbidden" = "Nemáte oprávnění tento plán změnit.";
 "schedule_change_error_not_found" = "Tento plán nebo jeho zařízení již nejsou dostupné. Aktualizujte seznam plánů a zkuste to znovu.";
 "schedule_change_error_valve_manually_closed" = "Tento ventil byl zavřen ručně. Před dalším pokusem jej ručně otevřete.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "otevřeno";
+"binary_sensor_state_closed" = "zavřeno";
+"binary_sensor_state_flood_detected" = "zjištěno zaplavení";
+"binary_sensor_state_no_flood" = "bez zaplavení";
+"binary_sensor_state_no_motion" = "bez pohybu";
+"binary_sensor_state_motion_detected" = "zjištěn pohyb";
+"binary_sensor_state_threat_detected" = "zjištěno nebezpečí";
+"binary_sensor_state_no_alarm" = "bez alarmu";
+"binary_sensor_state_armed" = "zabezpečeno";
+"binary_sensor_state_disarmed" = "zabezpečení vypnuto";
+"binary_sensor_state_mail_present" = "pošta přítomna";
+"binary_sensor_state_no_mail" = "bez pošty";
+"binary_sensor_state_card_present" = "karta přítomna";
+"binary_sensor_state_no_card" = "bez karty";
+"binary_sensor_state_level_reached" = "úroveň dosažena";
+"binary_sensor_state_level_not_reached" = "úroveň nedosažena";
+"binary_sensor_state_active" = "aktivní";
+"binary_sensor_state_inactive" = "neaktivní";
+

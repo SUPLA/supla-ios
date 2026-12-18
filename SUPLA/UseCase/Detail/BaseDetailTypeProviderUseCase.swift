@@ -172,6 +172,10 @@ enum DetailPage: Hashable {
     // Gate
     case gateGeneral
     case gateSchedule
+
+    // Binary sensor
+    case binarySensorGeneral
+
     case actionTriggerGeneral
     case actionTriggerSchedule
     case actionTriggerList

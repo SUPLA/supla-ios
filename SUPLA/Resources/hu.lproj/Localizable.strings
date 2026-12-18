@@ -901,3 +901,23 @@
 "schedule_change_error_forbidden" = "Nincs jogosultsága ennek az ütemezésnek a módosításához.";
 "schedule_change_error_not_found" = "Ez az ütemezés vagy a hozzá tartozó eszköz már nem érhető el. Frissítse a listát, majd próbálja újra.";
 "schedule_change_error_valve_manually_closed" = "A szelepet kézzel zárták el. Nyissa ki kézzel, mielőtt újra próbálkozik.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "nyitva";
+"binary_sensor_state_closed" = "zárva";
+"binary_sensor_state_flood_detected" = "árvíz észlelve";
+"binary_sensor_state_no_flood" = "nincs árvíz";
+"binary_sensor_state_no_motion" = "nincs mozgás";
+"binary_sensor_state_motion_detected" = "mozgás észlelve";
+"binary_sensor_state_threat_detected" = "veszély észlelve";
+"binary_sensor_state_no_alarm" = "nincs riasztás";
+"binary_sensor_state_armed" = "élesítve";
+"binary_sensor_state_disarmed" = "hatástalanítva";
+"binary_sensor_state_mail_present" = "posta érkezett";
+"binary_sensor_state_no_mail" = "nincs posta";
+"binary_sensor_state_card_present" = "kártya jelen van";
+"binary_sensor_state_no_card" = "nincs kártya";
+"binary_sensor_state_level_reached" = "a szint elérve";
+"binary_sensor_state_level_not_reached" = "a szint nincs elérve";
+"binary_sensor_state_active" = "aktív";
+"binary_sensor_state_inactive" = "inaktív";
+

@@ -934,3 +934,23 @@
 "schedule_change_error_forbidden" = "Nie masz uprawnień do zmiany tego harmonogramu.";
 "schedule_change_error_not_found" = "Ten harmonogram lub przypisane do niego urządzenie jest już niedostępne. Odśwież listę i spróbuj ponownie.";
 "schedule_change_error_valve_manually_closed" = "Ten zawór został ręcznie zamknięty. Otwórz go ręcznie przed ponowną próbą.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "otwarte";
+"binary_sensor_state_closed" = "zamknięte";
+"binary_sensor_state_flood_detected" = "wykryto zalanie";
+"binary_sensor_state_no_flood" = "brak zalania";
+"binary_sensor_state_no_motion" = "brak ruchu";
+"binary_sensor_state_motion_detected" = "wykryto ruch";
+"binary_sensor_state_threat_detected" = "wykryto zagrożenie";
+"binary_sensor_state_no_alarm" = "brak alarmu";
+"binary_sensor_state_armed" = "uzbrojony";
+"binary_sensor_state_disarmed" = "nieuzbrojony";
+"binary_sensor_state_mail_present" = "poczta obecna";
+"binary_sensor_state_no_mail" = "brak poczty";
+"binary_sensor_state_card_present" = "karta obecna";
+"binary_sensor_state_no_card" = "brak karty";
+"binary_sensor_state_level_reached" = "poziom osiągnięty";
+"binary_sensor_state_level_not_reached" = "poziom nieosiągnięty";
+"binary_sensor_state_active" = "aktywny";
+"binary_sensor_state_inactive" = "nieaktywny";
+

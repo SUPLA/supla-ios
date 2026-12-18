@@ -46,3 +46,23 @@
 "rate_app_rate_now" = "Rate Now";
 "rate_app_later" = "Later";
 "rate_app_no_thanks" = "No thanks";
+
+/* Binary sensor states */
+"binary_sensor_state_opened" = "opened";
+"binary_sensor_state_closed" = "closed";
+"binary_sensor_state_flood_detected" = "flood detected";
+"binary_sensor_state_no_flood" = "no flooding";
+"binary_sensor_state_no_motion" = "no motion";
+"binary_sensor_state_motion_detected" = "motion detected";
+"binary_sensor_state_threat_detected" = "threat detected";
+"binary_sensor_state_no_alarm" = "no alarm";
+"binary_sensor_state_armed" = "armed";
+"binary_sensor_state_disarmed" = "disarmed";
+"binary_sensor_state_mail_present" = "mail present";
+"binary_sensor_state_no_mail" = "no mail";
+"binary_sensor_state_card_present" = "card present";
+"binary_sensor_state_no_card" = "no card";
+"binary_sensor_state_level_reached" = "level reached";
+"binary_sensor_state_level_not_reached" = "level not reached";
+"binary_sensor_state_active" = "active";
+"binary_sensor_state_inactive" = "inactive";

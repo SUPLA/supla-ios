@@ -899,3 +899,23 @@
 "schedule_change_error_forbidden" = "Sie sind nicht berechtigt, diesen Zeitplan zu ändern.";
 "schedule_change_error_not_found" = "Dieser Zeitplan oder sein Gerät ist nicht mehr verfügbar. Aktualisieren Sie die Zeitplanliste und versuchen Sie es erneut.";
 "schedule_change_error_valve_manually_closed" = "Dieses Ventil wurde manuell geschlossen. Öffnen Sie es manuell und versuchen Sie es erneut.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "geöffnet";
+"binary_sensor_state_closed" = "geschlossen";
+"binary_sensor_state_flood_detected" = "Überflutung erkannt";
+"binary_sensor_state_no_flood" = "keine Überflutung";
+"binary_sensor_state_no_motion" = "keine Bewegung";
+"binary_sensor_state_motion_detected" = "Bewegung erkannt";
+"binary_sensor_state_threat_detected" = "Gefahr erkannt";
+"binary_sensor_state_no_alarm" = "kein Alarm";
+"binary_sensor_state_armed" = "scharf";
+"binary_sensor_state_disarmed" = "unscharf";
+"binary_sensor_state_mail_present" = "Post vorhanden";
+"binary_sensor_state_no_mail" = "keine Post";
+"binary_sensor_state_card_present" = "Karte vorhanden";
+"binary_sensor_state_no_card" = "keine Karte";
+"binary_sensor_state_level_reached" = "Füllstand erreicht";
+"binary_sensor_state_level_not_reached" = "Füllstand nicht erreicht";
+"binary_sensor_state_active" = "aktiv";
+"binary_sensor_state_inactive" = "inaktiv";
+

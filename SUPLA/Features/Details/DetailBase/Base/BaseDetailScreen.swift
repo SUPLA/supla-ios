@@ -162,6 +162,8 @@ extension DetailBaseFeature {
                 ContainerGeneralFeature.Screen(itemBundle: item)
             case .gateGeneral:
                 GateGeneralFeature.Screen(itemBundle: item)
+            case .binarySensorGeneral:
+                BinarySensorGeneralFeature.Screen(itemBundle: item)
             case .actionTriggerGeneral:
                 ActionTriggerGeneralFeature.Screen(itemBundle: item)
             case .actionTriggerSchedule:

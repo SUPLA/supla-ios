@@ -221,6 +221,27 @@ struct Strings {
         static let overcurrentWarning = "overcurrent_warning".toLocalized()
         static let overcurrentQuestion = "overcurrent_question".toLocalized()
     }
+
+    struct BinarySensorDetail {
+        static let opened = "binary_sensor_state_opened".toLocalized()
+        static let closed = "binary_sensor_state_closed".toLocalized()
+        static let floodDetected = "binary_sensor_state_flood_detected".toLocalized()
+        static let noFlood = "binary_sensor_state_no_flood".toLocalized()
+        static let noMotion = "binary_sensor_state_no_motion".toLocalized()
+        static let motionDetected = "binary_sensor_state_motion_detected".toLocalized()
+        static let threatDetected = "binary_sensor_state_threat_detected".toLocalized()
+        static let noAlarm = "binary_sensor_state_no_alarm".toLocalized()
+        static let armed = "binary_sensor_state_armed".toLocalized()
+        static let disarmed = "binary_sensor_state_disarmed".toLocalized()
+        static let mailPresent = "binary_sensor_state_mail_present".toLocalized()
+        static let noMail = "binary_sensor_state_no_mail".toLocalized()
+        static let cardPresent = "binary_sensor_state_card_present".toLocalized()
+        static let noCard = "binary_sensor_state_no_card".toLocalized()
+        static let levelReached = "binary_sensor_state_level_reached".toLocalized()
+        static let levelNotReached = "binary_sensor_state_level_not_reached".toLocalized()
+        static let active = "binary_sensor_state_active".toLocalized()
+        static let inactive = "binary_sensor_state_inactive".toLocalized()
+    }
     
     struct TimerDetail {
         static let header = "timer_detail_header".toLocalized()

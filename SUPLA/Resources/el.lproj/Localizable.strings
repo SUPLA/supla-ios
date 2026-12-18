@@ -862,3 +862,23 @@
 "schedule_change_error_forbidden" = "Δεν έχετε δικαίωμα να αλλάξετε αυτό το πρόγραμμα.";
 "schedule_change_error_not_found" = "Αυτό το πρόγραμμα ή η συσκευή του δεν είναι πλέον διαθέσιμα. Ανανεώστε τη λίστα και δοκιμάστε ξανά.";
 "schedule_change_error_valve_manually_closed" = "Αυτή η βαλβίδα έκλεισε χειροκίνητα. Ανοίξτε τη χειροκίνητα πριν δοκιμάσετε ξανά.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "ανοιχτό";
+"binary_sensor_state_closed" = "κλειστό";
+"binary_sensor_state_flood_detected" = "εντοπίστηκε πλημμύρα";
+"binary_sensor_state_no_flood" = "δεν υπάρχει πλημμύρα";
+"binary_sensor_state_no_motion" = "χωρίς κίνηση";
+"binary_sensor_state_motion_detected" = "εντοπίστηκε κίνηση";
+"binary_sensor_state_threat_detected" = "εντοπίστηκε κίνδυνος";
+"binary_sensor_state_no_alarm" = "χωρίς συναγερμό";
+"binary_sensor_state_armed" = "οπλισμένο";
+"binary_sensor_state_disarmed" = "αφοπλισμένο";
+"binary_sensor_state_mail_present" = "υπάρχει αλληλογραφία";
+"binary_sensor_state_no_mail" = "δεν υπάρχει αλληλογραφία";
+"binary_sensor_state_card_present" = "υπάρχει κάρτα";
+"binary_sensor_state_no_card" = "δεν υπάρχει κάρτα";
+"binary_sensor_state_level_reached" = "επιτεύχθηκε το επίπεδο";
+"binary_sensor_state_level_not_reached" = "δεν επιτεύχθηκε το επίπεδο";
+"binary_sensor_state_active" = "ενεργό";
+"binary_sensor_state_inactive" = "ανενεργό";
+

@@ -861,3 +861,23 @@
 "schedule_change_error_forbidden" = "У вас немає дозволу змінювати цей розклад.";
 "schedule_change_error_not_found" = "Цей розклад або його пристрій більше недоступні. Оновіть список і спробуйте ще раз.";
 "schedule_change_error_valve_manually_closed" = "Цей клапан закрили вручну. Відкрийте його вручну, перш ніж спробувати ще раз.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "відкрито";
+"binary_sensor_state_closed" = "закрито";
+"binary_sensor_state_flood_detected" = "виявлено затоплення";
+"binary_sensor_state_no_flood" = "затоплення немає";
+"binary_sensor_state_no_motion" = "руху немає";
+"binary_sensor_state_motion_detected" = "виявлено рух";
+"binary_sensor_state_threat_detected" = "виявлено небезпеку";
+"binary_sensor_state_no_alarm" = "тривоги немає";
+"binary_sensor_state_armed" = "під охороною";
+"binary_sensor_state_disarmed" = "знято з охорони";
+"binary_sensor_state_mail_present" = "пошта присутня";
+"binary_sensor_state_no_mail" = "пошти немає";
+"binary_sensor_state_card_present" = "картка присутня";
+"binary_sensor_state_no_card" = "картки немає";
+"binary_sensor_state_level_reached" = "рівень досягнуто";
+"binary_sensor_state_level_not_reached" = "рівень не досягнуто";
+"binary_sensor_state_active" = "активний";
+"binary_sensor_state_inactive" = "неактивний";
+

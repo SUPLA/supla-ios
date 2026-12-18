@@ -930,3 +930,23 @@
 "schedule_change_error_forbidden" = "Bu cədvəli dəyişmək üçün icazəniz yoxdur.";
 "schedule_change_error_not_found" = "Bu cədvəl və ya onun cihazı artıq əlçatan deyil. Siyahını yeniləyib yenidən cəhd edin.";
 "schedule_change_error_valve_manually_closed" = "Bu klapan əl ilə bağlanıb. Yenidən cəhd etməzdən əvvəl klapanı əl ilə açın.";
+/* Binary sensor states */
+"binary_sensor_state_opened" = "Açıq";
+"binary_sensor_state_closed" = "Bağlı";
+"binary_sensor_state_flood_detected" = "Daşqın aşkarlandı";
+"binary_sensor_state_no_flood" = "Daşqın yoxdur";
+"binary_sensor_state_no_motion" = "Hərəkət yoxdur";
+"binary_sensor_state_motion_detected" = "Hərəkət aşkarlandı";
+"binary_sensor_state_threat_detected" = "Təhlükə aşkarlandı";
+"binary_sensor_state_no_alarm" = "Həyəcan yoxdur";
+"binary_sensor_state_armed" = "Mühafizə aktivdir";
+"binary_sensor_state_disarmed" = "Mühafizə deaktivdir";
+"binary_sensor_state_mail_present" = "Poçt var";
+"binary_sensor_state_no_mail" = "Poçt yoxdur";
+"binary_sensor_state_card_present" = "Kart var";
+"binary_sensor_state_no_card" = "Kart yoxdur";
+"binary_sensor_state_level_reached" = "Səviyyəyə çatılıb";
+"binary_sensor_state_level_not_reached" = "Səviyyəyə çatılmayıb";
+"binary_sensor_state_active" = "Aktiv";
+"binary_sensor_state_inactive" = "Qeyri-aktiv";
+
