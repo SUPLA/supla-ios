@@ -588,7 +588,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Valeur du compteur";
 "details_em_current_month_consumption" = "Consommation dans le mois courant";
-"impulse_counter_settings_counter_status" = "Relevé actuel du compteur";
+"impulse_counter_settings_counter_status" = "Relevé du compteur";
 "details_ic_settings_list_item" = "Valeur affichée dans la liste des chaînes";
 
 /* Valve */

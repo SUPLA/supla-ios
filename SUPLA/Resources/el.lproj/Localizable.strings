@@ -588,7 +588,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Κατάσταση του μετρητή";
 "details_em_current_month_consumption" = "Κατανάλωση τον τρέχοντα μήνα";
-"impulse_counter_settings_counter_status" = "Τρέχουσα ένδειξη μετρητή";
+"impulse_counter_settings_counter_status" = "Ένδειξη μετρητή";
 "details_ic_settings_list_item" = "Τιμή που εμφανίζεται στη λίστα καναλιών";
 
 /* Valve */

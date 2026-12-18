@@ -603,7 +603,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Zählerstand";
 "details_em_current_month_consumption" = "Verbrauch im laufenden Monat";
-"impulse_counter_settings_counter_status" = "Aktueller Zählerstand";
+"impulse_counter_settings_counter_status" = "Zählerstand";
 "details_ic_settings_list_item" = "In der Kanalliste angezeigte Metrik";
 
 /* Counter photo */

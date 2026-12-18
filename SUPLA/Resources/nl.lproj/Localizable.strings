@@ -587,7 +587,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Meterstand";
 "details_em_current_month_consumption" = "Verbruik in de lopende maand";
-"impulse_counter_settings_counter_status" = "Huidige meterstand";
+"impulse_counter_settings_counter_status" = "Meterstand";
 "details_ic_settings_list_item" = "Waarde die wordt weergegeven in de kanaallijst";
 
 /* Valve */

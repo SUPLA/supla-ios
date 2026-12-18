@@ -586,7 +586,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Meterlesing";
 "details_em_current_month_consumption" = "Forbruk i gjeldende måned";
-"impulse_counter_settings_counter_status" = "Nåværende målerstand";
+"impulse_counter_settings_counter_status" = "Måleravlesning";
 "details_ic_settings_list_item" = "Verdien som vises i kanallisten";
 
 /* Valve */

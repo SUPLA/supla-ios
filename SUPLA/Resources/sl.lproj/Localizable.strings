@@ -588,7 +588,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Stanje števca";
 "details_em_current_month_consumption" = "Poraba v tekočem mesecu";
-"impulse_counter_settings_counter_status" = "Trenutno stanje števca";
+"impulse_counter_settings_counter_status" = "Odčitek števca";
 "details_ic_settings_list_item" = "Vrednost, prikazana na seznamu kanalov";
 
 /* Valve */

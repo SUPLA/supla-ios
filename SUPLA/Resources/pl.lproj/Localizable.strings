@@ -637,7 +637,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Stan licznika";
 "details_em_current_month_consumption" = "Zużycie w bieżącym miesiącu";
-"impulse_counter_settings_counter_status" = "Aktualny stan licznika";
+"impulse_counter_settings_counter_status" = "Aktualny stan licznik";
 "details_ic_settings_list_item" = "Wartość pokazywana na liście kanałów";
 
 /* Counter photo */

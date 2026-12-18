@@ -586,7 +586,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Stav počítadla";
 "details_em_current_month_consumption" = "Spotreba v aktuálnom mesiaci";
-"impulse_counter_settings_counter_status" = "Aktuálny stav merača";
+"impulse_counter_settings_counter_status" = "Stav merača";
 "details_ic_settings_list_item" = "Hodnota zobrazená v zozname kanálov";
 
 /* Valve */

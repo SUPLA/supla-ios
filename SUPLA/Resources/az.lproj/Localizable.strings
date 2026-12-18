@@ -633,7 +633,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Sayğac dəyəri";
 "details_em_current_month_consumption" = "Cari ayın istehlakı";
-"impulse_counter_settings_counter_status" = "Cari sayğac göstəricisi";
+"impulse_counter_settings_counter_status" = "Sayğac göstəricisi";
 "details_ic_settings_list_item" = "Kanal siyahısında göstərilən göstərici";
 
 /* Counter photo */

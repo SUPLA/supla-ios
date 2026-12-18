@@ -484,7 +484,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Meter value";
 "details_em_current_month_consumption" = "Consumption in the current month";
-"impulse_counter_settings_counter_status" = "Counter status";
+"impulse_counter_settings_counter_status" = "Meter reading";
 "details_ic_settings_list_item" = "Metric shown on the channel list";
 
 /* Counter photo */

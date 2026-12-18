@@ -608,7 +608,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Mérőóra leolvasás";
 "details_em_current_month_consumption" = "Fogyasztás a folyó hónapban";
-"impulse_counter_settings_counter_status" = "Aktuális mérőállás";
+"impulse_counter_settings_counter_status" = "Mérőállás";
 "details_ic_settings_list_item" = "A csatornalistában megjelenő érték";
 
 /* Counter photo */

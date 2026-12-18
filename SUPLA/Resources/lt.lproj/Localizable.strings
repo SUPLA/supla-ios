@@ -589,7 +589,7 @@
 /* Impulse counter */
 "details_em_meter_value" = "Skaitiklio būsena";
 "details_em_current_month_consumption" = "Suvartojimas einamąjį mėnesį";
-"impulse_counter_settings_counter_status" = "Dabartinis skaitiklio rodmuo";
+"impulse_counter_settings_counter_status" = "Skaitiklio rodmuo";
 "details_ic_settings_list_item" = "Kanalų sąraše rodoma vertė";
 
 /* Valve */
