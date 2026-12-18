@@ -169,6 +169,7 @@ private extension AppRootView {
             if let request = authorizationCoordinator.request {
                 CredentialsFeature.Dialog(
                     requestType: request.requestType,
+                    clarification: request.clarification,
                     onAuthorized: { authorizationCoordinator.complete() },
                     onDismissed: { authorizationCoordinator.dismiss() }
                 )

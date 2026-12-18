@@ -30,13 +30,14 @@ extension CredentialsFeature {
 
         init(
             requestType: RequestType,
+            clarification: String? = nil,
             onAuthorized: @escaping () -> Void,
             onDismissed: @escaping () -> Void
         ) {
             self.requestType = requestType
             self.onAuthorized = onAuthorized
             self.onDismissed = onDismissed
-            super.init(state: ViewState())
+            super.init(state: ViewState(clarification: clarification))
 
             if (isAuthorized()) {
                 onAuthorized()

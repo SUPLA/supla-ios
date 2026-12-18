@@ -28,6 +28,7 @@ extension CredentialsFeature {
         @Published var error: String?
         @Published var loading: Bool
         @Published var userNameInitialized: Bool
+        @Published var clarification: String?
 
         init(
             visible: Bool = false,
@@ -37,7 +38,8 @@ extension CredentialsFeature {
             userNameEnabled: Bool = false,
             error: String? = nil,
             loading: Bool = false,
-            userNameInitialized: Bool = false
+            userNameInitialized: Bool = false,
+            clarification: String? = nil
         ) {
             self.visible = visible
             self.userName = userName
@@ -47,6 +49,7 @@ extension CredentialsFeature {
             self.error = error
             self.loading = loading
             self.userNameInitialized = userNameInitialized
+            self.clarification = clarification
         }
     }
 }

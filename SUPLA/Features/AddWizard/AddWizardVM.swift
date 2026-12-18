@@ -320,6 +320,7 @@ extension AddWizardFeature {
         
         func authorize() {
             authorizationCoordinator.authorize(
+                clarification: Strings.AddWizard.passwordClarification,
                 onAuthorized: { [weak self] in self?.onAuthorize() },
                 onDismissed: { [weak self] in self?.onAuthorizationCanceled() }
             )

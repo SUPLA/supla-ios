@@ -33,6 +33,16 @@ extension CredentialsFeature {
                 SuplaCore.Dialog.Header(title: title)
 
                 SuplaCore.Dialog.Content(spacing: 0) {
+                    if let clarification = state.clarification {
+                        Text(clarification)
+                            .fontBodySmall()
+                            .textColor(.Supla.onSurfaceVariant)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                            .padding(.horizontal, Distance.small)
+                            .padding(.bottom, Distance.default)
+                    }
+
                     SuplaCore.Dialog.TextField(
                         value: $state.userName,
                         label: Strings.AuthorizationDialog.emailAddress,
@@ -76,6 +86,18 @@ extension CredentialsFeature {
             userName: "user@supla.org",
             isCloudAccount: true,
             userNameEnabled: true
+        ),
+        delegate: nil
+    )
+}
+
+#Preview("With clarification") {
+    CredentialsFeature.View(
+        state: CredentialsFeature.ViewState(
+            userName: "user@supla.org",
+            isCloudAccount: true,
+            userNameEnabled: true,
+            clarification: Strings.AddWizard.passwordClarification
         ),
         delegate: nil
     )

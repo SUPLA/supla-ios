@@ -346,7 +346,7 @@ extension SuplaCore.Dialog {
                 fullWidth: fullWidth,
                 action: onClick
             )
-            .textButtonStyle(colors: .onBackground)
+            .borderedButtonStyle(colors: .bordered)
         }
     }
     

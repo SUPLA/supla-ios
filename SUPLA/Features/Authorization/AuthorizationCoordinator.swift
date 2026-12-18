@@ -23,6 +23,7 @@ protocol AuthorizationCoordinator: AnyObject {
     var isVisible: Bool { get }
 
     func authorize(
+        clarification: String?,
         onAuthorized: @escaping () -> Void,
         onDismissed: @escaping () -> Void
     )
@@ -37,10 +38,11 @@ protocol AuthorizationCoordinator: AnyObject {
 
 extension AuthorizationCoordinator {
     func authorize(
+        clarification: String? = nil,
         onAuthorized: @escaping () -> Void = {},
         onDismissed: @escaping () -> Void = {}
     ) {
-        authorize(onAuthorized: onAuthorized, onDismissed: onDismissed)
+        authorize(clarification: clarification, onAuthorized: onAuthorized, onDismissed: onDismissed)
     }
 
     func login(
@@ -56,6 +58,7 @@ final class AuthorizationCoordinatorImpl: ObservableObject, AuthorizationCoordin
     struct Request: Identifiable {
         let id = UUID()
         let requestType: CredentialsFeature.RequestType
+        let clarification: String?
         let onAuthorized: () -> Void
         let onDismissed: () -> Void
     }
@@ -67,12 +70,14 @@ final class AuthorizationCoordinatorImpl: ObservableObject, AuthorizationCoordin
     }
 
     func authorize(
+        clarification: String? = nil,
         onAuthorized: @escaping () -> Void = {},
         onDismissed: @escaping () -> Void = {}
     ) {
         performOnMainSync {
             self.request = Request(
                 requestType: .authorize,
+                clarification: clarification,
                 onAuthorized: onAuthorized,
                 onDismissed: onDismissed
             )
@@ -86,6 +91,7 @@ final class AuthorizationCoordinatorImpl: ObservableObject, AuthorizationCoordin
         performOnMainSync {
             self.request = Request(
                 requestType: .login,
+                clarification: nil,
                 onAuthorized: onAuthorized,
                 onDismissed: onDismissed
             )

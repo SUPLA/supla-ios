@@ -29,12 +29,14 @@ extension CredentialsFeature {
 
         init(
             requestType: RequestType,
+            clarification: String? = nil,
             onAuthorized: @escaping () -> Void,
             onDismissed: @escaping () -> Void
         ) {
             self._viewModel = StateObject(
                 wrappedValue: ViewModel(
                     requestType: requestType,
+                    clarification: clarification,
                     onAuthorized: onAuthorized,
                     onDismissed: onDismissed
                 )
